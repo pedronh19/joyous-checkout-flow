@@ -46,7 +46,7 @@ const cardVariants = {
 
 const BenefitsSection = () => {
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
+    <section id="beneficios" className="py-24 bg-background relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       
       <div className="container mx-auto px-4">

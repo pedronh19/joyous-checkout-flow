@@ -24,7 +24,7 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+    <section id="depoimentos" className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <div className="absolute top-20 -right-40 w-80 h-80 rounded-full bg-primary/10 blur-3xl" />
       
       <div className="container mx-auto px-4">
