@@ -4,7 +4,7 @@ import { ShieldCheck, Truck, CreditCard, Sparkles, Droplets, Leaf } from "lucide
 
 const ProductHero = () => {
   return (
-    <section className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
+    <section id="inicio" className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
       {/* Decorative blobs */}
       <div className="absolute top-20 -left-40 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
       <div className="absolute bottom-10 -right-40 w-80 h-80 rounded-full bg-accent/15 blur-3xl" />
