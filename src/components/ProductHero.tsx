@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import productImage from "@/assets/product-hero.jpg";
+import productImage from "@/assets/product-hero.png";
 import { ShieldCheck, Truck, CreditCard, Sparkles, Droplets, Leaf } from "lucide-react";
 
 const ProductHero = () => {
