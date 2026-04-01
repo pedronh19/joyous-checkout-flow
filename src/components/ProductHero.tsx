@@ -1,133 +1,172 @@
 import { motion } from "framer-motion";
 import productImage from "@/assets/product-hero.png";
-import { ShieldCheck, Truck, CreditCard, Sparkles, Droplets, Leaf } from "lucide-react";
+import { ShieldCheck, Truck, CreditCard, Sparkles, ArrowDown } from "lucide-react";
 
 const ProductHero = () => {
   return (
     <section id="inicio" className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
-      {/* Decorative blobs */}
-      <div className="absolute top-20 -left-40 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
-      <div className="absolute bottom-10 -right-40 w-80 h-80 rounded-full bg-accent/15 blur-3xl" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-10 -left-32 w-[500px] h-[500px] rounded-full bg-primary/20 blur-3xl"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl"
+        />
+        <motion.div
+          animate={{ y: [0, -20, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/3 left-1/4 w-2 h-2 rounded-full bg-accent/40"
+        />
+        <motion.div
+          animate={{ y: [0, 15, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute top-1/2 right-1/3 w-3 h-3 rounded-full bg-primary-foreground/10"
+        />
+      </div>
 
-      <div className="container mx-auto px-4 py-16 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Product Image */}
+      <div className="container mx-auto px-4 pt-28 pb-16 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Product Info — left side */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
+            initial={{ opacity: 0, x: -80 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative flex justify-center"
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="space-y-8 text-center lg:text-left order-2 lg:order-1"
           >
-            <div className="relative">
-              {/* Glow behind product */}
-              <div className="absolute inset-0 bg-gradient-to-b from-primary/30 to-accent/20 blur-3xl rounded-full scale-90" />
-              <img
-                src={productImage}
-                alt="Shampoo Piocepse - Limpeza Profunda com Extrato de Neem"
-                className="relative z-10 w-72 md:w-80 lg:w-96 h-auto drop-shadow-2xl animate-float"
-              />
-            </div>
-
-            {/* Floating badges */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="absolute top-8 right-4 lg:right-8 glass-card rounded-2xl px-4 py-3 flex items-center gap-2"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 text-accent px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-widest"
             >
-              <Leaf className="w-5 h-5 text-success" />
-              <span className="text-sm font-semibold text-primary-foreground">Extrato de Neem</span>
+              <Sparkles className="w-4 h-4" />
+              Lançamento Exclusivo
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.7, duration: 0.5 }}
-              className="absolute bottom-16 left-0 lg:left-4 glass-card rounded-2xl px-4 py-3 flex items-center gap-2"
-            >
-              <Droplets className="w-5 h-5 text-accent" />
-              <span className="text-sm font-semibold text-primary-foreground">200ml</span>
-            </motion.div>
-          </motion.div>
-
-          {/* Product Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="space-y-8 text-center lg:text-left"
-          >
             <div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="inline-flex items-center gap-2 bg-accent/20 text-accent px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wider mb-4"
-              >
-                <Sparkles className="w-4 h-4" />
-                Nova Embalagem
-              </motion.div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-tight text-primary-foreground">
-                Shampoo Piocepse
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.1] text-primary-foreground">
+                Shampoo
+                <br />
+                <span className="text-gradient-gold">Piocepse</span>
               </h1>
-              <p className="text-xl md:text-2xl text-primary-foreground/70 mt-3 font-light">
-                Limpeza Profunda com Extrato de Neem
+              <p className="text-xl md:text-2xl text-primary-foreground/60 mt-4 font-light leading-relaxed">
+                Limpeza Profunda com Extrato de Neem para cabelos limpos, protegidos e sem complicações.
               </p>
             </div>
 
-            <p className="text-primary-foreground/60 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Para todos os tipos de cabelos. Cabelos limpos, protegidos e sem complicações. 
-              Fórmula exclusiva com Extrato de Neem para uma limpeza profunda e revitalizante.
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="flex items-end gap-4 justify-center lg:justify-start"
+            >
+              <div>
+                <span className="text-primary-foreground/30 line-through text-lg block">R$ 59,90</span>
+                <span className="text-5xl md:text-6xl font-black text-primary-foreground">
+                  R$ 39<span className="text-3xl">,90</span>
+                </span>
+              </div>
+              <span className="bg-accent text-accent-foreground text-sm font-black px-4 py-2 rounded-full animate-pulse-soft mb-2">
+                -33% OFF
+              </span>
+            </motion.div>
+
+            <p className="text-primary-foreground/40 text-sm">
+              ou 3x de <strong className="text-primary-foreground/70">R$ 13,30</strong> sem juros no cartão
             </p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex items-baseline gap-4 justify-center lg:justify-start"
+              transition={{ delay: 0.7 }}
+              className="flex flex-col sm:flex-row gap-4"
             >
-              <span className="text-primary-foreground/40 line-through text-xl">R$ 59,90</span>
-              <span className="text-5xl font-extrabold text-primary-foreground">R$ 39,90</span>
-              <span className="bg-accent text-accent-foreground text-sm font-bold px-3 py-1.5 rounded-full">
-                -33% OFF
-              </span>
+              <motion.a
+                href="#checkout"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-lg font-black shadow-2xl shadow-accent/40 transition-all"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                <ShoppingCartIcon />
+                <span className="text-foreground uppercase tracking-wide">Comprar Agora</span>
+              </motion.a>
             </motion.div>
 
-            <div className="text-primary-foreground/50 text-sm">
-              ou 3x de <strong className="text-primary-foreground/80">R$ 13,30</strong> sem juros
-            </div>
-
-            <motion.a
-              href="#checkout"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-block w-full md:w-auto text-center px-12 py-5 rounded-2xl text-lg font-extrabold shadow-2xl shadow-accent/30 transition-all animate-pulse-soft"
-              style={{ background: "var(--gradient-gold)" }}
-            >
-              <span className="text-foreground">COMPRAR AGORA</span>
-            </motion.a>
-
             {/* Trust badges */}
-            <div className="flex flex-wrap gap-6 pt-2 text-sm text-primary-foreground/50 justify-center lg:justify-start">
+            <div className="flex flex-wrap gap-6 pt-4 text-sm text-primary-foreground/40 justify-center lg:justify-start">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-success" />
                 Compra Segura
               </div>
               <div className="flex items-center gap-2">
                 <Truck className="w-5 h-5 text-accent" />
-                Entrega para todo Brasil
+                Entrega Nacional
               </div>
               <div className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-primary-foreground/60" />
+                <CreditCard className="w-5 h-5 text-primary-foreground/50" />
                 Até 3x sem juros
               </div>
             </div>
           </motion.div>
+
+          {/* Product Image — right side */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+            className="relative flex justify-center order-1 lg:order-2"
+          >
+            <div className="relative">
+              {/* Circular glow */}
+              <motion.div
+                animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inset-0 bg-gradient-to-b from-primary/40 to-accent/20 blur-3xl rounded-full scale-110"
+              />
+              <motion.img
+                src={productImage}
+                alt="Shampoo Piocepse - Limpeza Profunda com Extrato de Neem"
+                className="relative z-10 w-72 md:w-80 lg:w-[420px] h-auto drop-shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+                animate={{ y: [0, -15, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </div>
+          </motion.div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+          className="flex justify-center mt-12"
+        >
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="flex flex-col items-center gap-2 text-primary-foreground/30 cursor-pointer"
+            onClick={() => document.querySelector("#beneficios")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            <span className="text-xs uppercase tracking-widest font-bold">Saiba mais</span>
+            <ArrowDown className="w-5 h-5" />
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
 };
+
+const ShoppingCartIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+  </svg>
+);
 
 export default ProductHero;

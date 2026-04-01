@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingBag } from "lucide-react";
 import logo from "@/assets/logo-piocepse.png";
 
 const navLinks = [
   { label: "Início", href: "#inicio" },
   { label: "Benefícios", href: "#beneficios" },
   { label: "Depoimentos", href: "#depoimentos" },
+  { label: "FAQ", href: "#faq" },
   { label: "Comprar", href: "#checkout" },
 ];
 
@@ -28,25 +29,25 @@ const Header = () => {
 
   return (
     <motion.header
-      initial={{ y: -80 }}
+      initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-background/90 backdrop-blur-xl shadow-lg border-b border-border/50"
+          ? "bg-background/95 backdrop-blur-2xl shadow-xl border-b border-border/30"
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 flex items-center justify-between h-16">
-        <img src={logo} alt="Piocepse" className="h-8 md:h-10" />
+      <div className="container mx-auto px-4 flex items-center justify-between h-20">
+        <img src={logo} alt="Piocepse" className="h-16 md:h-20 lg:h-24" />
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleClick(link.href)}
-              className={`text-sm font-semibold tracking-wide transition-colors ${
+              className={`text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 ${
                 scrolled
                   ? "text-foreground/70 hover:text-primary"
                   : "text-primary-foreground/80 hover:text-primary-foreground"
@@ -57,18 +58,22 @@ const Header = () => {
           ))}
           <button
             onClick={() => handleClick("#checkout")}
-            className="px-5 py-2 rounded-full text-sm font-bold bg-accent text-accent-foreground hover:brightness-110 transition-all"
+            className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-extrabold uppercase tracking-wide transition-all hover:scale-105 hover:shadow-lg"
+            style={{ background: "var(--gradient-gold)" }}
           >
-            Comprar Agora
+            <ShoppingBag className="w-4 h-4" />
+            <span className="text-foreground">Comprar</span>
           </button>
         </nav>
 
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className={`md:hidden p-2 ${scrolled ? "text-foreground" : "text-primary-foreground"}`}
+          className={`md:hidden p-2 rounded-lg transition-colors ${
+            scrolled ? "text-foreground hover:bg-muted" : "text-primary-foreground hover:bg-primary-foreground/10"
+          }`}
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
         </button>
       </div>
 
@@ -79,18 +84,25 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border"
+            className="md:hidden bg-background/98 backdrop-blur-2xl border-b border-border"
           >
-            <div className="flex flex-col items-center gap-4 py-6">
+            <div className="flex flex-col items-center gap-3 py-6">
               {navLinks.map((link) => (
                 <button
                   key={link.href}
                   onClick={() => handleClick(link.href)}
-                  className="text-foreground/80 hover:text-primary font-semibold text-base"
+                  className="text-foreground/80 hover:text-primary font-bold text-lg uppercase tracking-wide"
                 >
                   {link.label}
                 </button>
               ))}
+              <button
+                onClick={() => handleClick("#checkout")}
+                className="mt-2 px-8 py-3 rounded-full font-extrabold text-foreground"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                COMPRAR AGORA
+              </button>
             </div>
           </motion.div>
         )}
