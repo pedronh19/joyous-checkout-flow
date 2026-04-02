@@ -6,9 +6,7 @@ import logo from "@/assets/logo-piocepse.png";
 const navLinks = [
   { label: "Início", href: "#inicio" },
   { label: "Benefícios", href: "#beneficios" },
-  { label: "Depoimentos", href: "#depoimentos" },
   { label: "FAQ", href: "#faq" },
-  { label: "Comprar", href: "#checkout" },
 ];
 
 const Header = () => {
