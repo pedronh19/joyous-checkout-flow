@@ -1,47 +1,51 @@
 import { motion } from "framer-motion";
 import { Leaf, Sparkles, Shield, Droplets } from "lucide-react";
+import { FeatureCard } from "@/components/ui/feature-card";
 
 const benefits = [
   {
-    icon: Leaf,
+    icon: <Leaf className="w-8 h-8 text-success" />,
     title: "Extrato de Neem",
     description: "Ingrediente natural com propriedades de limpeza profunda e proteção capilar comprovada.",
-    color: "text-success",
-    bg: "bg-success/10",
-    border: "border-success/20",
   },
   {
-    icon: Sparkles,
+    icon: <Sparkles className="w-8 h-8 text-primary" />,
     title: "Limpeza Profunda",
     description: "Remove resíduos e impurezas sem agredir os fios, deixando os cabelos macios e brilhantes.",
-    color: "text-primary",
-    bg: "bg-primary/10",
-    border: "border-primary/20",
   },
   {
-    icon: Shield,
+    icon: <Shield className="w-8 h-8 text-trust" />,
     title: "Proteção Completa",
     description: "Protege os cabelos do dia a dia, mantendo-os saudáveis, hidratados e com vida.",
-    color: "text-trust",
-    bg: "bg-trust/10",
-    border: "border-trust/20",
   },
   {
-    icon: Droplets,
+    icon: <Droplets className="w-8 h-8 text-accent" />,
     title: "Todos os Tipos de Cabelo",
     description: "Fórmula versátil para cabelos lisos, cacheados, crespos e ondulados.",
-    color: "text-accent",
-    bg: "bg-accent/10",
-    border: "border-accent/20",
   },
 ];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.2 },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
 
 const BenefitsSection = () => {
   return (
     <section id="beneficios" className="py-24 bg-background relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      
-      {/* Decorative background elements */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
 
@@ -62,32 +66,23 @@ const BenefitsSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {benefits.map((benefit, i) => (
-            <motion.div
-              key={benefit.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className={`relative p-8 rounded-3xl bg-card border ${benefit.border} hover:shadow-2xl hover:shadow-primary/5 transition-all duration-300 group text-center`}
-            >
-              <div className={`w-16 h-16 rounded-2xl ${benefit.bg} flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300`}>
-                <benefit.icon className={`w-8 h-8 ${benefit.color}`} />
-              </div>
-              <h3 className="font-bold text-lg mb-3 text-foreground font-sans">
-                {benefit.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {benefit.description}
-              </p>
-              
-              {/* Bottom accent line */}
-              <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-1/2 h-0.5 ${benefit.bg} transition-all duration-300 rounded-full`} />
+        <motion.div
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+        >
+          {benefits.map((benefit) => (
+            <motion.div key={benefit.title} variants={itemVariants}>
+              <FeatureCard
+                icon={benefit.icon}
+                title={benefit.title}
+                description={benefit.description}
+              />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
