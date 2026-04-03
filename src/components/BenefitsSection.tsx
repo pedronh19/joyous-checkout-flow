@@ -8,24 +8,32 @@ const benefits = [
     title: "Extrato de Neem",
     description: "Ingrediente natural com propriedades de limpeza profunda e proteção capilar comprovada.",
     glowColor: "green" as const,
+    color: "text-success",
+    bg: "bg-success/10",
   },
   {
     icon: Sparkles,
     title: "Limpeza Profunda",
     description: "Remove resíduos e impurezas sem agredir os fios, deixando os cabelos macios e brilhantes.",
     glowColor: "purple" as const,
+    color: "text-primary",
+    bg: "bg-primary/10",
   },
   {
     icon: Shield,
     title: "Proteção Completa",
     description: "Protege os cabelos do dia a dia, mantendo-os saudáveis, hidratados e com vida.",
     glowColor: "blue" as const,
+    color: "text-trust",
+    bg: "bg-trust/10",
   },
   {
     icon: Droplets,
     title: "Todos os Tipos de Cabelo",
     description: "Fórmula versátil para cabelos lisos, cacheados, crespos e ondulados.",
     glowColor: "orange" as const,
+    color: "text-accent",
+    bg: "bg-accent/10",
   },
 ];
 
@@ -85,10 +93,10 @@ const BenefitsSection = () => {
                 className="w-full h-auto !aspect-auto"
               >
                 <div className="flex flex-col items-center text-center p-4 relative z-10">
-                  <div className="w-14 h-14 rounded-2xl bg-muted/20 flex items-center justify-center mb-4">
-                    <benefit.icon className="w-7 h-7 text-foreground" />
+                  <div className={`w-16 h-16 rounded-2xl ${benefit.bg} flex items-center justify-center mb-5`}>
+                    <benefit.icon className={`w-8 h-8 ${benefit.color}`} />
                   </div>
-                  <h3 className="font-bold text-lg mb-2 text-foreground">
+                  <h3 className="font-bold text-lg mb-3 text-foreground">
                     {benefit.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
