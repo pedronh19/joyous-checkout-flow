@@ -1,27 +1,31 @@
 import { motion } from "framer-motion";
 import { Leaf, Sparkles, Shield, Droplets } from "lucide-react";
-import { FeatureCard } from "@/components/ui/feature-card";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 const benefits = [
   {
-    icon: <Leaf className="w-8 h-8 text-success" />,
+    icon: Leaf,
     title: "Extrato de Neem",
     description: "Ingrediente natural com propriedades de limpeza profunda e proteção capilar comprovada.",
+    glowColor: "green" as const,
   },
   {
-    icon: <Sparkles className="w-8 h-8 text-primary" />,
+    icon: Sparkles,
     title: "Limpeza Profunda",
     description: "Remove resíduos e impurezas sem agredir os fios, deixando os cabelos macios e brilhantes.",
+    glowColor: "purple" as const,
   },
   {
-    icon: <Shield className="w-8 h-8 text-trust" />,
+    icon: Shield,
     title: "Proteção Completa",
     description: "Protege os cabelos do dia a dia, mantendo-os saudáveis, hidratados e com vida.",
+    glowColor: "blue" as const,
   },
   {
-    icon: <Droplets className="w-8 h-8 text-accent" />,
+    icon: Droplets,
     title: "Todos os Tipos de Cabelo",
     description: "Fórmula versátil para cabelos lisos, cacheados, crespos e ondulados.",
+    glowColor: "orange" as const,
   },
 ];
 
@@ -29,12 +33,12 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.2 },
+    transition: { staggerChildren: 0.15 },
   },
 };
 
 const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
+  hidden: { y: 30, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
@@ -67,7 +71,7 @@ const BenefitsSection = () => {
         </motion.div>
 
         <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -75,11 +79,23 @@ const BenefitsSection = () => {
         >
           {benefits.map((benefit) => (
             <motion.div key={benefit.title} variants={itemVariants}>
-              <FeatureCard
-                icon={benefit.icon}
-                title={benefit.title}
-                description={benefit.description}
-              />
+              <GlowCard
+                glowColor={benefit.glowColor}
+                customSize
+                className="w-full h-auto !aspect-auto"
+              >
+                <div className="flex flex-col items-center text-center p-4 relative z-10">
+                  <div className="w-14 h-14 rounded-2xl bg-muted/20 flex items-center justify-center mb-4">
+                    <benefit.icon className="w-7 h-7 text-foreground" />
+                  </div>
+                  <h3 className="font-bold text-lg mb-2 text-foreground">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {benefit.description}
+                  </p>
+                </div>
+              </GlowCard>
             </motion.div>
           ))}
         </motion.div>
