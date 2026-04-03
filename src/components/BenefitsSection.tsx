@@ -8,24 +8,32 @@ const benefits = [
     title: "Extrato de Neem",
     description: "Ingrediente natural com propriedades de limpeza profunda e proteção capilar comprovada.",
     glowColor: "green" as const,
+    color: "text-success",
+    bg: "bg-success/10",
   },
   {
     icon: Sparkles,
     title: "Limpeza Profunda",
     description: "Remove resíduos e impurezas sem agredir os fios, deixando os cabelos macios e brilhantes.",
     glowColor: "purple" as const,
+    color: "text-primary",
+    bg: "bg-primary/10",
   },
   {
     icon: Shield,
     title: "Proteção Completa",
     description: "Protege os cabelos do dia a dia, mantendo-os saudáveis, hidratados e com vida.",
     glowColor: "blue" as const,
+    color: "text-trust",
+    bg: "bg-trust/10",
   },
   {
     icon: Droplets,
     title: "Todos os Tipos de Cabelo",
     description: "Fórmula versátil para cabelos lisos, cacheados, crespos e ondulados.",
     glowColor: "orange" as const,
+    color: "text-accent",
+    bg: "bg-accent/10",
   },
 ];
 
