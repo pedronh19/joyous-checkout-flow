@@ -2,7 +2,11 @@ import { motion } from "framer-motion";
 import productImage from "@/assets/product-hero.png";
 import { ShieldCheck, Truck, CreditCard, Sparkles, ArrowDown } from "lucide-react";
 
-const ProductHero = () => {
+interface ProductHeroProps {
+  onBuyClick?: () => void;
+}
+
+const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
   return (
     <section id="inicio" className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
       {/* Animated background elements */}
