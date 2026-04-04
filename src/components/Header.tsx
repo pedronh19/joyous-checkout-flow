@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X, ShoppingBag, ShoppingCart } from "lucide-react";
 import logo from "@/assets/logo-piocepse.png";
 
 const navLinks = [
@@ -9,7 +9,11 @@ const navLinks = [
   { label: "FAQ", href: "#faq" },
 ];
 
-const Header = () => {
+interface HeaderProps {
+  onCartOpen?: () => void;
+}
+
+const Header = ({ onCartOpen }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -55,24 +59,44 @@ const Header = () => {
             </button>
           ))}
           <button
-            onClick={() => handleClick("#checkout")}
+            onClick={onCartOpen}
             className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-extrabold uppercase tracking-wide transition-all hover:scale-105 hover:shadow-lg"
             style={{ background: "var(--gradient-gold)" }}
           >
             <ShoppingBag className="w-4 h-4" />
             <span className="text-foreground">Comprar</span>
           </button>
+          <button
+            onClick={onCartOpen}
+            className={`p-2.5 rounded-full transition-all hover:scale-110 ${
+              scrolled
+                ? "text-foreground/70 hover:text-primary hover:bg-muted"
+                : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
+            }`}
+          >
+            <ShoppingCart className="w-5 h-5" />
+          </button>
         </nav>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className={`md:hidden p-2 rounded-lg transition-colors ${
-            scrolled ? "text-foreground hover:bg-muted" : "text-primary-foreground hover:bg-primary-foreground/10"
-          }`}
-        >
-          {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
-        </button>
+        {/* Mobile right side */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={onCartOpen}
+            className={`p-2 rounded-lg transition-colors ${
+              scrolled ? "text-foreground hover:bg-muted" : "text-primary-foreground hover:bg-primary-foreground/10"
+            }`}
+          >
+            <ShoppingCart className="w-6 h-6" />
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className={`p-2 rounded-lg transition-colors ${
+              scrolled ? "text-foreground hover:bg-muted" : "text-primary-foreground hover:bg-primary-foreground/10"
+            }`}
+          >
+            {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -95,7 +119,7 @@ const Header = () => {
                 </button>
               ))}
               <button
-                onClick={() => handleClick("#checkout")}
+                onClick={() => { setMobileOpen(false); onCartOpen?.(); }}
                 className="mt-2 px-8 py-3 rounded-full font-extrabold text-foreground"
                 style={{ background: "var(--gradient-gold)" }}
               >

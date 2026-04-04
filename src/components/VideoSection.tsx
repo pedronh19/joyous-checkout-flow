@@ -79,13 +79,13 @@ const VideoSection = () => {
                 </motion.li>
               ))}
             </ul>
-            <motion.a
-              href="#checkout"
+            <motion.button
+              onClick={onBuyClick}
               whileHover={{ x: 5 }}
               className="inline-flex items-center gap-2 text-accent font-bold text-lg mt-4 hover:gap-4 transition-all"
             >
               Experimente agora <ArrowRight className="w-5 h-5" />
-            </motion.a>
+            </motion.button>
           </motion.div>
         </div>
       </div>
