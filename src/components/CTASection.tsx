@@ -1,7 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Zap } from "lucide-react";
 
-const CTASection = () => {
+interface CTASectionProps {
+  onBuyClick?: () => void;
+}
+
+const CTASection = ({ onBuyClick }: CTASectionProps) => {
   return (
     <section className="py-20 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <motion.div
