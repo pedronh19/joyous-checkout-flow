@@ -2,7 +2,11 @@ import { motion } from "framer-motion";
 import { Play, ArrowRight } from "lucide-react";
 import productImage from "@/assets/product-hero.png";
 
-const VideoSection = () => {
+interface VideoSectionProps {
+  onBuyClick?: () => void;
+}
+
+const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
   return (
     <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <div className="absolute inset-0 overflow-hidden">
@@ -79,13 +83,13 @@ const VideoSection = () => {
                 </motion.li>
               ))}
             </ul>
-            <motion.a
-              href="#checkout"
+            <motion.button
+              onClick={onBuyClick}
               whileHover={{ x: 5 }}
               className="inline-flex items-center gap-2 text-accent font-bold text-lg mt-4 hover:gap-4 transition-all"
             >
               Experimente agora <ArrowRight className="w-5 h-5" />
-            </motion.a>
+            </motion.button>
           </motion.div>
         </div>
       </div>

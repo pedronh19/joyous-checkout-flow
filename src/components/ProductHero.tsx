@@ -2,7 +2,11 @@ import { motion } from "framer-motion";
 import productImage from "@/assets/product-hero.png";
 import { ShieldCheck, Truck, CreditCard, Sparkles, ArrowDown } from "lucide-react";
 
-const ProductHero = () => {
+interface ProductHeroProps {
+  onBuyClick?: () => void;
+}
+
+const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
   return (
     <section id="inicio" className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
       {/* Animated background elements */}
@@ -86,8 +90,8 @@ const ProductHero = () => {
               transition={{ delay: 0.7 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <motion.a
-                href="#checkout"
+              <motion.button
+                onClick={onBuyClick}
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-lg font-black shadow-2xl shadow-accent/40 transition-all"
@@ -95,7 +99,7 @@ const ProductHero = () => {
               >
                 <ShoppingCartIcon />
                 <span className="text-foreground uppercase tracking-wide">Comprar Agora</span>
-              </motion.a>
+              </motion.button>
             </motion.div>
 
             {/* Trust badges */}
