@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ShoppingCart } from "lucide-react";
 
@@ -21,109 +21,119 @@ interface ProductGalleryProps {
 const ProductGallery = ({ onBuyClick }: ProductGalleryProps) => {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, scale: 1 });
 
   const go = (dir: number) => {
     setDirection(dir);
     setCurrent((prev) => (prev + dir + images.length) % images.length);
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const { left, top, width, height } = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - left;
-    const y = e.clientY - top;
-    setTilt({
-      rotateX: ((y - height / 2) / (height / 2)) * -6,
-      rotateY: ((x - width / 2) / (width / 2)) * 6,
-      scale: 1.03,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, scale: 1 });
-  };
-
   const variants = {
-    enter: (d: number) => ({ x: d > 0 ? 300 : -300, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (d: number) => ({ x: d > 0 ? -300 : 300, opacity: 0 }),
+    enter: (d: number) => ({ x: d > 0 ? 300 : -300, opacity: 0, scale: 0.9 }),
+    center: { x: 0, opacity: 1, scale: 1 },
+    exit: (d: number) => ({ x: d > 0 ? -300 : 300, opacity: 0, scale: 0.9 }),
   };
 
   return (
-    <section className="py-20 md:py-28" style={{ background: "var(--gradient-hero)" }}>
-      <div className="container mx-auto px-4 flex flex-col items-center gap-8 max-w-lg">
-        {/* Gallery card */}
-        <div
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="relative w-full aspect-square rounded-3xl overflow-hidden cursor-grab select-none"
-          style={{
-            transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale3d(${tilt.scale},${tilt.scale},${tilt.scale})`,
-            transition: tilt.scale === 1 ? "transform 0.4s ease" : "transform 0.1s ease-out",
-          }}
+    <section className="relative py-20 md:py-28 bg-background overflow-hidden">
+      {/* Wave top */}
+      <div className="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-16 md:h-24">
+          <path
+            d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+            fill="hsl(var(--foreground) / 0.04)"
+          />
+        </svg>
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
         >
-          <AnimatePresence custom={direction} mode="wait">
-            <motion.img
-              key={current}
-              src={images[current].src}
-              alt={images[current].alt}
-              loading="lazy"
-              width={800}
-              height={800}
-              custom={direction}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </AnimatePresence>
+          <span className="text-primary font-bold text-sm uppercase tracking-widest">Galeria</span>
+          <h2 className="text-3xl md:text-5xl font-serif mt-3 text-foreground">
+            Conheça Nosso Produto
+          </h2>
+        </motion.div>
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+        <div className="flex flex-col lg:flex-row items-center gap-8 max-w-5xl mx-auto">
+          {/* Main image */}
+          <div className="relative w-full lg:w-2/3 aspect-[4/3] rounded-3xl overflow-hidden bg-muted">
+            <AnimatePresence custom={direction} mode="wait">
+              <motion.img
+                key={current}
+                src={images[current].src}
+                alt={images[current].alt}
+                loading="lazy"
+                width={800}
+                height={600}
+                custom={direction}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </AnimatePresence>
 
-          <button
-            onClick={() => go(-1)}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
-            aria-label="Foto anterior"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => go(1)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
-            aria-label="Próxima foto"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+            <button
+              onClick={() => go(-1)}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
+              aria-label="Foto anterior"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => go(1)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
+              aria-label="Próxima foto"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-            {images.map((_, i) => (
+          {/* Thumbnails + CTA */}
+          <div className="flex flex-row lg:flex-col gap-3 items-center">
+            {images.map((img, i) => (
               <button
                 key={i}
                 onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  i === current ? "bg-accent w-6" : "bg-primary-foreground/40"
+                className={`w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 ${
+                  i === current
+                    ? "border-primary ring-2 ring-primary/30 scale-110"
+                    : "border-transparent opacity-60 hover:opacity-100"
                 }`}
-                aria-label={`Ver foto ${i + 1}`}
-              />
+              >
+                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+              </button>
             ))}
+
+            <motion.button
+              onClick={onBuyClick}
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.95 }}
+              className="mt-2 w-16 h-16 md:w-20 md:h-20 rounded-xl flex items-center justify-center shadow-lg shadow-accent/30"
+              style={{ background: "var(--gradient-gold)" }}
+              aria-label="Comprar Agora"
+            >
+              <ShoppingCart className="w-6 h-6 text-foreground" />
+            </motion.button>
           </div>
         </div>
+      </div>
 
-        <motion.button
-          onClick={onBuyClick}
-          whileHover={{ scale: 1.04, y: -2 }}
-          whileTap={{ scale: 0.97 }}
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-black text-foreground shadow-xl shadow-accent/30 uppercase tracking-wide"
-          style={{ background: "var(--gradient-gold)" }}
-        >
-          <ShoppingCart className="w-5 h-5" />
-          Comprar Agora
-        </motion.button>
+      {/* Wave bottom */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-16 md:h-24">
+          <path
+            d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+            fill="hsl(var(--foreground) / 0.04)"
+          />
+        </svg>
       </div>
     </section>
   );
