@@ -5,6 +5,7 @@ import ProductStats from "@/components/ProductStats";
 import BenefitsSection from "@/components/BenefitsSection";
 import VideoSection from "@/components/VideoSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import ProductGallery from "@/components/ProductGallery";
 import CTASection from "@/components/CTASection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
@@ -22,6 +23,7 @@ const Index = () => {
       <CTASection onBuyClick={openCart} />
       <TestimonialsSection />
       <VideoSection onBuyClick={openCart} />
+      <ProductGallery onBuyClick={openCart} />
       <ProductStats />
       <FAQSection />
       <Footer />
