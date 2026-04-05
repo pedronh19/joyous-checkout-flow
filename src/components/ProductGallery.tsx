@@ -53,118 +53,77 @@ const ProductGallery = ({ onBuyClick }: ProductGalleryProps) => {
 
   return (
     <section className="py-20 md:py-28" style={{ background: "var(--gradient-hero)" }}>
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
+      <div className="container mx-auto px-4 flex flex-col items-center gap-8 max-w-lg">
+        {/* Gallery card */}
+        <div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className="relative w-full aspect-square rounded-3xl overflow-hidden cursor-grab select-none"
+          style={{
+            transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale3d(${tilt.scale},${tilt.scale},${tilt.scale})`,
+            transition: tilt.scale === 1 ? "transform 0.4s ease" : "transform 0.1s ease-out",
+          }}
         >
-          <h2 className="text-3xl md:text-4xl font-serif text-primary-foreground mb-3">
-            Conheça o <span className="text-gradient-gold">Produto</span>
-          </h2>
-          <p className="text-primary-foreground/50 max-w-md mx-auto">
-            Veja de perto os detalhes do Shampoo Piocepse
-          </p>
-        </motion.div>
+          <AnimatePresence custom={direction} mode="wait">
+            <motion.img
+              key={current}
+              src={images[current].src}
+              alt={images[current].alt}
+              loading="lazy"
+              width={800}
+              height={800}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </AnimatePresence>
 
-        <div className="flex flex-col lg:flex-row items-center gap-10 max-w-5xl mx-auto">
-          {/* Gallery card */}
-          <div
-            ref={cardRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="relative w-full max-w-lg aspect-square rounded-3xl overflow-hidden cursor-grab select-none"
-            style={{
-              transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale3d(${tilt.scale},${tilt.scale},${tilt.scale})`,
-              transition: tilt.scale === 1 ? "transform 0.4s ease" : "transform 0.1s ease-out",
-            }}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+
+          <button
+            onClick={() => go(-1)}
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
+            aria-label="Foto anterior"
           >
-            <AnimatePresence custom={direction} mode="wait">
-              <motion.img
-                key={current}
-                src={images[current].src}
-                alt={images[current].alt}
-                loading="lazy"
-                width={800}
-                height={800}
-                custom={direction}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="absolute inset-0 w-full h-full object-cover"
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => go(1)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
+            aria-label="Próxima foto"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  i === current ? "bg-accent w-6" : "bg-primary-foreground/40"
+                }`}
+                aria-label={`Ver foto ${i + 1}`}
               />
-            </AnimatePresence>
-
-            {/* Gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-
-            {/* Nav buttons */}
-            <button
-              onClick={() => go(-1)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
-              aria-label="Foto anterior"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => go(1)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:bg-background transition-colors z-10"
-              aria-label="Próxima foto"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            {/* Dots */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-              {images.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                  className={`w-2.5 h-2.5 rounded-full transition-all ${
-                    i === current ? "bg-accent w-6" : "bg-primary-foreground/40"
-                  }`}
-                  aria-label={`Ver foto ${i + 1}`}
-                />
-              ))}
-            </div>
+            ))}
           </div>
-
-          {/* Info + CTA */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center lg:items-start gap-6 text-center lg:text-left"
-          >
-            <h3 className="text-2xl md:text-3xl font-serif text-primary-foreground">
-              Shampoo Piocepse
-            </h3>
-            <p className="text-primary-foreground/50 max-w-sm leading-relaxed">
-              Fórmula premium com Extrato de Neem. Limpeza profunda, proteção natural e fios visivelmente mais saudáveis desde a primeira aplicação.
-            </p>
-
-            <div className="flex items-end gap-3">
-              <span className="text-primary-foreground/30 line-through text-lg">R$ 59,90</span>
-              <span className="text-4xl font-black text-primary-foreground">
-                R$ 39<span className="text-2xl">,90</span>
-              </span>
-            </div>
-
-            <motion.button
-              onClick={onBuyClick}
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-black text-foreground shadow-xl shadow-accent/30 uppercase tracking-wide"
-              style={{ background: "var(--gradient-gold)" }}
-            >
-              <ShoppingCart className="w-5 h-5" />
-              Comprar Agora
-            </motion.button>
-          </motion.div>
         </div>
+
+        <motion.button
+          onClick={onBuyClick}
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.97 }}
+          className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-black text-foreground shadow-xl shadow-accent/30 uppercase tracking-wide"
+          style={{ background: "var(--gradient-gold)" }}
+        >
+          <ShoppingCart className="w-5 h-5" />
+          Comprar Agora
+        </motion.button>
       </div>
     </section>
   );
