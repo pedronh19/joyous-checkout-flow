@@ -50,18 +50,18 @@ function MarqueeRow({
   reverse?: boolean;
   speed?: number;
 }) {
-  const doubled = React.useMemo(() => [...data, ...data], [data]);
+  const tripled = React.useMemo(() => [...data, ...data, ...data], [data]);
   return (
     <div className="relative overflow-hidden w-full py-2">
       <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
       <div
-        className="flex w-max"
+        className="flex w-max will-change-transform"
         style={{
           animation: `marqueeScroll ${speed}s linear infinite ${reverse ? "reverse" : ""}`,
         }}
       >
-        {doubled.map((c, i) => (
+        {tripled.map((c, i) => (
           <Card key={`${c.name}-${i}`} card={c} />
         ))}
       </div>
