@@ -68,8 +68,8 @@ const TestimonialsSection = () => {
     <section id="depoimentos" className="pt-24 pb-28 bg-background relative overflow-visible">
       <style>{`
         @keyframes marqueeScroll {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-33.333%); }
         }
       `}</style>
 
