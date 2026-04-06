@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import ProductHero from "@/components/ProductHero";
-import ProductStats from "@/components/ProductStats";
+
 import BenefitsSection from "@/components/BenefitsSection";
 import VideoSection from "@/components/VideoSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -24,7 +24,7 @@ const Index = () => {
       <TestimonialsSection />
       <VideoSection onBuyClick={openCart} />
       <ProductGallery onBuyClick={openCart} />
-      <ProductStats />
+      
       <FAQSection />
       <Footer />
       <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
