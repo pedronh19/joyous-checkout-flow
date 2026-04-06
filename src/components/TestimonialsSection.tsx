@@ -65,7 +65,7 @@ const row2: TestimonialCardT[] = [
 
 const TestimonialsSection = () => {
   return (
-    <section id="depoimentos" className="py-24 bg-background relative overflow-hidden">
+    <section id="depoimentos" className="pt-24 pb-28 bg-background relative overflow-visible">
       <style>{`
         @keyframes marqueeScroll {
           0% { transform: translateX(0%); }
