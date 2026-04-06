@@ -23,7 +23,7 @@ const Index = () => {
       <CTASection onBuyClick={openCart} />
       <TestimonialsSection />
       <VideoSection onBuyClick={openCart} />
-      <ProductGallery onBuyClick={openCart} />
+      <ProductGallery />
       
       <FAQSection />
       <Footer />
