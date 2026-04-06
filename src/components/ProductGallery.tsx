@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ShoppingCart } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import gallery1 from "@/assets/product-gallery-1.jpg";
 import gallery2 from "@/assets/product-gallery-2.jpg";
@@ -46,22 +46,9 @@ const ProductGallery = ({ onBuyClick }: ProductGalleryProps) => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <span className="text-primary font-bold text-sm uppercase tracking-widest">Galeria</span>
-          <h2 className="text-3xl md:text-5xl font-serif mt-3 text-foreground">
-            Conheça Nosso Produto
-          </h2>
-        </motion.div>
-
-        <div className="flex flex-col lg:flex-row items-center gap-8 max-w-5xl mx-auto">
+        <div className="flex flex-col items-center max-w-3xl mx-auto">
           {/* Main image */}
-          <div className="relative w-full lg:w-2/3 aspect-[4/3] rounded-3xl overflow-hidden bg-muted">
+          <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-muted">
             <AnimatePresence custom={direction} mode="wait">
               <motion.img
                 key={current}
@@ -96,33 +83,16 @@ const ProductGallery = ({ onBuyClick }: ProductGalleryProps) => {
             </button>
           </div>
 
-          {/* Thumbnails + CTA */}
-          <div className="flex flex-row lg:flex-col gap-3 items-center">
-            {images.map((img, i) => (
-              <button
-                key={i}
-                onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                className={`w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 ${
-                  i === current
-                    ? "border-primary ring-2 ring-primary/30 scale-110"
-                    : "border-transparent opacity-60 hover:opacity-100"
-                }`}
-              >
-                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
-              </button>
-            ))}
-
-            <motion.button
-              onClick={onBuyClick}
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.95 }}
-              className="mt-2 w-16 h-16 md:w-20 md:h-20 rounded-xl flex items-center justify-center shadow-lg shadow-accent/30"
-              style={{ background: "var(--gradient-gold)" }}
-              aria-label="Comprar Agora"
-            >
-              <ShoppingCart className="w-6 h-6 text-foreground" />
-            </motion.button>
-          </div>
+          {/* Buy button */}
+          <motion.button
+            onClick={onBuyClick}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="mt-6 px-10 py-3 rounded-full text-lg font-bold shadow-lg shadow-accent/30 text-foreground"
+            style={{ background: "var(--gradient-gold)" }}
+          >
+            Comprar
+          </motion.button>
         </div>
       </div>
 
