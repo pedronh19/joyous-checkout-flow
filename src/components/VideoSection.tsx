@@ -55,7 +55,7 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-6"
           >
-            <span className="text-accent font-bold text-sm uppercase tracking-widest">Conheça o Produto</span>
+            {/* section label removed */}
             <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground leading-tight">
               A Ciência Por Trás
               <br />

@@ -37,7 +37,7 @@ const Card = ({ card }: { card: TestimonialCardT }) => (
         <Star key={j} className="w-4 h-4 fill-accent text-accent" />
       ))}
     </div>
-    <p className="text-muted-foreground text-sm leading-relaxed">"{card.text}"</p>
+    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">{card.text}</p>
   </div>
 );
 
