@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Truck, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface ShippingOption {
   name: string;
+  company?: string;
   price: number;
   days: number;
 }
@@ -13,13 +15,6 @@ interface ShippingCalculatorProps {
   selectedShipping: ShippingOption | null;
 }
 
-// Dados simulados enquanto a integração real não está ativa
-const mockShippingOptions: ShippingOption[] = [
-  { name: "PAC", price: 18.9, days: 8 },
-  { name: "SEDEX", price: 32.5, days: 3 },
-  { name: "Mini Envios", price: 14.2, days: 12 },
-];
-
 const ShippingCalculator = ({
   cep,
   onSelect,
@@ -28,16 +23,40 @@ const ShippingCalculator = ({
   const [options, setOptions] = useState<ShippingOption[]>([]);
   const [loading, setLoading] = useState(false);
   const [calculated, setCalculated] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleCalculate = async () => {
-    if (!cep || cep.replace(/\D/g, "").length < 8) return;
+    const cleanCep = (cep || "").replace(/\D/g, "");
+    if (cleanCep.length < 8) return;
 
     setLoading(true);
-    // TODO: Substituir por chamada real à API do Melhor Envio via edge function
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    setOptions(mockShippingOptions);
-    setCalculated(true);
-    setLoading(false);
+    setError(null);
+
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke(
+        "calculate-shipping",
+        { body: { cep: cleanCep } }
+      );
+
+      if (fnError) throw fnError;
+
+      if (data?.error) {
+        setError(data.error);
+        setOptions([]);
+      } else if (data?.options?.length > 0) {
+        setOptions(data.options);
+      } else {
+        setError("Nenhuma opção de frete disponível para este CEP.");
+        setOptions([]);
+      }
+    } catch (err) {
+      console.error("Erro ao calcular frete:", err);
+      setError("Erro ao calcular frete. Tente novamente.");
+      setOptions([]);
+    } finally {
+      setCalculated(true);
+      setLoading(false);
+    }
   };
 
   return (
@@ -68,6 +87,10 @@ const ShippingCalculator = ({
         </button>
       </div>
 
+      {error && calculated && (
+        <p className="text-sm text-destructive">{error}</p>
+      )}
+
       {calculated && options.length > 0 && (
         <div className="space-y-2">
           {options.map((opt) => (
@@ -89,6 +112,11 @@ const ShippingCalculator = ({
                 />
                 <div>
                   <span className="font-medium text-foreground">{opt.name}</span>
+                  {opt.company && (
+                    <span className="text-xs text-muted-foreground ml-1">
+                      ({opt.company})
+                    </span>
+                  )}
                   <span className="text-sm text-muted-foreground ml-2">
                     {opt.days} dias úteis
                   </span>
