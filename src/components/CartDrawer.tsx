@@ -19,6 +19,7 @@ interface CartItem {
 interface CartDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  addToCart?: boolean;
 }
 
 const PRODUCT: CartItem = {
@@ -30,8 +31,24 @@ const PRODUCT: CartItem = {
   quantity: 1,
 };
 
-const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
+const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
   const [items, setItems] = useState<CartItem[]>([{ ...PRODUCT }]);
+  const [step, setStep] = useState<"cart" | "checkout">("cart");
+  const [lastAddToCart, setLastAddToCart] = useState(false);
+
+  // Whenever addToCart toggles to true (drawer opens via buy button), ensure product is in cart
+  if (addToCart && !lastAddToCart) {
+    const existing = items.find(i => i.id === PRODUCT.id);
+    if (!existing) {
+      setItems([{ ...PRODUCT }]);
+    } else {
+      setItems(items.map(i => i.id === PRODUCT.id ? { ...i, quantity: i.quantity + 1 } : i));
+    }
+    setStep("cart");
+  }
+  if (addToCart !== lastAddToCart) {
+    setLastAddToCart(!!addToCart);
+  }
   const [step, setStep] = useState<"cart" | "checkout">("cart");
   const [form, setForm] = useState({
     name: "", email: "", cpf: "", phone: "",
