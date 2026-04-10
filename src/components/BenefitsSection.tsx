@@ -69,7 +69,7 @@ const BenefitsSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-primary font-bold text-sm uppercase tracking-widest">Benefícios</span>
+          {/* section label removed */}
           <h2 className="text-3xl md:text-5xl font-serif mt-3 text-foreground">
             Por Que Escolher o Piocepse?
           </h2>

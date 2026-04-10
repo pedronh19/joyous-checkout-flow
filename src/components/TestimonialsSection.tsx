@@ -269,7 +269,6 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <span className="text-primary font-bold text-sm uppercase tracking-widest">Depoimentos</span>
           <h2 className="text-3xl md:text-5xl font-serif mt-3 text-foreground">
             Quem Provou, <span className="text-gradient-gold">Aprovou</span>
           </h2>
@@ -280,8 +279,8 @@ const TestimonialsSection = () => {
       </div>
 
       <div className="space-y-4">
-        <MarqueeRow data={row1} speed={35} />
-        <MarqueeRow data={row2} speed={35} reverse />
+        <MarqueeRow data={row1} speed={80} />
+        <MarqueeRow data={row2} speed={80} reverse />
       </div>
       <div className="absolute -bottom-12 md:-bottom-20 left-0 w-full overflow-hidden leading-none z-10">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20">
