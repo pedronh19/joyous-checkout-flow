@@ -2,10 +2,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, Minus, Plus, Trash2, ShieldCheck, Truck, CreditCard, Lock,
-  ShoppingBag, ArrowRight, Tag
+  ShoppingBag, ArrowRight, Tag, Loader2
 } from "lucide-react";
 import productImage from "@/assets/product-hero.png";
 import ShippingCalculator from "./ShippingCalculator";
+import { supabase } from "@/integrations/supabase/client";
 
 interface CartItem {
   id: string;
