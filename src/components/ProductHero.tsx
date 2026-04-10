@@ -33,14 +33,14 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
         />
       </div>
 
-      <div className="container mx-auto px-4 pt-40 md:pt-48 pb-16 relative z-10">
+      <div className="container mx-auto px-4 pt-36 pb-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Product Info — left side */}
           <motion.div
             initial={{ opacity: 0, x: -80 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
-            className="space-y-8 text-center lg:text-left order-2 lg:order-1"
+            className="space-y-5 text-center lg:text-left order-2 lg:order-1"
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
             </motion.div>
 
             <div>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.1] text-primary-foreground">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] text-primary-foreground">
                 Shampoo
                 <br />
                 <span className="text-gradient-gold">Piocepse</span>
