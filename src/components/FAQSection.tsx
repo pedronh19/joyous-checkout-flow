@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     question: "Com que frequência posso usar o Piocepse?",
-    answer: "O Piocepse pode ser usado diariamente. Sua fórmula suave e equilibrada não resseca os fios, mesmo com o uso frequente.",
+    answer: "O Piocepse pode ser usado diariamente. Sua fórmula suave e equilibrada não resseca os fios, mantendo o cabelo brilhoso e hidratado.",
   },
   {
     question: "O produto é testado em animais?",
@@ -31,6 +31,10 @@ const faqs = [
   {
     question: "Posso parcelar minha compra?",
     answer: "Sim! Aceitamos pagamento em até 3x sem juros no cartão de crédito, além de Pix e boleto bancário.",
+  },
+  {
+    question: "Pode ser usado em crianças e em bebês?",
+    answer: "Sim! O Piocepse possui uma fórmula suave e segura, podendo ser utilizado em crianças e bebês sem preocupações.",
   },
 ];
 
