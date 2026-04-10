@@ -2,10 +2,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, Minus, Plus, Trash2, ShieldCheck, Truck, CreditCard, Lock,
-  ShoppingBag, ArrowRight, Tag
+  ShoppingBag, ArrowRight, Tag, Loader2
 } from "lucide-react";
 import productImage from "@/assets/product-hero.png";
 import ShippingCalculator from "./ShippingCalculator";
+import { supabase } from "@/integrations/supabase/client";
 
 interface CartItem {
   id: string;
@@ -81,9 +82,55 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Integração com Mercado Pago será configurada em breve!");
+    setIsProcessing(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('create-preference', {
+        body: {
+          items: items.map(item => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+          })),
+          payer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            cpf: form.cpf,
+          },
+          shipping: selectedShipping ? {
+            cost: selectedShipping.price,
+            address: {
+              zip_code: form.cep,
+              street_name: form.address,
+              street_number: form.number,
+              neighborhood: form.neighborhood,
+              city: form.city,
+              state: form.state,
+            },
+          } : null,
+        },
+      });
+
+      if (error) throw error;
+
+      if (data?.init_point) {
+        window.location.href = data.init_point;
+      } else {
+        throw new Error('URL de pagamento não recebida');
+      }
+    } catch (err: unknown) {
+      console.error('Checkout error:', err);
+      const message = err instanceof Error ? err.message : 'Erro desconhecido';
+      alert(`Erro ao processar pagamento: ${message}`);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const inputClass =
@@ -264,12 +311,20 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
 
                   <motion.button
                     type="submit"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full py-4 rounded-2xl text-base font-extrabold shadow-xl shadow-primary/20 text-primary-foreground transition-all"
+                    disabled={isProcessing}
+                    whileHover={{ scale: isProcessing ? 1 : 1.02 }}
+                    whileTap={{ scale: isProcessing ? 1 : 0.98 }}
+                    className="w-full py-4 rounded-2xl text-base font-extrabold shadow-xl shadow-primary/20 text-primary-foreground transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                     style={{ background: "var(--gradient-accent)" }}
                   >
-                    FINALIZAR COMPRA
+                    {isProcessing ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        PROCESSANDO...
+                      </>
+                    ) : (
+                      "FINALIZAR COMPRA"
+                    )}
                   </motion.button>
 
                   <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
