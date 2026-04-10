@@ -306,7 +306,31 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
                   </div>
 
                   {/* Frete */}
-                  <ShippingCalculator cep={form.cep} onSelect={setSelectedShipping} selectedShipping={selectedShipping} />
+                  <ShippingCalculator
+                    cep={form.cep}
+                    onCepChange={(cep) => {
+                      setForm((prev) => ({ ...prev, cep }));
+                      const cleanCep = cep.replace(/\D/g, "");
+                      if (cleanCep.length === 8) {
+                        fetch(`https://viacep.com.br/ws/${cleanCep}/json/`)
+                          .then((res) => res.json())
+                          .then((data) => {
+                            if (!data.erro) {
+                              setForm((prev) => ({
+                                ...prev,
+                                address: data.logradouro || prev.address,
+                                neighborhood: data.bairro || prev.neighborhood,
+                                city: data.localidade || prev.city,
+                                state: data.uf || prev.state,
+                              }));
+                            }
+                          })
+                          .catch(() => {});
+                      }
+                    }}
+                    onSelect={setSelectedShipping}
+                    selectedShipping={selectedShipping}
+                  />
 
                   {/* Resumo */}
                   <div className="space-y-3 p-4 rounded-xl bg-card border border-border">

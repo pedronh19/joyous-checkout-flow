@@ -10,23 +10,37 @@ interface ShippingOption {
 }
 
 interface ShippingCalculatorProps {
-  cep: string;
+  cep?: string;
+  onCepChange?: (cep: string) => void;
   onSelect: (option: ShippingOption) => void;
   selectedShipping: ShippingOption | null;
 }
 
 const ShippingCalculator = ({
-  cep,
+  cep: externalCep,
+  onCepChange,
   onSelect,
   selectedShipping,
 }: ShippingCalculatorProps) => {
+  const [localCep, setLocalCep] = useState(externalCep || "");
   const [options, setOptions] = useState<ShippingOption[]>([]);
   const [loading, setLoading] = useState(false);
   const [calculated, setCalculated] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Sync external cep if provided and different
+  if (externalCep && externalCep !== localCep && externalCep.replace(/\D/g, "").length === 8) {
+    setLocalCep(externalCep);
+  }
+
+  const handleCepInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setLocalCep(value);
+    onCepChange?.(value);
+  };
+
   const handleCalculate = async () => {
-    const cleanCep = (cep || "").replace(/\D/g, "");
+    const cleanCep = localCep.replace(/\D/g, "");
     if (cleanCep.length < 8) return;
 
     setLoading(true);
@@ -68,15 +82,16 @@ const ShippingCalculator = ({
 
       <div className="flex gap-3">
         <input
-          value={cep}
-          readOnly
-          placeholder="Digite o CEP acima"
-          className="flex-1 px-4 py-3 rounded-lg border border-input bg-muted text-foreground placeholder:text-muted-foreground"
+          value={localCep}
+          onChange={handleCepInput}
+          placeholder="Digite seu CEP"
+          maxLength={9}
+          className="flex-1 px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         />
         <button
           type="button"
           onClick={handleCalculate}
-          disabled={loading || !cep || cep.replace(/\D/g, "").length < 8}
+          disabled={loading || localCep.replace(/\D/g, "").length < 8}
           className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
         >
           {loading ? (
