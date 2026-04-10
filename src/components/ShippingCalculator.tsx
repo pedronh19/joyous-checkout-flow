@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 interface ShippingOption {
   name: string;
-  company: string;
+  company?: string;
   price: number;
   days: number;
 }
