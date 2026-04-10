@@ -73,16 +73,13 @@ const BenefitsSection = () => {
           viewport={{ once: true, margin: "-60px" }}
         >
           {benefits.map((benefit) => (
-            <motion.div key={benefit.title} variants={itemVariants}>
+            <motion.div key={benefit.title} variants={itemVariants} className="h-full">
               <GlowCard
-                glowColor={benefit.glowColor}
+                glowColor="blue"
                 customSize
-                className="w-full h-auto !aspect-auto"
+                className="w-full h-full !aspect-auto"
               >
-                <div className="flex flex-col items-center text-center p-4 relative z-10">
-                  <div className={`w-16 h-16 rounded-2xl ${benefit.bg} flex items-center justify-center mb-5`}>
-                    <benefit.icon className={`w-8 h-8 ${benefit.color}`} />
-                  </div>
+                <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
                   <h3 className="font-bold text-lg mb-3 text-foreground">
                     {benefit.title}
                   </h3>
