@@ -13,7 +13,17 @@ import CartDrawer from "@/components/CartDrawer";
 
 const Index = () => {
   const [cartOpen, setCartOpen] = useState(false);
-  const openCart = () => setCartOpen(true);
+  const [addSignal, setAddSignal] = useState(false);
+  
+  const openCart = () => {
+    setAddSignal(true);
+    setCartOpen(true);
+  };
+
+  const handleClose = () => {
+    setCartOpen(false);
+    setAddSignal(false);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -27,7 +37,7 @@ const Index = () => {
       
       <FAQSection />
       <Footer />
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer isOpen={cartOpen} onClose={handleClose} addToCart={addSignal} />
     </div>
   );
 };
