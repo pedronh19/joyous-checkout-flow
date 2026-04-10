@@ -42,7 +42,9 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between h-32">
-        <img src={logo} alt="Piocepse" className="h-28 md:h-36 lg:h-48" />
+        <button onClick={() => document.querySelector("#inicio")?.scrollIntoView({ behavior: "smooth" })} className="cursor-pointer">
+          <img src={logo} alt="Piocepse" className="h-28 md:h-36 lg:h-48" />
+        </button>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-6">
