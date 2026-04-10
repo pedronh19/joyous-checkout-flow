@@ -86,6 +86,7 @@ const BenefitsSection = () => {
                 className="w-full h-full !aspect-auto"
               >
                 <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
+                  <benefit.icon className="w-8 h-8 text-primary mb-5" />
                   <h3 className="font-bold text-lg mb-3 text-foreground">
                     {benefit.title}
                   </h3>
