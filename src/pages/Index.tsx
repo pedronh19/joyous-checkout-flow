@@ -31,7 +31,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header onCartOpen={justOpenCart} />
+      <Header onCartOpen={justOpenCart} onBuyClick={buyAndOpenCart} />
       <ProductHero onBuyClick={buyAndOpenCart} />
       <BenefitsSection />
       <CTASection onBuyClick={buyAndOpenCart} />
