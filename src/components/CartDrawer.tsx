@@ -311,12 +311,20 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
 
                   <motion.button
                     type="submit"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full py-4 rounded-2xl text-base font-extrabold shadow-xl shadow-primary/20 text-primary-foreground transition-all"
+                    disabled={isProcessing}
+                    whileHover={{ scale: isProcessing ? 1 : 1.02 }}
+                    whileTap={{ scale: isProcessing ? 1 : 0.98 }}
+                    className="w-full py-4 rounded-2xl text-base font-extrabold shadow-xl shadow-primary/20 text-primary-foreground transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                     style={{ background: "var(--gradient-accent)" }}
                   >
-                    FINALIZAR COMPRA
+                    {isProcessing ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        PROCESSANDO...
+                      </>
+                    ) : (
+                      "FINALIZAR COMPRA"
+                    )}
                   </motion.button>
 
                   <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
