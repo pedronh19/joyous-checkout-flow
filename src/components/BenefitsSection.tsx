@@ -1,24 +1,30 @@
 import { motion } from "framer-motion";
+import { Bug, Snowflake, Droplets, ShieldAlert, FlaskConical } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 const benefits = [
   {
+    icon: Bug,
     title: "Piolho & Lêndeas",
     description: "Ação pediculicida que elimina piolhos e lêndeas desde a primeira aplicação. A fórmula age diretamente no couro cabeludo, quebrando o ciclo de infestação de forma eficaz e segura.",
   },
   {
+    icon: Snowflake,
     title: "Caspa",
     description: "Combate a descamação e a coceira causadas pela caspa. Seus ativos antifúngicos regulam a renovação celular do couro cabeludo, proporcionando alívio duradouro e couro limpo.",
   },
   {
+    icon: Droplets,
     title: "Cabelo Oleoso",
     description: "Controla a oleosidade excessiva sem ressecar os fios. A limpeza profunda remove o excesso de sebo, mantendo os cabelos leves, soltos e com aspecto saudável por mais tempo.",
   },
   {
+    icon: ShieldAlert,
     title: "Seborreia",
     description: "Trata a dermatite seborreica com ação anti-inflamatória e antifúngica. Reduz a vermelhidão, irritação e as crostas no couro cabeludo, restaurando o equilíbrio natural da pele.",
   },
   {
+    icon: FlaskConical,
     title: "Composição",
     description: "Formulado com extrato de Neem e ativos naturais de alta performance. Livre de parabenos e ingredientes agressivos, garante um tratamento potente e ao mesmo tempo gentil com os fios.",
   },
