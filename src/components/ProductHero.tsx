@@ -70,9 +70,9 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
               className="flex items-end gap-4 justify-center lg:justify-start"
             >
               <div>
-                <span className="text-primary-foreground/30 line-through text-lg block">R$ 59,90</span>
+                <span className="text-primary-foreground/30 line-through text-lg block">R$ 45,00</span>
                 <span className="text-5xl md:text-6xl font-black text-primary-foreground">
-                  R$ 39<span className="text-3xl">,90</span>
+                  R$ 26<span className="text-3xl">,90</span>
                 </span>
               </div>
               <span className="bg-accent text-accent-foreground text-sm font-black px-4 py-2 rounded-full animate-pulse-soft mb-2">
@@ -81,7 +81,7 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
             </motion.div>
 
             <p className="text-primary-foreground/40 text-sm">
-              ou 3x de <strong className="text-primary-foreground/70">R$ 13,30</strong> sem juros no cartão
+              ou 3x de <strong className="text-primary-foreground/70">R$ 8,97</strong> sem juros no cartão
             </p>
 
             <motion.div

@@ -24,8 +24,8 @@ interface CartDrawerProps {
 const PRODUCT: CartItem = {
   id: "shampoo-piocepse",
   name: "Shampoo Piocepse 200ml",
-  price: 39.90,
-  originalPrice: 59.90,
+  price: 26.90,
+  originalPrice: 45.00,
   image: "",
   quantity: 1,
 };
