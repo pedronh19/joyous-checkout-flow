@@ -7,6 +7,7 @@ import {
 import productImage from "@/assets/product-hero.png";
 import ShippingCalculator from "./ShippingCalculator";
 import { supabase } from "@/integrations/supabase/client";
+import { maskCEP, maskCPF, maskPhone } from "@/lib/masks";
 
 interface CartItem {
   id: string;
@@ -80,7 +81,11 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    let masked = value;
+    if (name === "cep") masked = maskCEP(value);
+    else if (name === "cpf") masked = maskCPF(value);
+    else if (name === "phone") masked = maskPhone(value);
+    setForm((prev) => ({ ...prev, [name]: masked }));
 
     if (name === "cep") {
       const cleanCep = value.replace(/\D/g, "");
@@ -279,8 +284,8 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
                     <div className="grid grid-cols-2 gap-3">
                       <input name="name" placeholder="Nome completo" value={form.name} onChange={handleChange} required className={inputClass} />
                       <input name="email" type="email" placeholder="E-mail" value={form.email} onChange={handleChange} required className={inputClass} />
-                      <input name="cpf" placeholder="CPF" value={form.cpf} onChange={handleChange} required className={inputClass} />
-                      <input name="phone" placeholder="Telefone" value={form.phone} onChange={handleChange} required className={inputClass} />
+                      <input name="cpf" placeholder="CPF" value={form.cpf} onChange={handleChange} required maxLength={14} className={inputClass} />
+                      <input name="phone" placeholder="Telefone" value={form.phone} onChange={handleChange} required maxLength={15} className={inputClass} />
                     </div>
                   </div>
 
@@ -291,7 +296,7 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
                       Endereço de Entrega
                     </h3>
                     <div className="grid grid-cols-3 gap-3">
-                      <input name="cep" placeholder="CEP" value={form.cep} onChange={handleChange} required className={inputClass} />
+                      <input name="cep" placeholder="CEP" value={form.cep} onChange={handleChange} required maxLength={9} className={inputClass} />
                       <input name="address" placeholder="Rua / Avenida" value={form.address} onChange={handleChange} required className={`col-span-2 ${inputClass}`} />
                     </div>
                     <div className="grid grid-cols-3 gap-3">
