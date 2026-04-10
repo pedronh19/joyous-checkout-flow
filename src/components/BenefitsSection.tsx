@@ -1,47 +1,26 @@
 import { motion } from "framer-motion";
-import { Bug, Snowflake, Droplets, ShieldAlert, FlaskConical } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 const benefits = [
   {
-    icon: Bug,
     title: "Piolho & Lêndeas",
     description: "Ação pediculicida que elimina piolhos e lêndeas desde a primeira aplicação. A fórmula age diretamente no couro cabeludo, quebrando o ciclo de infestação de forma eficaz e segura.",
-    glowColor: "blue" as const,
-    color: "text-primary",
-    bg: "bg-primary/10",
   },
   {
-    icon: Snowflake,
     title: "Caspa",
     description: "Combate a descamação e a coceira causadas pela caspa. Seus ativos antifúngicos regulam a renovação celular do couro cabeludo, proporcionando alívio duradouro e couro limpo.",
-    glowColor: "blue" as const,
-    color: "text-primary",
-    bg: "bg-primary/10",
   },
   {
-    icon: Droplets,
     title: "Cabelo Oleoso",
     description: "Controla a oleosidade excessiva sem ressecar os fios. A limpeza profunda remove o excesso de sebo, mantendo os cabelos leves, soltos e com aspecto saudável por mais tempo.",
-    glowColor: "blue" as const,
-    color: "text-primary",
-    bg: "bg-primary/10",
   },
   {
-    icon: ShieldAlert,
     title: "Seborreia",
     description: "Trata a dermatite seborreica com ação anti-inflamatória e antifúngica. Reduz a vermelhidão, irritação e as crostas no couro cabeludo, restaurando o equilíbrio natural da pele.",
-    glowColor: "blue" as const,
-    color: "text-primary",
-    bg: "bg-primary/10",
   },
   {
-    icon: FlaskConical,
     title: "Composição",
     description: "Formulado com extrato de Neem e ativos naturais de alta performance. Livre de parabenos e ingredientes agressivos, garante um tratamento potente e ao mesmo tempo gentil com os fios.",
-    glowColor: "blue" as const,
-    color: "text-primary",
-    bg: "bg-primary/10",
   },
 ];
 
@@ -94,16 +73,13 @@ const BenefitsSection = () => {
           viewport={{ once: true, margin: "-60px" }}
         >
           {benefits.map((benefit) => (
-            <motion.div key={benefit.title} variants={itemVariants}>
+            <motion.div key={benefit.title} variants={itemVariants} className="h-full">
               <GlowCard
-                glowColor={benefit.glowColor}
+                glowColor="blue"
                 customSize
-                className="w-full h-auto !aspect-auto"
+                className="w-full h-full !aspect-auto"
               >
-                <div className="flex flex-col items-center text-center p-4 relative z-10">
-                  <div className={`w-16 h-16 rounded-2xl ${benefit.bg} flex items-center justify-center mb-5`}>
-                    <benefit.icon className={`w-8 h-8 ${benefit.color}`} />
-                  </div>
+                <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
                   <h3 className="font-bold text-lg mb-3 text-foreground">
                     {benefit.title}
                   </h3>
