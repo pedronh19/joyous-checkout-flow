@@ -4,7 +4,7 @@ const corsHeaders = {
 }
 
 const MELHOR_ENVIO_URL = 'https://melhorenvio.com.br/api/v2/me/shipment/calculate'
-const ORIGIN_CEP = '01001000' // CEP de origem do vendedor — ajuste conforme necessário
+const ORIGIN_CEP = '25610081'
 
 // Dimensões do Shampoo Piocepse 200ml
 const PRODUCT = {
