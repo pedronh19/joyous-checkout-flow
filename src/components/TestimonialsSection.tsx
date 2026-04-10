@@ -279,8 +279,8 @@ const TestimonialsSection = () => {
       </div>
 
       <div className="space-y-4">
-        <MarqueeRow data={row1} speed={80} />
-        <MarqueeRow data={row2} speed={80} reverse />
+        <MarqueeRow data={row1} speed={160} />
+        <MarqueeRow data={row2} speed={160} reverse />
       </div>
       <div className="absolute -bottom-12 md:-bottom-20 left-0 w-full overflow-hidden leading-none z-10">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20">
