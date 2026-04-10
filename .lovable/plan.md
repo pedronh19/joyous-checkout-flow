@@ -1,40 +1,32 @@
 
 
-# Integrar Frete Real com Melhor Envio
+## Plan: Add input masks for CEP, CPF, and Phone
 
-## Situacao Atual
-- O `ShippingCalculator` usa dados mockados (PAC R$18,90, SEDEX R$32,50, Mini Envios R$14,20)
-- O token do Melhor Envio **nao esta salvo** nos secrets do projeto — precisaremos solicitar que voce o adicione novamente
+### What changes
+Create mask formatting functions and apply them to all CEP, CPF, and phone input fields across three components.
 
-## Plano
+### Implementation
 
-### 1. Salvar o token do Melhor Envio
-- Solicitar o secret `MELHORENVIO_ACCESS_TOKEN` via ferramenta de secrets
+**1. Create a utility file `src/lib/masks.ts`** with three pure functions:
+- `maskCEP(value)` → `00000-000` (max 9 chars)
+- `maskCPF(value)` → `000.000.000-00` (max 14 chars)  
+- `maskPhone(value)` → `(00) 00000-0000` (max 15 chars)
 
-### 2. Criar Edge Function `calculate-shipping`
-- Nova funcao em `supabase/functions/calculate-shipping/index.ts`
-- Recebe: CEP de destino, dimensoes/peso do produto
-- Chama a API do Melhor Envio (`https://melhorenvio.com.br/api/v2/me/shipment/calculate`)
-- CEP de origem fixo (do vendedor)
-- Retorna lista de opcoes: nome, preco, prazo
-- Inclui CORS headers e tratamento de erros
+Each strips non-digits, then inserts punctuation at the right positions.
 
-### 3. Atualizar ShippingCalculator
-- Substituir mock por chamada real via `supabase.functions.invoke('calculate-shipping')`
-- Enviar CEP digitado pelo usuario
-- Exibir opcoes reais retornadas pela API
-- Tratar erros (CEP invalido, API indisponivel)
+**2. Update `src/components/ShippingCalculator.tsx`**
+- Import `maskCEP`, apply it in `handleCepInput` so `localCep` is always formatted
+- Update `maxLength` to 9
 
-### Detalhes Tecnicos
+**3. Update `src/components/CheckoutSection.tsx`**
+- Apply `maskCEP` to the CEP field in both `handleChange` and `onCepChange`
+- Apply `maskCPF` to the CPF field
+- Apply `maskPhone` to the phone field
 
-**Edge Function — payload enviado ao Melhor Envio:**
-```
-POST https://melhorenvio.com.br/api/v2/me/shipment/calculate
-Authorization: Bearer {token}
-Body: { from: { postal_code }, to: { postal_code }, products: [{ width, height, length, weight }] }
-```
+**4. Update `src/components/CartDrawer.tsx`**
+- Same masks applied to CEP, CPF, and phone fields in the checkout form
 
-**Dados do produto (fixos):** dimensoes e peso do Shampoo Piocepse 200ml serao definidos como constantes na edge function.
-
-**Ambiente:** Sera usado o endpoint de producao (`melhorenvio.com.br`). Se voce estiver em sandbox, usaremos `sandbox.melhorenvio.com.br`.
+### Technical notes
+- ViaCEP lookups and shipping calculation already strip non-digits (`replace(/\D/g, "")`), so masks won't break existing logic
+- All formatting is done on the display value only; raw digits are extracted when needed for API calls
 
