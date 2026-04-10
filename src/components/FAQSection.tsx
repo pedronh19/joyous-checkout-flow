@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     question: "Com que frequência posso usar o Piocepse?",
-    answer: "O Piocepse pode ser usado diariamente. Sua fórmula suave e equilibrada não resseca os fios, mesmo com o uso frequente.",
+    answer: "O Piocepse pode ser usado diariamente. Sua fórmula suave e equilibrada não resseca os fios, mantendo o cabelo brilhoso e hidratado.",
   },
   {
     question: "O produto é testado em animais?",
