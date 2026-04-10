@@ -15,8 +15,12 @@ const Index = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const [addSignal, setAddSignal] = useState(false);
   
-  const openCart = () => {
+  const buyAndOpenCart = () => {
     setAddSignal(true);
+    setCartOpen(true);
+  };
+
+  const justOpenCart = () => {
     setCartOpen(true);
   };
 
@@ -27,12 +31,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header onCartOpen={openCart} />
-      <ProductHero onBuyClick={openCart} />
+      <Header onCartOpen={justOpenCart} />
+      <ProductHero onBuyClick={buyAndOpenCart} />
       <BenefitsSection />
-      <CTASection onBuyClick={openCart} />
+      <CTASection onBuyClick={buyAndOpenCart} />
       <TestimonialsSection />
-      <VideoSection onBuyClick={openCart} />
+      <VideoSection onBuyClick={buyAndOpenCart} />
       <ProductGallery />
       
       <FAQSection />
