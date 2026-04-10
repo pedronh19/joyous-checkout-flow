@@ -136,7 +136,7 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
               <motion.img
                 src={productImage}
                 alt="Shampoo Piocepse - Limpeza Profunda com Extrato de Neem"
-                className="relative z-10 w-[26rem] md:w-[32rem] lg:w-[700px] h-auto drop-shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+                className="relative z-10 w-[28rem] md:w-[36rem] lg:w-[800px] h-auto drop-shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
