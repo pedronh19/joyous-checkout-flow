@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     question: "Pode ser usado em crianças e em bebês?",
-    answer: "Sim! O Piocepse possui uma fórmula suave e segura, podendo ser utilizado em crianças e bebês sem preocupações.",
+    answer: "Sim! O Piocepse possui uma fórmula suave e segura, podendo ser utilizado em crianças e bebês sem preocupações, desde que não caia nos olhos.",
   },
 ];
 
