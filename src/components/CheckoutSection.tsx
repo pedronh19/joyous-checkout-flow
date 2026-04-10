@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck, Lock, Truck, CreditCard } from "lucide-react";
 import ShippingCalculator from "./ShippingCalculator";
+import { maskCEP, maskCPF, maskPhone } from "@/lib/masks";
 
 const inputClass =
   "w-full px-4 py-3.5 rounded-xl border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all";
@@ -22,7 +23,11 @@ const CheckoutSection = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    let masked = value;
+    if (name === "cep") masked = maskCEP(value);
+    else if (name === "cpf") masked = maskCPF(value);
+    else if (name === "phone") masked = maskPhone(value);
+    setForm((prev) => ({ ...prev, [name]: masked }));
 
     // Auto-busca endereço ao digitar CEP completo
     if (name === "cep") {
@@ -87,8 +92,8 @@ const CheckoutSection = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <input name="name" placeholder="Nome completo" value={form.name} onChange={handleChange} required className={inputClass} />
               <input name="email" type="email" placeholder="E-mail" value={form.email} onChange={handleChange} required className={inputClass} />
-              <input name="cpf" placeholder="CPF" value={form.cpf} onChange={handleChange} required className={inputClass} />
-              <input name="phone" placeholder="Telefone" value={form.phone} onChange={handleChange} required className={inputClass} />
+              <input name="cpf" placeholder="CPF" value={form.cpf} onChange={handleChange} required maxLength={14} className={inputClass} />
+              <input name="phone" placeholder="Telefone" value={form.phone} onChange={handleChange} required maxLength={15} className={inputClass} />
             </div>
           </div>
 
@@ -99,7 +104,7 @@ const CheckoutSection = () => {
               Endereço de Entrega
             </h3>
             <div className="grid sm:grid-cols-3 gap-4">
-              <input name="cep" placeholder="CEP" value={form.cep} onChange={handleChange} required className={inputClass} />
+              <input name="cep" placeholder="CEP" value={form.cep} onChange={handleChange} required maxLength={9} className={inputClass} />
               <input name="address" placeholder="Rua / Avenida" value={form.address} onChange={handleChange} required className={`sm:col-span-2 ${inputClass}`} />
             </div>
             <div className="grid sm:grid-cols-3 gap-4">

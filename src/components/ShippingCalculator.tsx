@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Truck, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { maskCEP } from "@/lib/masks";
 
 interface ShippingOption {
   name: string;
@@ -34,9 +35,9 @@ const ShippingCalculator = ({
   }
 
   const handleCepInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setLocalCep(value);
-    onCepChange?.(value);
+    const masked = maskCEP(e.target.value);
+    setLocalCep(masked);
+    onCepChange?.(masked);
   };
 
   const handleCalculate = async () => {
