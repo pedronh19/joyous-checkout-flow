@@ -79,7 +79,28 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
   const total = subtotal + shippingCost;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+
+    if (name === "cep") {
+      const cleanCep = value.replace(/\D/g, "");
+      if (cleanCep.length === 8) {
+        fetch(`https://viacep.com.br/ws/${cleanCep}/json/`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (!data.erro) {
+              setForm((prev) => ({
+                ...prev,
+                address: data.logradouro || prev.address,
+                neighborhood: data.bairro || prev.neighborhood,
+                city: data.localidade || prev.city,
+                state: data.uf || prev.state,
+              }));
+            }
+          })
+          .catch(() => {});
+      }
+    }
   };
 
   const [isProcessing, setIsProcessing] = useState(false);
