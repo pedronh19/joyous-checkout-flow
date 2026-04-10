@@ -33,7 +33,7 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
         />
       </div>
 
-      <div className="container mx-auto px-4 pt-28 pb-16 relative z-10">
+      <div className="container mx-auto px-4 pt-40 md:pt-48 pb-16 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Product Info — left side */}
           <motion.div
