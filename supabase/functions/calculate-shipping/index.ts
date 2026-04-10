@@ -87,7 +87,10 @@ Deno.serve(async (req) => {
 
     if (!result.ok) {
       console.error('Melhor Envio failed:', result.error)
-      return new Response(JSON.stringify({ error: 'Erro ao consultar frete. Tente novamente.', options: [] }), {
+      const errorMsg = typeof result.error === 'string' && result.error.includes('cep_destino')
+        ? 'CEP de destino não encontrado. Verifique o CEP informado.'
+        : 'Erro ao consultar frete. Tente novamente.'
+      return new Response(JSON.stringify({ error: errorMsg, options: [] }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
