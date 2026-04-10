@@ -42,15 +42,6 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
             transition={{ duration: 0.9, ease: "easeOut" }}
             className="space-y-5 text-center lg:text-left order-2 lg:order-1"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 text-accent px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-widest"
-            >
-              <Sparkles className="w-4 h-4" />
-              Lançamento Exclusivo
-            </motion.div>
 
             <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] text-primary-foreground">
