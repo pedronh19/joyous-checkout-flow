@@ -49,7 +49,6 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
   if (addToCart !== lastAddToCart) {
     setLastAddToCart(!!addToCart);
   }
-  const [step, setStep] = useState<"cart" | "checkout">("cart");
   const [form, setForm] = useState({
     name: "", email: "", cpf: "", phone: "",
     cep: "", address: "", number: "", complement: "",
