@@ -32,10 +32,6 @@ const faqs = [
     question: "Posso parcelar minha compra?",
     answer: "Sim! Aceitamos pagamento em até 3x sem juros no cartão de crédito, além de Pix e boleto bancário.",
   },
-  {
-    question: "Qual a política de devolução?",
-    answer: "Se por qualquer motivo você não ficar satisfeito, pode solicitar a devolução em até 7 dias após o recebimento do produto, conforme o Código de Defesa do Consumidor.",
-  },
 ];
 
 const FAQSection = () => {
