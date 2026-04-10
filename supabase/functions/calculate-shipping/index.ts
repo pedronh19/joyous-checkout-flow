@@ -3,7 +3,11 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
-const MELHOR_ENVIO_URL = 'https://melhorenvio.com.br/api/v2/me/shipment/calculate'
+// Tenta produção primeiro; se o token for sandbox, usa sandbox
+const MELHOR_ENVIO_URLS = [
+  'https://melhorenvio.com.br/api/v2/me/shipment/calculate',
+  'https://sandbox.melhorenvio.com.br/api/v2/me/shipment/calculate',
+]
 const ORIGIN_CEP = '25610081'
 
 // Dimensões do Shampoo Piocepse 200ml
@@ -17,6 +21,38 @@ const PRODUCT = {
   quantity: 1,
 }
 
+async function callMelhorEnvio(token: string, payload: Record<string, unknown>) {
+  const headers = {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'User-Agent': 'Piocepse piocepse@email.com',
+  }
+  const body = JSON.stringify(payload)
+
+  for (const url of MELHOR_ENVIO_URLS) {
+    const response = await fetch(url, { method: 'POST', headers, body })
+
+    if (response.ok) {
+      return { ok: true, data: await response.json() }
+    }
+
+    const errorText = await response.text()
+    console.error(`Melhor Envio [${url}] error [${response.status}]:`, errorText)
+
+    // If 401/403, try next URL (might be wrong environment)
+    if (response.status === 401 || response.status === 403) continue
+
+    // For 422 validation errors, also try next URL (sandbox vs prod mismatch)
+    if (response.status === 422) continue
+
+    // Other errors, stop trying
+    return { ok: false, error: errorText }
+  }
+
+  return { ok: false, error: 'Nenhuma URL do Melhor Envio respondeu com sucesso' }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
@@ -25,8 +61,8 @@ Deno.serve(async (req) => {
   try {
     const token = Deno.env.get('MELHORENVIO_ACCESS_TOKEN')
     if (!token) {
-      return new Response(JSON.stringify({ error: 'Token do Melhor Envio não configurado' }), {
-        status: 500,
+      return new Response(JSON.stringify({ error: 'Token do Melhor Envio não configurado', options: [] }), {
+        status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
@@ -35,8 +71,8 @@ Deno.serve(async (req) => {
     const cleanCep = (cep || '').replace(/\D/g, '')
 
     if (cleanCep.length !== 8) {
-      return new Response(JSON.stringify({ error: 'CEP inválido' }), {
-        status: 400,
+      return new Response(JSON.stringify({ error: 'CEP inválido', options: [] }), {
+        status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
@@ -47,29 +83,17 @@ Deno.serve(async (req) => {
       products: [PRODUCT],
     }
 
-    const response = await fetch(MELHOR_ENVIO_URL, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'User-Agent': 'Piocepse piocepse@email.com',
-      },
-      body: JSON.stringify(payload),
-    })
+    const result = await callMelhorEnvio(token, payload)
 
-    if (!response.ok) {
-      const errorText = await response.text()
-      console.error(`Melhor Envio API error [${response.status}]:`, errorText)
-      return new Response(JSON.stringify({ error: 'Erro ao consultar frete' }), {
-        status: 502,
+    if (!result.ok) {
+      console.error('Melhor Envio failed:', result.error)
+      return new Response(JSON.stringify({ error: 'Erro ao consultar frete. Tente novamente.', options: [] }), {
+        status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
 
-    const data = await response.json()
-
-    // Filter only services that have no errors and map to simple format
+    const data = result.data
     const options = (Array.isArray(data) ? data : [])
       .filter((s: any) => !s.error && s.price && s.delivery_time)
       .map((s: any) => ({
@@ -85,8 +109,8 @@ Deno.serve(async (req) => {
     })
   } catch (err) {
     console.error('calculate-shipping error:', err)
-    return new Response(JSON.stringify({ error: 'Erro interno ao calcular frete' }), {
-      status: 500,
+    return new Response(JSON.stringify({ error: 'Erro interno ao calcular frete', options: [] }), {
+      status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
