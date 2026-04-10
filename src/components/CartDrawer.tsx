@@ -82,9 +82,55 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Integração com Mercado Pago será configurada em breve!");
+    setIsProcessing(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('create-preference', {
+        body: {
+          items: items.map(item => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+          })),
+          payer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            cpf: form.cpf,
+          },
+          shipping: selectedShipping ? {
+            cost: selectedShipping.price,
+            address: {
+              zip_code: form.cep,
+              street_name: form.address,
+              street_number: form.number,
+              neighborhood: form.neighborhood,
+              city: form.city,
+              state: form.state,
+            },
+          } : null,
+        },
+      });
+
+      if (error) throw error;
+
+      if (data?.init_point) {
+        window.location.href = data.init_point;
+      } else {
+        throw new Error('URL de pagamento não recebida');
+      }
+    } catch (err: unknown) {
+      console.error('Checkout error:', err);
+      const message = err instanceof Error ? err.message : 'Erro desconhecido';
+      alert(`Erro ao processar pagamento: ${message}`);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const inputClass =
