@@ -32,7 +32,7 @@ const PRODUCT: CartItem = {
 };
 
 const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
-  const [items, setItems] = useState<CartItem[]>([{ ...PRODUCT }]);
+  const [items, setItems] = useState<CartItem[]>([]);
   const [step, setStep] = useState<"cart" | "checkout">("cart");
   const [lastAddToCart, setLastAddToCart] = useState(false);
 
