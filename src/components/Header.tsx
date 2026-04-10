@@ -41,8 +41,8 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 flex items-center justify-between h-20">
-        <img src={logo} alt="Piocepse" className="h-16 md:h-20 lg:h-24" />
+      <div className="container mx-auto px-4 flex items-center justify-between h-24">
+        <img src={logo} alt="Piocepse" className="h-20 md:h-28 lg:h-32" />
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-6">
