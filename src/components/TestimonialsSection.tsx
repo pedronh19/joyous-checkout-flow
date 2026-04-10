@@ -1,64 +1,250 @@
 import { motion } from "framer-motion";
 import { MarqueeRow, type TestimonialCardT } from "@/components/ui/testimonial-marquee";
+import instagramLogo from "@/assets/instagram-logo.png";
+import shopeeLogo from "@/assets/shopee-logo.png";
+import mercadoLivreLogo from "@/assets/mercadolivre-logo.png";
+
+const ig = instagramLogo;
+const sp = shopeeLogo;
+const ml = mercadoLivreLogo;
 
 const row1: TestimonialCardT[] = [
   {
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200",
-    name: "Carla M.",
-    city: "São Paulo, SP",
-    text: "Meu cabelo nunca ficou tão limpo e macio! O Piocepse é maravilhoso, uso todos os dias e já virou indispensável na minha rotina.",
+    image: ig, name: "tialusilva2017", city: "Instagram",
+    text: "Simplesmente maravilhoso, super indico. Minha irmã usou na filha dela pra piolho, eu já usei pra caspa, ele é excelente, deixa o cabelo muito limpo, leve, solto, deixa tb com muito brilho. O produto é excepcional pq ele faz é uma limpeza profunda no cabelo. Muito bom mesmo.",
     rating: 5,
   },
   {
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200",
-    name: "Roberto S.",
-    city: "Rio de Janeiro, RJ",
-    text: "Produto excelente! Acabou com a oleosidade do meu cabelo de forma surpreendente. Recomendo muito para todos!",
+    image: ig, name: "williamrfds", city: "Instagram",
+    text: "Produto sem igual super indico.",
     rating: 5,
   },
   {
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200",
-    name: "Fernanda L.",
-    city: "Belo Horizonte, MG",
-    text: "A limpeza profunda é real! Meus cabelos ficam leves e cheirosos o dia todo. Já estou no meu terceiro frasco.",
+    image: sp, name: "deyrybeiro", city: "Shopee",
+    text: "Chegou rápido minha neta adorou o mimo a loja é 10",
     rating: 5,
   },
   {
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200",
-    name: "Lucas P.",
-    city: "Curitiba, PR",
-    text: "Eu era cético, mas depois de usar o Piocepse percebi a diferença logo na primeira lavagem. Cabelo mais solto e brilhante.",
+    image: ig, name: "carolromero603", city: "Instagram",
+    text: "Realmente esse produto é maravilhoso!!!",
+    rating: 5,
+  },
+  {
+    image: ig, name: "brufrota", city: "Instagram",
+    text: "O melhor shampoo! Eu tô impactada até hojeeeeee , minha filha só usou uma vez e nunca mais teve a mais de 1 ano.",
+    rating: 5,
+  },
+  {
+    image: sp, name: "gabrielamartins892", city: "Shopee",
+    text: "Eu super indico o piocepse. Eu já havia usado vários outros produtos e nada dava jeito, esse produto é perfeito. diz que Elimina os piolhos em 30 mnts é verdade mesmo, eu fiz o tratamento certinho como a indicação no vidro, com 6 dias de tratamento as lêndeas secaram e caíram todas nem usei pente fino, isso é impressionante. um dia após o uso do produto minha filha não coçava mais a cabeça, ele tira toda a coceira também. Parabéns aos fabricantes, agora piolho tem jeito!",
+    rating: 5,
+  },
+  {
+    image: ig, name: "anapaulagomesdeoliveira444", city: "Instagram",
+    text: "Muito bom mesmo eu comprei mas não acreditei mas é verdade muito bom",
+    rating: 5,
+  },
+  {
+    image: ig, name: "nai_felixx", city: "Instagram",
+    text: "eu amo!!!",
+    rating: 5,
+  },
+  {
+    image: ig, name: "michellevaladao", city: "Instagram",
+    text: "É maravilhoso",
+    rating: 5,
+  },
+  {
+    image: sp, name: "nathy2505w", city: "Shopee",
+    text: "Comprem sem medo! Aqui em casa minha filha tinha uma criação de boi na cabeça,e olha que só estou no segundo dia e o resultado e ótimo",
+    rating: 5,
+  },
+  {
+    image: ig, name: "bella_senra_", city: "Instagram",
+    text: "ótima experiência",
+    rating: 5,
+  },
+  {
+    image: ig, name: "drogarialagosfarma", city: "Instagram",
+    text: "O melhor que tem ✅",
+    rating: 5,
+  },
+  {
+    image: ig, name: "anacarvalh000", city: "Instagram",
+    text: "Melhor produto, e por um preço ótimo",
+    rating: 5,
+  },
+  {
+    image: ig, name: "rosimere.santos.790", city: "Instagram",
+    text: "Maravilha de produto!! Uso e recomendo.👏👏",
+    rating: 5,
+  },
+  {
+    image: sp, name: "32ekhhu1a8", city: "Shopee",
+    text: "Eu estou no terceiro dia de uso e estou percebendo uma diferença. Minha filha parou de coçar a cabeça e as lendeas secaram. Eu não sabia mais o que fazer pois usei vários e nada adiantava. Eu conseguia eliminar os piolhos grandes mas os ovinhos continuavam e se proliferava de novo. Agora não vejo mais piolhos e nem lendeas.",
+    rating: 5,
+  },
+  {
+    image: ig, name: "dramairaramalhofisio", city: "Instagram",
+    text: "Produto maravilhoso 👏 os ativos são excelentes",
+    rating: 5,
+  },
+  {
+    image: ig, name: "dossantos2617", city: "Instagram",
+    text: "Eu uso ele nas minhas filhas há mais de 2 anos.... Ele e maravilhoso",
+    rating: 5,
+  },
+  {
+    image: ig, name: "jheneferferreira", city: "Instagram",
+    text: "É muito bom, o único que teve resultado nos meus filhos, e na primeira vez que usa já vê resultado perfeito.",
+    rating: 5,
+  },
+  {
+    image: ig, name: "nathalya.azevedoo", city: "Instagram",
+    text: "Amooooooo o melhor",
+    rating: 5,
+  },
+  {
+    image: sp, name: "373wskb4_3", city: "Shopee",
+    text: "Vendedor mandou rápido o produto e eu aprovo",
+    rating: 5,
+  },
+  {
+    image: ig, name: "bruna.santosluna", city: "Instagram",
+    text: "Amoooo muito bom",
+    rating: 5,
+  },
+  {
+    image: ig, name: "oliveiradossantosregiane", city: "Instagram",
+    text: "Muito bom",
+    rating: 5,
+  },
+  {
+    image: ig, name: "dudah02244", city: "Instagram",
+    text: "Produto maravilhoso! 🙏🏾👏🏽",
+    rating: 5,
+  },
+  {
+    image: ig, name: "nanda.v.s.costa", city: "Instagram",
+    text: "Excelente e não danifica os fios",
     rating: 5,
   },
 ];
 
 const row2: TestimonialCardT[] = [
   {
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200",
-    name: "Ana Clara R.",
-    city: "Salvador, BA",
-    text: "Finalmente um shampoo que cuida de verdade! Meus cachos estão mais definidos e com muito mais brilho.",
+    image: ig, name: "aneh_cf", city: "Instagram",
+    text: "Uso na minha filha e é ótimo",
     rating: 5,
   },
   {
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200",
-    name: "Marcos T.",
-    city: "Porto Alegre, RS",
-    text: "Uso há 3 meses e a diferença é visível. Cabelo mais forte, sem caspa e com um cheiro incrível.",
+    image: ig, name: "viana_marci", city: "Instagram",
+    text: "Esse produto é ótimo, usei no meu filho ele tem síndrome de down e da muita caspa, super resolveu, minha filha tmbm cm piolho eliminou tudo em 5 min. Maravilhoso. Ameiii",
     rating: 5,
   },
   {
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200",
-    name: "Juliana K.",
-    city: "Florianópolis, SC",
-    text: "Recomendo para todas as minhas amigas! O melhor shampoo que já usei, resultado desde a primeira aplicação.",
+    image: sp, name: "h2eti_099z", city: "Shopee",
+    text: "Mto bom com duas aplicações não encontro mas nenhum amiguinho indesejável na kbç da minha filha",
     rating: 5,
   },
   {
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200",
-    name: "Pedro H.",
-    city: "Brasília, DF",
-    text: "Minha esposa comprou e agora eu também uso. Cabelo limpo por muito mais tempo, sem pesar nos fios.",
+    image: ig, name: "kayo_.mn", city: "Instagram",
+    text: "Eu comprei um desses pra mim irmã e realmente o produto e muito bom matar todos os piolhos eu indico pra todos",
+    rating: 5,
+  },
+  {
+    image: ig, name: "floragabss", city: "Instagram",
+    text: "Eu estou surpresa com esse produto, eliminou o piolho em 15 mns , nunca vi nada igual, só quero esse pata sempre.",
+    rating: 5,
+  },
+  {
+    image: sp, name: "vandacruz183", city: "Shopee",
+    text: "Quando coloquei na cabeça da minha filha vi uma diminuição tou expirementado",
+    rating: 5,
+  },
+  {
+    image: ig, name: "maryvenenosa", city: "Instagram",
+    text: "Comprei esse produto pra piolhos foi muito. Bom as caspas sumiram todas super indico.",
+    rating: 5,
+  },
+  {
+    image: ig, name: "gabi_atrevida", city: "Instagram",
+    text: "Recomendo muito o produto pois ele e excelente já havia gastado dinheiro com a minha filha e nada resolvia porém com esse shampoo tive um retorno imediato muito bom😍",
+    rating: 5,
+  },
+  {
+    image: sp, name: "amandachaves093", city: "Shopee",
+    text: "Eliminação: o shampoo é muito bom, cumpre o que promete. excelente eliminação dos piolhos.",
+    rating: 5,
+  },
+  {
+    image: ig, name: "ramaianamoraes", city: "Instagram",
+    text: "Eu uso esse shampoo há algum tempo e é maravilhoso eu faço a lavagem no cabelo da minha fiz com ele e passa 3 a 4 meses ela sem pegar piolho nemhum😍",
+    rating: 5,
+  },
+  {
+    image: ig, name: "graziamparo", city: "Instagram",
+    text: "O produto está de parabéns 👏🏻👏🏻👏🏻 comprem sem medo !!!",
+    rating: 5,
+  },
+  {
+    image: sp, name: "Joyce", city: "Shopee",
+    text: "ótimo muito bom!",
+    rating: 5,
+  },
+  {
+    image: ig, name: "edilainedennys", city: "Instagram",
+    text: "Gente isso é muito bommm produto incrível",
+    rating: 5,
+  },
+  {
+    image: ig, name: "anamotta1977", city: "Instagram",
+    text: "Nunca vi um produto com resultado igual. Matou tudo no primeiro dia e levou mais 4 dias usando pra sair todas as lêndeas. Amei!",
+    rating: 5,
+  },
+  {
+    image: ig, name: "alanna_ramos20", city: "Instagram",
+    text: "👏top dms muito bom",
+    rating: 5,
+  },
+  {
+    image: sp, name: "Benbeca", city: "Shopee",
+    text: "Gostei muito, achei o produto excelente. Ótimo custo benefício",
+    rating: 5,
+  },
+  {
+    image: ig, name: "leyla.corado", city: "Instagram",
+    text: "👏👏 muito bom, rápido o resultado.",
+    rating: 5,
+  },
+  {
+    image: ig, name: "junioroliveiracf", city: "Instagram",
+    text: "Acabou com meu problema com caspa, produto com um ótimo resultado🔥",
+    rating: 5,
+  },
+  {
+    image: ig, name: "paulaandrade500", city: "Instagram",
+    text: "Muito bom! Excelente 👏👏👏",
+    rating: 5,
+  },
+  {
+    image: ml, name: "Mercado livre", city: "Mercado Livre",
+    text: "Muito bom, usei por 3 dias e está dando resultado.",
+    rating: 5,
+  },
+  {
+    image: ig, name: "elianedesouzaandrade", city: "Instagram",
+    text: "Gente produto maravilhoso, foi a única coisa que resolveu o problema de piolho da minha filha . Super indico",
+    rating: 5,
+  },
+  {
+    image: ig, name: "oliveiradossantosregiane", city: "Instagram",
+    text: "Muito bom",
+    rating: 5,
+  },
+  {
+    image: ig, name: "jheneferferreira", city: "Instagram",
+    text: "É muito bom, o único que teve resultado nos meus filhos, e na primeira vez que usa já vê resultado perfeito.",
     rating: 5,
   },
 ];
@@ -97,7 +283,6 @@ const TestimonialsSection = () => {
         <MarqueeRow data={row1} speed={35} />
         <MarqueeRow data={row2} speed={35} reverse />
       </div>
-      {/* Wave bottom - white on top, blue below */}
       <div className="absolute -bottom-12 md:-bottom-20 left-0 w-full overflow-hidden leading-none z-10">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20">
           <path
