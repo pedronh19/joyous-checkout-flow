@@ -8,7 +8,7 @@ interface VideoSectionProps {
 
 const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
   return (
-    <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+    <section className="py-32 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           animate={{ scale: [1, 1.2, 1] }}
