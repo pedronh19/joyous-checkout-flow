@@ -51,9 +51,6 @@ const FAQSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
-            <HelpCircle className="w-7 h-7 text-primary" />
-          </div>
           <h2 className="text-3xl md:text-5xl font-serif text-foreground">
             Perguntas Frequentes
           </h2>
