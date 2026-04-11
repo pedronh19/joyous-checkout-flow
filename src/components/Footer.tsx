@@ -1,8 +1,16 @@
 import { ShieldCheck, Lock, Heart, Mail, Phone, MapPin } from "lucide-react";
 import logo from "@/assets/logo-piocepse.png";
 
-const Footer = () => {
+interface FooterProps {
+  onBuyClick?: () => void;
+}
+
+const Footer = ({ onBuyClick }: FooterProps) => {
   const handleClick = (href: string) => {
+    if (href === "#checkout" && onBuyClick) {
+      onBuyClick();
+      return;
+    }
     const el = document.querySelector(href);
     el?.scrollIntoView({ behavior: "smooth" });
   };
