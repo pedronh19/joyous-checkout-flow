@@ -1,4 +1,5 @@
 import { ShieldCheck, Lock, Heart, Mail, Phone, MapPin, Instagram } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-piocepse.png";
 
 interface FooterProps {
@@ -6,6 +7,7 @@ interface FooterProps {
 }
 
 const Footer = ({ onBuyClick }: FooterProps) => {
+  const navigate = useNavigate();
   const handleClick = (href: string) => {
     if (href === "#checkout" && onBuyClick) {
       onBuyClick();
@@ -89,7 +91,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
             © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-destructive fill-destructive" /> no Brasil
           </p>
           <div className="flex gap-6">
-            <button className="hover:text-foreground transition-colors">Política de Privacidade</button>
+            <button onClick={() => navigate("/politica-de-privacidade")} className="hover:text-foreground transition-colors">Política de Privacidade</button>
             <button className="hover:text-foreground transition-colors">Termos de Uso</button>
           </div>
         </div>
