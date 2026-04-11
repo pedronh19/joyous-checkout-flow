@@ -53,14 +53,14 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-bold text-foreground text-sm uppercase tracking-wider">Contato</h4>
             <div className="space-y-3 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
+              <a href="mailto:contato@piocepse.com.br" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Mail className="w-4 h-4 text-primary" />
                 contato@piocepse.com.br
-              </div>
-              <div className="flex items-center gap-2">
+              </a>
+              <a href="https://wa.me/5524998647969" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Phone className="w-4 h-4 text-primary" />
                 +55 24 99864-7969 (WhatsApp)
-              </div>
+              </a>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary" />
                 Brasil
