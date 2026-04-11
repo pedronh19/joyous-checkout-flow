@@ -25,7 +25,7 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative max-w-md"
           >
             <div className="relative rounded-3xl overflow-hidden aspect-video bg-primary/20 border border-primary-foreground/10 group cursor-pointer">
               <div className="absolute inset-0 flex items-center justify-center">
