@@ -8,6 +8,17 @@ interface ProductHeroProps {
 }
 
 const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
+  const particles = useMemo(() => 
+    Array.from({ length: 18 }, (_, i) => ({
+      id: i,
+      top: `${Math.random() * 100}%`,
+      left: `${Math.random() * 100}%`,
+      size: Math.random() * 3 + 1.5,
+      delay: Math.random() * 5,
+      duration: Math.random() * 3 + 3,
+    })), []
+  );
+
   return (
     <section id="inicio" className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
       {/* Animated background elements */}
