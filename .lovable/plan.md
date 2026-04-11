@@ -1,32 +1,15 @@
 
 
-## Plan: Add input masks for CEP, CPF, and Phone
+## Plano: Remover bolinhas decorativas da Seção 1
 
-### What changes
-Create mask formatting functions and apply them to all CEP, CPF, and phone input fields across three components.
+As bolinhas são dois elementos `motion.div` animados no fundo do `ProductHero.tsx` (linhas ~27-36). Eles não têm função, são apenas decoração.
 
-### Implementation
+### Opções
 
-**1. Create a utility file `src/lib/masks.ts`** with three pure functions:
-- `maskCEP(value)` → `00000-000` (max 9 chars)
-- `maskCPF(value)` → `000.000.000-00` (max 14 chars)  
-- `maskPhone(value)` → `(00) 00000-0000` (max 15 chars)
+1. **Remover as duas bolinhas** — limpa a seção, mantém os efeitos de brilho grandes
+2. **Manter como está** — se preferir deixar
 
-Each strips non-digits, then inserts punctuation at the right positions.
+### Mudança técnica
 
-**2. Update `src/components/ShippingCalculator.tsx`**
-- Import `maskCEP`, apply it in `handleCepInput` so `localCep` is always formatted
-- Update `maxLength` to 9
-
-**3. Update `src/components/CheckoutSection.tsx`**
-- Apply `maskCEP` to the CEP field in both `handleChange` and `onCepChange`
-- Apply `maskCPF` to the CPF field
-- Apply `maskPhone` to the phone field
-
-**4. Update `src/components/CartDrawer.tsx`**
-- Same masks applied to CEP, CPF, and phone fields in the checkout form
-
-### Technical notes
-- ViaCEP lookups and shipping calculation already strip non-digits (`replace(/\D/g, "")`), so masks won't break existing logic
-- All formatting is done on the display value only; raw digits are extracted when needed for API calls
+Remover os dois `motion.div` com classes `w-2 h-2` e `w-3 h-3` do bloco de "Animated background elements" em `src/components/ProductHero.tsx`. Nenhum outro arquivo é afetado.
 
