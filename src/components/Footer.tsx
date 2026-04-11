@@ -1,4 +1,4 @@
-import { ShieldCheck, Lock, Heart, Mail, Phone, MapPin } from "lucide-react";
+import { ShieldCheck, Lock, Heart, Mail, Phone, MapPin, Instagram } from "lucide-react";
 import logo from "@/assets/logo-piocepse.png";
 
 interface FooterProps {
@@ -68,6 +68,10 @@ const Footer = ({ onBuyClick }: FooterProps) => {
               <a href="https://wa.me/5524998647969" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Phone className="w-4 h-4 text-primary" />
                 +55 24 99864-7969 (WhatsApp)
+              </a>
+              <a href="https://www.instagram.com/piocepse/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
+                <Instagram className="w-4 h-4 text-primary" />
+                @piocepse
               </a>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary" />
