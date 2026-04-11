@@ -8,7 +8,7 @@ interface VideoSectionProps {
 
 const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
   return (
-    <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+    <section className="py-16 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           animate={{ scale: [1, 1.2, 1] }}
@@ -18,7 +18,7 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 items-center max-w-5xl mx-auto">
           {/* Video placeholder */}
           <motion.div
             initial={{ opacity: 0, x: -60 }}
@@ -36,9 +36,9 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
                 />
                 <motion.div
                   whileHover={{ scale: 1.1 }}
-                  className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 relative z-10"
+                  className="w-14 h-14 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 relative z-10"
                 >
-                  <Play className="w-8 h-8 text-accent-foreground fill-accent-foreground ml-1" />
+                  <Play className="w-6 h-6 text-accent-foreground fill-accent-foreground ml-1" />
                 </motion.div>
               </div>
               <div className="absolute bottom-4 left-4 text-primary-foreground/50 text-sm font-medium">
@@ -53,15 +53,15 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-6"
+            className="space-y-4"
           >
             {/* section label removed */}
-            <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground leading-tight">
+            <h2 className="text-2xl md:text-3xl font-serif text-primary-foreground leading-tight">
               A Ciência Por Trás
               <br />
               <span className="text-gradient-gold">do Piocepse</span>
             </h2>
-            <p className="text-primary-foreground/60 text-base leading-relaxed">
+            <p className="text-primary-foreground/60 text-sm leading-relaxed">
               O Shampoo Piocepse é formulado com Extrato de Neem, um ingrediente natural conhecido há séculos por suas propriedades de limpeza e proteção profunda. Nossa fórmula exclusiva combina tecnologia moderna com o poder da natureza.
             </p>
             <ul className="space-y-3">
@@ -76,7 +76,7 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.4 + i * 0.1 }}
-                  className="flex items-center gap-3 text-primary-foreground/70"
+                  className="flex items-center gap-3 text-primary-foreground/70 text-sm"
                 >
                   <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
                   {item}
@@ -86,7 +86,7 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
             <motion.button
               onClick={onBuyClick}
               whileHover={{ x: 5 }}
-              className="inline-flex items-center gap-2 text-accent font-bold text-lg mt-4 hover:gap-4 transition-all"
+              className="inline-flex items-center gap-2 text-accent font-bold text-base mt-2 hover:gap-4 transition-all"
             >
               Experimente agora <ArrowRight className="w-5 h-5" />
             </motion.button>
