@@ -92,7 +92,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </p>
           <div className="flex gap-6">
             <button onClick={() => navigate("/politica-de-privacidade")} className="hover:text-foreground transition-colors">Política de Privacidade</button>
-            <button className="hover:text-foreground transition-colors">Termos de Uso</button>
+            <button onClick={() => navigate("/termos-de-uso")} className="hover:text-foreground transition-colors">Termos de Uso</button>
           </div>
         </div>
       </div>
