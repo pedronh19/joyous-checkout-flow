@@ -56,12 +56,12 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
             className="space-y-6"
           >
             {/* section label removed */}
-            <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground leading-tight">
+            <h2 className="text-2xl md:text-4xl font-serif text-primary-foreground leading-tight">
               A Ciência Por Trás
               <br />
               <span className="text-gradient-gold">do Piocepse</span>
             </h2>
-            <p className="text-primary-foreground/60 text-lg leading-relaxed">
+            <p className="text-primary-foreground/60 text-base leading-relaxed">
               O Shampoo Piocepse é formulado com Extrato de Neem, um ingrediente natural conhecido há séculos por suas propriedades de limpeza e proteção profunda. Nossa fórmula exclusiva combina tecnologia moderna com o poder da natureza.
             </p>
             <ul className="space-y-3">
