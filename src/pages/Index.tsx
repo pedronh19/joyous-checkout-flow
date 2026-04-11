@@ -41,7 +41,7 @@ const Index = () => {
       <ProductGallery />
       
       <FAQSection />
-      <Footer />
+      <Footer onBuyClick={buyAndOpenCart} />
       <CartDrawer isOpen={cartOpen} onClose={handleClose} addToCart={addSignal} />
       <WhatsAppButton />
     </div>
