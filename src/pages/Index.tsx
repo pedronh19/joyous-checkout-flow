@@ -43,6 +43,7 @@ const Index = () => {
       <FAQSection />
       <Footer />
       <CartDrawer isOpen={cartOpen} onClose={handleClose} addToCart={addSignal} />
+      <WhatsAppButton />
     </div>
   );
 };
