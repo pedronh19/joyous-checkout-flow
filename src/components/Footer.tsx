@@ -1,4 +1,4 @@
-import { ShieldCheck, Lock, Heart, Mail, Phone, MapPin } from "lucide-react";
+import { ShieldCheck, Lock, Heart, Mail, Phone, MapPin, Instagram } from "lucide-react";
 import logo from "@/assets/logo-piocepse.png";
 
 interface FooterProps {
