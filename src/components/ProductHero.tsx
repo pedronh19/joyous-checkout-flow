@@ -21,16 +21,6 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl"
         />
-        <motion.div
-          animate={{ y: [0, -20, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 left-1/4 w-2 h-2 rounded-full bg-accent/40"
-        />
-        <motion.div
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute top-1/2 right-1/3 w-3 h-3 rounded-full bg-primary-foreground/10"
-        />
       </div>
 
       <div className="container mx-auto px-4 pt-28 pb-8 relative z-10">
