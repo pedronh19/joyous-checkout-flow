@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useMemo } from "react";
 import productImage from "@/assets/product-hero.png";
 import { ShieldCheck, Truck, CreditCard, Sparkles, ArrowDown } from "lucide-react";
 
@@ -7,6 +8,17 @@ interface ProductHeroProps {
 }
 
 const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
+  const particles = useMemo(() => 
+    Array.from({ length: 18 }, (_, i) => ({
+      id: i,
+      top: `${Math.random() * 100}%`,
+      left: `${Math.random() * 100}%`,
+      size: Math.random() * 3 + 1.5,
+      delay: Math.random() * 5,
+      duration: Math.random() * 3 + 3,
+    })), []
+  );
+
   return (
     <section id="inicio" className="relative overflow-hidden min-h-screen flex items-center" style={{ background: "var(--gradient-hero)" }}>
       {/* Animated background elements */}
@@ -108,6 +120,29 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
             className="relative flex justify-center order-1 lg:order-2"
           >
             <div className="relative">
+              {/* Sparkle particles */}
+              {particles.map((p) => (
+                <motion.div
+                  key={p.id}
+                  className="absolute rounded-full bg-accent/60"
+                  style={{
+                    top: p.top,
+                    left: p.left,
+                    width: p.size,
+                    height: p.size,
+                  }}
+                  animate={{
+                    opacity: [0, 0.8, 0],
+                    scale: [0.5, 1.2, 0.5],
+                  }}
+                  transition={{
+                    duration: p.duration,
+                    repeat: Infinity,
+                    delay: p.delay,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
               {/* Circular glow */}
               <motion.div
                 animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
