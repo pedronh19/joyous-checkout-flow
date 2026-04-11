@@ -8,7 +8,7 @@ interface VideoSectionProps {
 
 const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
   return (
-    <section className="py-16 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+    <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           animate={{ scale: [1, 1.2, 1] }}
@@ -18,7 +18,7 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-10 items-center max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
           {/* Video placeholder */}
           <motion.div
             initial={{ opacity: 0, x: -60 }}
