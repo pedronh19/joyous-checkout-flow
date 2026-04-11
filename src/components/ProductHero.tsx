@@ -50,7 +50,7 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
                 <span className="text-gradient-gold">Piocepse</span>
               </h1>
               <p className="text-xl md:text-2xl text-primary-foreground/60 mt-4 font-light leading-relaxed">
-                Limpeza Profunda com Extrato de Neem para cabelos limpos, protegidos e sem complicações.
+                Limpeza profunda auxiliando a eliminação de piolhos e lêndeas, combate a caspa, controla a oleosidade e ajuda ao combate contra a seborreia, contribuindo para um couro cabeludo limpo, saudável e equilibrado.
               </p>
             </div>
 
