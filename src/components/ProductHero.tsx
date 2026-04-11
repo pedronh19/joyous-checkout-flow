@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useMemo } from "react";
 import productImage from "@/assets/product-hero.png";
 import { ShieldCheck, Truck, CreditCard, Sparkles, ArrowDown } from "lucide-react";
 
