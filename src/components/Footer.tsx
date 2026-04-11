@@ -69,6 +69,10 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 <Phone className="w-4 h-4 text-primary" />
                 +55 24 99864-7969 (WhatsApp)
               </a>
+              <a href="https://www.instagram.com/piocepse/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
+                <Instagram className="w-4 h-4 text-primary" />
+                @piocepse
+              </a>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary" />
                 Brasil
