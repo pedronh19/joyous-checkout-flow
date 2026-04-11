@@ -120,6 +120,29 @@ const ProductHero = ({ onBuyClick }: ProductHeroProps) => {
             className="relative flex justify-center order-1 lg:order-2"
           >
             <div className="relative">
+              {/* Sparkle particles */}
+              {particles.map((p) => (
+                <motion.div
+                  key={p.id}
+                  className="absolute rounded-full bg-accent/60"
+                  style={{
+                    top: p.top,
+                    left: p.left,
+                    width: p.size,
+                    height: p.size,
+                  }}
+                  animate={{
+                    opacity: [0, 0.8, 0],
+                    scale: [0.5, 1.2, 0.5],
+                  }}
+                  transition={{
+                    duration: p.duration,
+                    repeat: Infinity,
+                    delay: p.delay,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
               {/* Circular glow */}
               <motion.div
                 animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
