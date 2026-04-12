@@ -24,6 +24,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           {/* Institutional pages with shared layout */}
           <Route element={<InstitutionalLayout />}>
