@@ -1,39 +1,23 @@
 
 
-## Plano: Labels do mapa em azul + nomes de ruas no zoom
+## Plano: Travar mapa sem mostrar África
 
 ### Problema
-1. Os nomes de estados e cidades no mapa estão em cinza (cor padrão dos tiles CartoDB)
-2. O usuário quer que esses textos fiquem na cor azul da marca
-3. Nomes de ruas devem aparecer ao dar zoom (já funciona com `light_all`, mas vamos garantir)
+Os bounds atuais (`[[5.3, -73.99], [-33.75, -34.79]]`) correspondem exatamente ao contorno do Brasil. Como o mapa tem uma largura de viewport grande, ao arrastar para leste o usuário vê a costa da África antes do "elástico" travar.
 
 ### Solução
+Apertar os bounds leste-oeste para que o mapa nunca consiga mostrar além do Brasil. Vou reduzir a margem leste (de `-34.79` para algo como `-28`) e oeste (de `-73.99` para `-76`), e também ajustar norte/sul com margem. Isso faz o `maxBoundsViscosity: 1.0` travar antes de mostrar outros continentes.
 
-Usar **duas camadas de tiles** ao invés de uma:
+### Mudança
 
-1. **Base sem labels**: `light_nolabels` — mostra apenas o mapa limpo (terreno, estradas, fronteiras)
-2. **Labels separados**: `light_only_labels` — camada somente com os textos
+**`src/pages/Farmacias.tsx`** — linha 104:
+```typescript
+// De:
+const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[5.3, -73.99], [-33.75, -34.79]];
 
-Na camada de labels, aplicar um **CSS filter** (`hue-rotate` + `saturate`) para transformar o cinza dos textos em azul. Isso é feito via a propriedade `className` do tile layer do Leaflet + uma classe CSS customizada.
-
-### Mudanças
-
-**`src/pages/Farmacias.tsx`**:
-- Substituir o único `L.tileLayer("light_all")` por dois:
-  - `L.tileLayer("light_nolabels")` como base
-  - `L.tileLayer("light_only_labels")` com `className: "map-labels-blue"`
-
-**`src/index.css`**:
-- Adicionar regra CSS:
-```css
-.map-labels-blue {
-  filter: hue-rotate(200deg) saturate(3) brightness(0.7);
-}
+// Para (bounds mais apertados):
+const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[6, -75], [-35, -28]];
 ```
-- Ajustar os valores de filter até atingir um tom azul próximo à cor primária da marca
 
-### Notas
-- Os tiles `light_only_labels` do CartoDB incluem nomes de estados, cidades e ruas (ao dar zoom)
-- O filtro CSS afeta toda a camada, mas como ela contém apenas texto/labels, o efeito visual é limpo
-- A máscara GeoJSON preta sobre países vizinhos continua funcionando normalmente
+Isso garante que mesmo no zoom 4 com viewport de 1440px, a África e outros continentes não apareçam ao arrastar.
 
