@@ -182,6 +182,7 @@ const Farmacias = () => {
       zoom: BRAZIL_ZOOM,
       scrollWheelZoom: true,
       zoomControl: true,
+      dragging: false,
       minZoom: 4,
       maxBounds: BRAZIL_BOUNDS,
       maxBoundsViscosity: 1.0,
