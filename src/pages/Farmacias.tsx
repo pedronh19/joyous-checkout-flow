@@ -187,8 +187,15 @@ const Farmacias = () => {
       maxBoundsViscosity: 1.0,
     });
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    // Base layer without labels
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    }).addTo(map);
+
+    // Labels-only layer with blue CSS filter
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", {
+      className: "map-labels-blue",
+      pane: "overlayPane",
     }).addTo(map);
 
     // Fetch Brazil GeoJSON and mask everything outside
