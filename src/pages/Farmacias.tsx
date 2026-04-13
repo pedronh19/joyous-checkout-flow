@@ -214,8 +214,8 @@ const Farmacias = () => {
 
         L.polygon([outerRing, ...holes], {
           color: "transparent",
-          fillColor: "hsl(210, 40%, 96%)",
-          fillOpacity: 1,
+          fillColor: "#000000",
+          fillOpacity: 0.35,
           interactive: false,
         }).addTo(map);
       })
