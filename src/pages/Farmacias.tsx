@@ -137,10 +137,21 @@ const getAverageCenter = (items: Pharmacy[]): [number, number] => {
   return [avgLat, avgLng];
 };
 
+const getDistance = (lat1: number, lng1: number, lat2: number, lng2: number) => {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+};
+
 const Farmacias = () => {
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
   const [activePharmacyId, setActivePharmacyId] = useState<string | null>(null);
+  const [geolocated, setGeolocated] = useState(false);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -220,6 +231,31 @@ const Farmacias = () => {
       markerRefs.current = {};
     };
   }, []);
+
+  // Geolocation: focus on nearest pharmacy on load
+  useEffect(() => {
+    if (geolocated || !mapRef.current) return;
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const nearest = pharmacies.reduce((closest, pharmacy) => {
+          const dist = getDistance(latitude, longitude, pharmacy.lat, pharmacy.lng);
+          const closestDist = getDistance(latitude, longitude, closest.lat, closest.lng);
+          return dist < closestDist ? pharmacy : closest;
+        }, pharmacies[0]);
+
+        if (nearest) {
+          setSelectedState(nearest.state);
+          setSelectedCity(nearest.city);
+          setGeolocated(true);
+        }
+      },
+      () => {},
+      { timeout: 5000 }
+    );
+  }, [geolocated]);
 
   useEffect(() => {
     const map = mapRef.current;
