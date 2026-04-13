@@ -369,7 +369,7 @@ const Farmacias = () => {
             </p>
           </motion.div>
 
-          <div className="mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="relative z-[1000] mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
             <Select value={selectedState || "all"} onValueChange={handleStateChange}>
               <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedState ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Estado" />
