@@ -350,7 +350,7 @@ const Farmacias = () => {
 
           <div className="mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
             <Select value={selectedState || "all"} onValueChange={handleStateChange}>
-              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedState ? "border-primary bg-primary/10 text-primary font-semibold" : "bg-card"}`}>
+              <SelectTrigger className={`w-full sm:w-48 transition-colors text-primary ${selectedState ? "border-primary bg-primary/10 font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Estado" />
               </SelectTrigger>
               <SelectContent>
@@ -364,7 +364,7 @@ const Farmacias = () => {
             </Select>
 
             <Select value={selectedCity || "all"} onValueChange={handleCityChange}>
-              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedCity ? "border-primary bg-primary/10 text-primary font-semibold" : "bg-card"}`}>
+              <SelectTrigger className={`w-full sm:w-48 transition-colors text-primary ${selectedCity ? "border-primary bg-primary/10 font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Cidade" />
               </SelectTrigger>
               <SelectContent>
