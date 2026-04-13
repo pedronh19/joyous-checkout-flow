@@ -182,7 +182,7 @@ const Farmacias = () => {
       .then((res) => res.json())
       .then((data) => {
         const brazil = data.features.find(
-          (f: any) => f.properties.ADMIN === "Brazil" || f.properties.ISO_A3 === "BRA"
+          (f: any) => f.properties.name === "Brazil" || f.properties["ISO3166-1-Alpha-3"] === "BRA" || f.properties.ADMIN === "Brazil" || f.properties.ISO_A3 === "BRA"
         );
         if (!brazil) return;
 
