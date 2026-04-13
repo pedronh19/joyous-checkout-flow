@@ -232,6 +232,31 @@ const Farmacias = () => {
     };
   }, []);
 
+  // Geolocation: focus on nearest pharmacy on load
+  useEffect(() => {
+    if (geolocated || !mapRef.current) return;
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const nearest = pharmacies.reduce((closest, pharmacy) => {
+          const dist = getDistance(latitude, longitude, pharmacy.lat, pharmacy.lng);
+          const closestDist = getDistance(latitude, longitude, closest.lat, closest.lng);
+          return dist < closestDist ? pharmacy : closest;
+        }, pharmacies[0]);
+
+        if (nearest) {
+          setSelectedState(nearest.state);
+          setSelectedCity(nearest.city);
+          setGeolocated(true);
+        }
+      },
+      () => {},
+      { timeout: 5000 }
+    );
+  }, [geolocated]);
+
   useEffect(() => {
     const map = mapRef.current;
     const layerGroup = markersLayerRef.current;
