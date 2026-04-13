@@ -1,7 +1,6 @@
-import { useState, useRef, useMemo, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Clock, Search } from "lucide-react";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
@@ -12,15 +11,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// Fix default marker icon
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-});
-
 interface Pharmacy {
+  id: string;
   name: string;
   address: string;
   city: string;
@@ -34,6 +26,7 @@ interface Pharmacy {
 
 const pharmacies: Pharmacy[] = [
   {
+    id: "vr-sao-joao",
     name: "Farmácia São João",
     address: "Rua 33, 215 - Vila Santa Cecília",
     city: "Volta Redonda",
@@ -45,6 +38,7 @@ const pharmacies: Pharmacy[] = [
     lng: -44.1042,
   },
   {
+    id: "bm-popular",
     name: "Drogaria Popular",
     address: "Av. Joaquim Leite, 100 - Centro",
     city: "Barra Mansa",
@@ -56,6 +50,7 @@ const pharmacies: Pharmacy[] = [
     lng: -44.1751,
   },
   {
+    id: "res-vitoria",
     name: "Farmácia Vitória",
     address: "Rua do Comércio, 50 - Centro",
     city: "Resende",
@@ -67,6 +62,7 @@ const pharmacies: Pharmacy[] = [
     lng: -44.4469,
   },
   {
+    id: "pin-saude-vida",
     name: "Drogaria Saúde & Vida",
     address: "Rua Principal, 300 - Centro",
     city: "Pinheiral",
@@ -78,6 +74,7 @@ const pharmacies: Pharmacy[] = [
     lng: -44.0001,
   },
   {
+    id: "val-central",
     name: "Farmácia Central",
     address: "Praça da Bandeira, 20 - Centro",
     city: "Valença",
@@ -89,6 +86,7 @@ const pharmacies: Pharmacy[] = [
     lng: -43.7002,
   },
   {
+    id: "tr-bem-estar",
     name: "Drogaria Bem Estar",
     address: "Rua Barão do Rio Branco, 88 - Centro",
     city: "Três Rios",
@@ -101,29 +99,59 @@ const pharmacies: Pharmacy[] = [
   },
 ];
 
-const BRAZIL_CENTER = { lat: -14.235, lng: -51.9253 };
+const BRAZIL_CENTER: [number, number] = [-14.235, -51.9253];
 const BRAZIL_ZOOM = 4;
 
-function ChangeView({ center, zoom }: { center: [number, number]; zoom: number }) {
-  const map = useMap();
-  useEffect(() => {
-    map.flyTo(center, zoom, { duration: 1.2 });
-  }, [center, zoom, map]);
-  return null;
-}
+const defaultIcon = L.icon({
+  iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
+  iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const popupMarkup = (pharmacy: Pharmacy) => `
+  <div style="width:240px;font-family:inherit;">
+    <img
+      src="${pharmacy.image}"
+      alt="${pharmacy.name}"
+      style="width:100%;height:128px;object-fit:cover;border-radius:12px;margin-bottom:12px;"
+    />
+    <h3 style="margin:0 0 8px 0;font-size:16px;line-height:1.3;font-weight:700;color:hsl(var(--foreground));">
+      ${pharmacy.name}
+    </h3>
+    <div style="display:grid;gap:8px;font-size:13px;color:hsl(var(--muted-foreground));line-height:1.45;">
+      <div><strong style="color:hsl(var(--foreground));">Endereço:</strong> ${pharmacy.address}, ${pharmacy.city} - ${pharmacy.state}</div>
+      <div><strong style="color:hsl(var(--foreground));">Telefone:</strong> <a href="tel:${pharmacy.phone.replace(/\D/g, "")}" style="color:hsl(var(--primary));text-decoration:none;">${pharmacy.phone}</a></div>
+      <div><strong style="color:hsl(var(--foreground));">Horário:</strong> ${pharmacy.hours}</div>
+    </div>
+  </div>
+`;
+
+const getAverageCenter = (items: Pharmacy[]): [number, number] => {
+  if (items.length === 0) return BRAZIL_CENTER;
+  const avgLat = items.reduce((sum, item) => sum + item.lat, 0) / items.length;
+  const avgLng = items.reduce((sum, item) => sum + item.lng, 0) / items.length;
+  return [avgLat, avgLng];
+};
 
 const Farmacias = () => {
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
-  const [mapCenter, setMapCenter] = useState<[number, number]>([BRAZIL_CENTER.lat, BRAZIL_CENTER.lng]);
-  const [mapZoom, setMapZoom] = useState(BRAZIL_ZOOM);
-  const markerRefs = useRef<Record<number, L.Marker>>({});
+  const [activePharmacyId, setActivePharmacyId] = useState<string | null>(null);
+
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const markerRefs = useRef<Record<string, L.Marker>>({});
 
   const states = useMemo(() => [...new Set(pharmacies.map((p) => p.state))].sort(), []);
 
   const cities = useMemo(() => {
-    if (!selectedState) return [...new Set(pharmacies.map((p) => p.city))].sort();
-    return [...new Set(pharmacies.filter((p) => p.state === selectedState).map((p) => p.city))].sort();
+    const source = selectedState ? pharmacies.filter((p) => p.state === selectedState) : pharmacies;
+    return [...new Set(source.map((p) => p.city))].sort();
   }, [selectedState]);
 
   const filtered = useMemo(() => {
@@ -134,84 +162,144 @@ const Farmacias = () => {
     });
   }, [selectedState, selectedCity]);
 
+  useEffect(() => {
+    if (!mapContainerRef.current || mapRef.current) return;
+
+    const map = L.map(mapContainerRef.current, {
+      center: BRAZIL_CENTER,
+      zoom: BRAZIL_ZOOM,
+      scrollWheelZoom: true,
+      zoomControl: true,
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    mapRef.current = map;
+    markersLayerRef.current = L.layerGroup().addTo(map);
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+      markersLayerRef.current = null;
+      markerRefs.current = {};
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const layerGroup = markersLayerRef.current;
+    if (!map || !layerGroup) return;
+
+    layerGroup.clearLayers();
+    markerRefs.current = {};
+
+    filtered.forEach((pharmacy) => {
+      const marker = L.marker([pharmacy.lat, pharmacy.lng], { icon: defaultIcon })
+        .bindPopup(popupMarkup(pharmacy), {
+          maxWidth: 280,
+          minWidth: 240,
+          className: "pharmacy-popup",
+        })
+        .addTo(layerGroup);
+
+      marker.on("click", () => setActivePharmacyId(pharmacy.id));
+      markerRefs.current[pharmacy.id] = marker;
+    });
+
+    if (activePharmacyId && markerRefs.current[activePharmacyId]) {
+      markerRefs.current[activePharmacyId].openPopup();
+    }
+  }, [filtered, activePharmacyId]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (activePharmacyId) {
+      const pharmacy = filtered.find((item) => item.id === activePharmacyId) ?? pharmacies.find((item) => item.id === activePharmacyId);
+      if (!pharmacy) return;
+      map.flyTo([pharmacy.lat, pharmacy.lng], 15, { duration: 1.2 });
+      window.setTimeout(() => markerRefs.current[pharmacy.id]?.openPopup(), 900);
+      return;
+    }
+
+    if (selectedCity) {
+      map.flyTo(getAverageCenter(filtered), 13, { duration: 1.2 });
+      return;
+    }
+
+    if (selectedState) {
+      map.flyTo(getAverageCenter(filtered), 8, { duration: 1.2 });
+      return;
+    }
+
+    map.flyTo(BRAZIL_CENTER, BRAZIL_ZOOM, { duration: 1.2 });
+  }, [selectedState, selectedCity, activePharmacyId, filtered]);
+
   const handleStateChange = (value: string) => {
+    setActivePharmacyId(null);
     if (value === "all") {
       setSelectedState("");
       setSelectedCity("");
-      setMapCenter([BRAZIL_CENTER.lat, BRAZIL_CENTER.lng]);
-      setMapZoom(BRAZIL_ZOOM);
       return;
     }
+
     setSelectedState(value);
     setSelectedCity("");
-    const statePharmacies = pharmacies.filter((p) => p.state === value);
-    if (statePharmacies.length > 0) {
-      const avgLat = statePharmacies.reduce((s, p) => s + p.lat, 0) / statePharmacies.length;
-      const avgLng = statePharmacies.reduce((s, p) => s + p.lng, 0) / statePharmacies.length;
-      setMapCenter([avgLat, avgLng]);
-      setMapZoom(8);
-    }
   };
 
   const handleCityChange = (value: string) => {
+    setActivePharmacyId(null);
     if (value === "all") {
       setSelectedCity("");
-      if (selectedState) {
-        handleStateChange(selectedState);
-      }
       return;
     }
+
     setSelectedCity(value);
-    const cityPharmacies = pharmacies.filter((p) => p.city === value && (!selectedState || p.state === selectedState));
-    if (cityPharmacies.length > 0) {
-      const avgLat = cityPharmacies.reduce((s, p) => s + p.lat, 0) / cityPharmacies.length;
-      const avgLng = cityPharmacies.reduce((s, p) => s + p.lng, 0) / cityPharmacies.length;
-      setMapCenter([avgLat, avgLng]);
-      setMapZoom(13);
-    }
   };
 
-  const handleCardClick = (pharmacy: Pharmacy, index: number) => {
-    setMapCenter([pharmacy.lat, pharmacy.lng]);
-    setMapZoom(15);
-    setTimeout(() => {
-      const marker = markerRefs.current[index];
-      if (marker) marker.openPopup();
-    }, 1300);
+  const handleCardClick = (pharmacy: Pharmacy) => {
+    setActivePharmacyId(pharmacy.id);
   };
 
   return (
     <>
-      <section className="py-16 bg-gradient-to-b from-primary/5 to-background">
+      <section className="bg-gradient-to-b from-primary/5 to-background py-16">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Farmácias parceiras</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+            <h1 className="mb-4 text-4xl font-bold text-foreground md:text-5xl">Farmácias parceiras</h1>
+            <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
               Encontre o Shampoo Piocepse nas melhores farmácias da sua região.
             </p>
           </motion.div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center max-w-md mx-auto mb-8">
+          <div className="mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
             <Select value={selectedState || "all"} onValueChange={handleStateChange}>
-              <SelectTrigger className="w-full sm:w-48 bg-card">
+              <SelectTrigger className="w-full bg-card sm:w-48">
                 <SelectValue placeholder="Estado" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os estados</SelectItem>
-                {states.map((s) => (
-                  <SelectItem key={s} value={s}>{s}</SelectItem>
+                {states.map((state) => (
+                  <SelectItem key={state} value={state}>
+                    {state}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
 
             <Select value={selectedCity || "all"} onValueChange={handleCityChange}>
-              <SelectTrigger className="w-full sm:w-48 bg-card">
+              <SelectTrigger className="w-full bg-card sm:w-48">
                 <SelectValue placeholder="Cidade" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todas as cidades</SelectItem>
-                {cities.map((c) => (
-                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                {cities.map((city) => (
+                  <SelectItem key={city} value={city}>
+                    {city}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -221,96 +309,55 @@ const Farmacias = () => {
 
       <section className="bg-background">
         <div className="container mx-auto px-4">
-          <div className="rounded-xl overflow-hidden border border-border shadow-lg" style={{ height: "450px" }}>
-            <MapContainer
-              center={mapCenter}
-              zoom={mapZoom}
-              style={{ height: "100%", width: "100%" }}
-              scrollWheelZoom
-            >
-              <ChangeView center={mapCenter} zoom={mapZoom} />
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-              {filtered.map((p, i) => (
-                <Marker
-                  key={`${p.name}-${i}`}
-                  position={[p.lat, p.lng]}
-                  ref={(ref) => {
-                    if (ref) markerRefs.current[i] = ref;
-                  }}
-                >
-                  <Popup maxWidth={280} minWidth={240}>
-                    <div className="font-sans">
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        className="w-full h-32 object-cover rounded-lg mb-3"
-                        loading="lazy"
-                      />
-                      <h3 className="font-bold text-base mb-1" style={{ color: "hsl(var(--foreground))" }}>
-                        {p.name}
-                      </h3>
-                      <div className="space-y-1 text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
-                        <div className="flex items-start gap-2">
-                          <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "hsl(var(--primary))" }} />
-                          <span>{p.address}, {p.city} - {p.state}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: "hsl(var(--primary))" }} />
-                          <a href={`tel:${p.phone.replace(/\D/g, "")}`} className="hover:underline">
-                            {p.phone}
-                          </a>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="w-3.5 h-3.5 shrink-0" style={{ color: "hsl(var(--primary))" }} />
-                          <span>{p.hours}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </Popup>
-                </Marker>
-              ))}
-            </MapContainer>
+          <div className="overflow-hidden rounded-xl border border-border shadow-lg" style={{ height: "450px" }}>
+            <div ref={mapContainerRef} className="h-full w-full" />
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-background">
+      <section className="bg-background py-16">
         <div className="container mx-auto px-4">
-          <div className="flex items-center gap-2 mb-6 text-muted-foreground">
-            <Search className="w-4 h-4" />
-            <span className="text-sm">{filtered.length} farmácia{filtered.length !== 1 ? "s" : ""} encontrada{filtered.length !== 1 ? "s" : ""}</span>
+          <div className="mb-6 flex items-center gap-2 text-muted-foreground">
+            <Search className="h-4 w-4" />
+            <span className="text-sm">
+              {filtered.length} farmácia{filtered.length !== 1 ? "s" : ""} encontrada{filtered.length !== 1 ? "s" : ""}
+            </span>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {filtered.map((p, i) => (
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((pharmacy, index) => (
               <motion.div
-                key={`${p.name}-${i}`}
+                key={pharmacy.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                onClick={() => handleCardClick(p, i)}
-                className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
+                transition={{ delay: index * 0.08 }}
+                onClick={() => handleCardClick(pharmacy)}
+                className="cursor-pointer overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg"
               >
-                <img src={p.image} alt={p.name} className="w-full h-36 object-cover" loading="lazy" />
+                <img src={pharmacy.image} alt={pharmacy.name} className="h-36 w-full object-cover" loading="lazy" />
                 <div className="p-5">
-                  <h3 className="font-semibold text-foreground mb-3 text-lg">{p.name}</h3>
+                  <h3 className="mb-3 text-lg font-semibold text-foreground">{pharmacy.name}</h3>
                   <div className="space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span>{p.address}, {p.city} - {p.state}</span>
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span>
+                        {pharmacy.address}, {pharmacy.city} - {pharmacy.state}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-primary shrink-0" />
-                      <a href={`tel:${p.phone.replace(/\D/g, "")}`} className="hover:underline" onClick={(e) => e.stopPropagation()}>
-                        {p.phone}
+                      <Phone className="h-4 w-4 shrink-0 text-primary" />
+                      <a
+                        href={`tel:${pharmacy.phone.replace(/\D/g, "")}`}
+                        className="hover:underline"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        {pharmacy.phone}
                       </a>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-primary shrink-0" /> {p.hours}
+                      <Clock className="h-4 w-4 shrink-0 text-primary" />
+                      {pharmacy.hours}
                     </div>
                   </div>
                 </div>
@@ -318,9 +365,9 @@ const Farmacias = () => {
             ))}
           </div>
 
-          <div className="max-w-2xl mx-auto mt-16 text-center bg-card rounded-xl border border-border p-8">
-            <h3 className="font-semibold text-foreground mb-3">Sua farmácia quer ser parceira?</h3>
-            <p className="text-sm text-muted-foreground mb-4">
+          <div className="mx-auto mt-16 max-w-2xl rounded-xl border border-border bg-card p-8 text-center">
+            <h3 className="mb-3 font-semibold text-foreground">Sua farmácia quer ser parceira?</h3>
+            <p className="mb-4 text-sm text-muted-foreground">
               Entre em contato conosco para saber como incluir o Shampoo Piocepse no catálogo da sua farmácia.
             </p>
             <a href="mailto:contato@piocepse.com.br" className="text-sm font-semibold text-primary hover:underline">
