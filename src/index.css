@@ -116,3 +116,8 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
   }
 }
+
+.map-labels-blue {
+  filter: hue-rotate(200deg) saturate(3) brightness(0.7) !important;
+  pointer-events: none;
+}
