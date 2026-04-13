@@ -175,6 +175,9 @@ const Farmacias = () => {
       zoom: BRAZIL_ZOOM,
       scrollWheelZoom: true,
       zoomControl: true,
+      maxBounds: BRAZIL_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      minZoom: 4,
     });
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
