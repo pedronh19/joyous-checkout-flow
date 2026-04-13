@@ -1,35 +1,32 @@
 
 
-## Plano: Mapa interativo Leaflet com popups ricos estilo Google Maps
+## Plano: Mapa travado no Brasil sem nomes de países
 
-### Resumo
+### Problema
+1. Os nomes dos países vizinhos aparecem no mapa (vêm dos tiles do OpenStreetMap)
+2. O mapa permite arrastar/pan livremente, saindo do Brasil
 
-Implementar a página `/farmacias` com mapa Leaflet interativo, filtros de Estado/Cidade, e popups ricos nos markers que mostram foto da farmácia, nome, endereço, telefone e horário — similar à experiência do Google Maps.
+### Solução
 
-### Mudanças
+**1. Remover nomes de países — Trocar tile layer**
 
-**1. Instalar dependências**
-- `leaflet`, `react-leaflet`, `@types/leaflet`
+Substituir o tile do OpenStreetMap padrão por um tile sem labels (rótulos). Usar o **CartoDB Positron No Labels**:
+```
+https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png
+```
+Isso remove TODOS os textos do mapa (países, cidades, ruas). Como as farmácias são identificadas pelos markers/popups, isso não é problema.
 
-**2. Reescrever `src/pages/Farmacias.tsx`**
+**2. Travar o mapa no Brasil — maxBounds + configurações**
 
-- **Dados**: Array de farmácias com campos: `name`, `address`, `city`, `state`, `phone`, `hours`, `image` (URL de foto), `lat`, `lng` (dados placeholder por enquanto)
-- **Filtros**: Dois `<Select>` no topo — Estado e Cidade. Selecionar estado filtra cidades disponíveis e faz zoom no estado. Selecionar cidade faz zoom na cidade.
-- **Mapa**: `MapContainer` com tiles OpenStreetMap, ~400px de altura, centralizado no Brasil inicialmente
-- **Markers**: Pin para cada farmácia filtrada
-- **Popups ricos**: Ao clicar num pin, abre popup estilizado com:
-  - Foto da farmácia (imagem placeholder por enquanto)
-  - Nome da farmácia em destaque
-  - Endereço completo
-  - Telefone (clicável)
-  - Horário de funcionamento
-  - Estilo card com bordas arredondadas e sombra dentro do popup
-- **Cards abaixo do mapa**: Grid filtrado, clicar num card centraliza o mapa e abre o popup correspondente
-- **Seção parceira**: Mantida no final
-- **Componente `ChangeView`**: Para animar pan/zoom ao mudar filtro ou clicar num card
-- **CSS do Leaflet**: Importado no componente + estilos customizados para popup
+- Definir `maxBounds` com as coordenadas extremas do Brasil com margem
+- Aplicar `maxBoundsViscosity: 1.0` para impedir completamente o pan para fora
+- Reduzir zoom inicial de 4 para algo como 4 ou 5 (ajuste fino)
+- Manter `minZoom: 4` para não poder dar zoom out demais
 
-### Dados placeholder
+### Mudanças no arquivo
 
-6 farmácias no RJ com coordenadas aproximadas e imagens placeholder. Quando você enviar a lista real, substituirei tudo.
+**`src/pages/Farmacias.tsx`** — No `useEffect` de inicialização do mapa:
+- Trocar URL do `L.tileLayer` para CartoDB no-labels
+- Adicionar `maxBounds` com bounds do Brasil
+- Adicionar `maxBoundsViscosity: 1.0`
 
