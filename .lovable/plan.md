@@ -1,18 +1,35 @@
 
 
-## Plano: Dropdown de cidades aparecendo atrás do mapa
+## Plano: Mostrar nome completo dos estados no dropdown
 
 ### Problema
-O componente `SelectContent` usa um Radix Portal que renderiza no `<body>` com `z-index: 50` (classe `z-50`). O mapa Leaflet tem painéis com z-index na faixa de 200-800. Como os filtros estão logo acima do mapa, o dropdown abre para baixo e os itens depois dos 2 primeiros (Barra Mansa e Pinheiral) ficam escondidos atrás do mapa.
-
-O `z-[1000]` que adicionamos no container dos filtros não ajuda porque o Radix Portal renderiza fora desse container, diretamente no `<body>`.
+O dropdown de Estado mostra apenas a sigla (ex: "RJ") em vez do nome completo ("Rio de Janeiro").
 
 ### Solução
-Passar uma classe de z-index alto nos dois `SelectContent` da página de farmácias para que o portal fique acima do mapa.
+Criar um mapa de siglas para nomes completos e usá-lo no `SelectItem` do dropdown de estados.
 
 ### Mudança
 
-**`src/pages/Farmacias.tsx`** — nos dois `<SelectContent>`:
+**`src/pages/Farmacias.tsx`**:
 
-Adicionar `className="z-[9999]"` em ambos os `<SelectContent>`, garantindo que o portal do dropdown fique acima de qualquer camada do Leaflet.
+1. Adicionar um objeto de mapeamento de siglas para nomes:
+```ts
+const stateNames: Record<string, string> = {
+  RJ: "Rio de Janeiro",
+  SP: "São Paulo",
+  MG: "Minas Gerais",
+  // etc — incluir todos os estados presentes nos dados
+};
+```
+
+2. No `SelectItem` dos estados, trocar `{state}` por `{stateNames[state] || state}`:
+```tsx
+{states.map((state) => (
+  <SelectItem key={state} value={state}>
+    {stateNames[state] || state}
+  </SelectItem>
+))}
+```
+
+O `value` continua sendo a sigla para manter a lógica de filtragem inalterada.
 
