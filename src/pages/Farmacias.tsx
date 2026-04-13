@@ -234,11 +234,13 @@ const Farmacias = () => {
           )
         );
 
+        const canvasRenderer = L.canvas();
         L.polygon([outerRing, ...holes], {
           color: "transparent",
           fillColor: "#000000",
           fillOpacity: 0.35,
           interactive: false,
+          renderer: canvasRenderer,
         }).addTo(map);
       })
       .catch(() => {});
