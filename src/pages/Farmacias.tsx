@@ -101,7 +101,7 @@ const pharmacies: Pharmacy[] = [
 
 const BRAZIL_CENTER: [number, number] = [-14.235, -51.9253];
 const BRAZIL_ZOOM = 4;
-const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[6, -75], [-35, -28]];
+const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[5.3, -73.99], [-33.75, -34.79]];
 
 const defaultIcon = L.icon({
   iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
@@ -182,11 +182,22 @@ const Farmacias = () => {
       zoom: BRAZIL_ZOOM,
       scrollWheelZoom: true,
       zoomControl: true,
-      dragging: true,
+      dragging: false,
       minZoom: 4,
       maxBounds: BRAZIL_BOUNDS,
       maxBoundsViscosity: 1.0,
     });
+
+    // Enable dragging only when zoomed in beyond minimum
+    const toggleDragging = () => {
+      if (map.getZoom() > BRAZIL_ZOOM) {
+        map.dragging.enable();
+      } else {
+        map.dragging.disable();
+        map.setView(BRAZIL_CENTER, BRAZIL_ZOOM);
+      }
+    };
+    map.on("zoomend", toggleDragging);
 
     // Base layer without labels
     L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
