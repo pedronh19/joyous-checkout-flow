@@ -99,13 +99,8 @@ const pharmacies: Pharmacy[] = [
   },
 ];
 
-const BRAZIL_CENTER: [number, number] = [-15.78, -47.93];
-const BRAZIL_ZOOM = 5;
-
-const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [
-  [5.3, -73.99],
-  [-33.75, -34.79],
-];
+const BRAZIL_CENTER: [number, number] = [-14.235, -51.9253];
+const BRAZIL_ZOOM = 4;
 
 const defaultIcon = L.icon({
   iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
@@ -175,14 +170,45 @@ const Farmacias = () => {
       zoom: BRAZIL_ZOOM,
       scrollWheelZoom: true,
       zoomControl: true,
-      maxBounds: BRAZIL_BOUNDS,
-      maxBoundsViscosity: 1.0,
       minZoom: 4,
     });
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
+
+    // Fetch Brazil GeoJSON and mask everything outside
+    fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson")
+      .then((res) => res.json())
+      .then((data) => {
+        const brazil = data.features.find(
+          (f: any) => f.properties.ADMIN === "Brazil" || f.properties.ISO_A3 === "BRA"
+        );
+        if (!brazil) return;
+
+        // Create an inverted polygon: big outer ring minus Brazil's shape
+        const outerRing: [number, number][] = [
+          [-90, -180], [-90, 180], [90, 180], [90, -180], [-90, -180],
+        ];
+
+        const brazilCoords = brazil.geometry.type === "MultiPolygon"
+          ? brazil.geometry.coordinates
+          : [brazil.geometry.coordinates];
+
+        const holes = brazilCoords.flatMap((polygon: number[][][]) =>
+          polygon.map((ring: number[][]) =>
+            ring.map(([lng, lat]: number[]) => [lat, lng] as [number, number])
+          )
+        );
+
+        L.polygon([outerRing, ...holes], {
+          color: "transparent",
+          fillColor: "hsl(210, 40%, 96%)",
+          fillOpacity: 1,
+          interactive: false,
+        }).addTo(map);
+      })
+      .catch(() => {});
 
     mapRef.current = map;
     markersLayerRef.current = L.layerGroup().addTo(map);
