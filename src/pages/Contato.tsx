@@ -1,20 +1,21 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, MessageCircle, Send } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { maskPhone } from "@/lib/masks";
 
 const Contato = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Mensagem enviada!", description: "Entraremos em contato em breve." });
-    setForm({ name: "", email: "", message: "" });
+    const body = `Nome: ${form.name}%0D%0AEmail: ${form.email}%0D%0ATelefone: ${form.phone}%0D%0AAssunto: ${form.subject}`;
+    window.open(`mailto:contato@piocepse.com.br?subject=${encodeURIComponent(form.subject)}&body=${body}`, "_self");
+    toast({ title: "Redirecionando para seu e-mail...", description: "Complete o envio pelo seu aplicativo de e-mail." });
   };
 
   return (
@@ -59,13 +60,23 @@ const Contato = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="message">Mensagem</Label>
-                  <Textarea
-                    id="message"
-                    placeholder="Como podemos ajudar?"
-                    rows={5}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  <Label htmlFor="phone">Telefone</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="(00) 00000-0000"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: maskPhone(e.target.value) })}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="subject">Assunto</Label>
+                  <Input
+                    id="subject"
+                    placeholder="Qual o assunto?"
+                    value={form.subject}
+                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     required
                   />
                 </div>
@@ -110,16 +121,6 @@ const Contato = () => {
 
                 <div className="flex items-start gap-4 bg-card rounded-xl border border-border p-5">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">Telefone</h3>
-                    <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 bg-card rounded-xl border border-border p-5">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
@@ -127,12 +128,6 @@ const Contato = () => {
                     <p className="text-sm text-muted-foreground">Brasil</p>
                   </div>
                 </div>
-              </div>
-
-              <div className="mt-8 bg-gradient-to-r from-primary/5 to-primary/10 rounded-xl border border-primary/20 p-6 text-center">
-                <p className="text-sm text-foreground font-medium">
-                  🕐 Respondemos em até 24 horas úteis
-                </p>
               </div>
             </motion.div>
           </div>
