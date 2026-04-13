@@ -1,96 +1,35 @@
 
 
-## Plano: Reestruturar o site para multi-page institucional + página de vendas
+## Plano: Mapa interativo Leaflet com popups ricos estilo Google Maps
 
 ### Resumo
 
-O site atual de vendas será movido para `/vendas`. Uma nova estrutura institucional será criada com Home, Produto, Blog, Farmácias, Depoimentos e Contato — todas interligadas por uma navbar institucional fixa com botão "Comprar online" que leva a `/vendas`.
+Implementar a página `/farmacias` com mapa Leaflet interativo, filtros de Estado/Cidade, e popups ricos nos markers que mostram foto da farmácia, nome, endereço, telefone e horário — similar à experiência do Google Maps.
 
-### Estrutura de rotas
+### Mudanças
 
-```text
-/                          → Home institucional (NOVA)
-/produto                   → Página do produto (NOVA)
-/blog                      → Blog com artigos (NOVA)
-/farmacias                 → Farmácias parceiras (NOVA)
-/depoimentos               → Depoimentos (NOVA)
-/contato                   → Página de contato (NOVA)
-/vendas                    → Site de vendas atual (MOVER Index.tsx para cá)
-/politica-de-privacidade   → Já existe
-/termos-de-uso             → Já existe
-```
+**1. Instalar dependências**
+- `leaflet`, `react-leaflet`, `@types/leaflet`
 
-### O que NÃO muda
+**2. Reescrever `src/pages/Farmacias.tsx`**
 
-- Toda a página de vendas atual (Header, ProductHero, BenefitsSection, CartDrawer, etc.) permanece intacta, apenas movida para a rota `/vendas`
-- Páginas de Política de Privacidade e Termos de Uso continuam funcionando
+- **Dados**: Array de farmácias com campos: `name`, `address`, `city`, `state`, `phone`, `hours`, `image` (URL de foto), `lat`, `lng` (dados placeholder por enquanto)
+- **Filtros**: Dois `<Select>` no topo — Estado e Cidade. Selecionar estado filtra cidades disponíveis e faz zoom no estado. Selecionar cidade faz zoom na cidade.
+- **Mapa**: `MapContainer` com tiles OpenStreetMap, ~400px de altura, centralizado no Brasil inicialmente
+- **Markers**: Pin para cada farmácia filtrada
+- **Popups ricos**: Ao clicar num pin, abre popup estilizado com:
+  - Foto da farmácia (imagem placeholder por enquanto)
+  - Nome da farmácia em destaque
+  - Endereço completo
+  - Telefone (clicável)
+  - Horário de funcionamento
+  - Estilo card com bordas arredondadas e sombra dentro do popup
+- **Cards abaixo do mapa**: Grid filtrado, clicar num card centraliza o mapa e abre o popup correspondente
+- **Seção parceira**: Mantida no final
+- **Componente `ChangeView`**: Para animar pan/zoom ao mudar filtro ou clicar num card
+- **CSS do Leaflet**: Importado no componente + estilos customizados para popup
 
-### Novos componentes e páginas
+### Dados placeholder
 
-**1. Layout institucional (`InstitutionalLayout.tsx`)**
-- Navbar fixa com logo + links: Início, Produto, Blog, Farmácias, Depoimentos, Contato
-- Botão destacado "Comprar online" que navega para `/vendas`
-- Footer institucional compartilhado (reutilizando dados do footer atual)
-- Design clean, profissional, paleta azul
-
-**2. Home (`/`) — `pages/Home.tsx`**
-- Hero com imagem do produto + frase de impacto + CTA "Saiba mais"
-- Seção de 3-5 benefícios principais (cards)
-- Seção "Como funciona" (passo a passo)
-- Seção de segurança e eficácia
-- Prévia de depoimentos (3 cards com link para /depoimentos)
-- CTA final
-
-**3. Produto (`/produto`) — `pages/Produto.tsx`**
-- Descrição completa do shampoo
-- Benefícios detalhados
-- Diferenciais (seguro, eficaz, não agride)
-- Indicação de uso
-- Seção de ingredientes/tecnologia (Extrato de Neem)
-- FAQ do produto
-
-**4. Blog (`/blog`) — `pages/Blog.tsx`**
-- Lista de artigos com título, resumo, imagem placeholder e data
-- Artigos sobre piolhos, cuidados capilares, prevenção
-- Layout em grid organizado
-
-**5. Farmácias (`/farmacias`) — `pages/Farmacias.tsx`**
-- Lista de farmácias parceiras (nome, localização)
-- Layout simples e confiável
-- Mensagem sobre presença no mercado
-
-**6. Depoimentos (`/depoimentos`) — `pages/Depoimentos.tsx`**
-- Lista completa de avaliações (reutilizando dados do TestimonialsSection)
-- Layout estilo reviews com nome + comentário + estrelas
-
-**7. Contato (`/contato`) — `pages/Contato.tsx`**
-- Formulário: nome, email, mensagem
-- Botão WhatsApp
-- Informações de contato (email, telefone)
-
-### Alterações em arquivos existentes
-
-- **`src/App.tsx`**: Adicionar todas as novas rotas
-- **`src/pages/Index.tsx`**: Renomear/mover para `src/pages/Vendas.tsx` (mantém tudo igual internamente)
-
-### Arquivos novos (~10)
-
-- `src/components/InstitutionalLayout.tsx` (navbar + footer institucional)
-- `src/pages/Home.tsx`
-- `src/pages/Produto.tsx`
-- `src/pages/Blog.tsx`
-- `src/pages/Farmacias.tsx`
-- `src/pages/Depoimentos.tsx`
-- `src/pages/Contato.tsx`
-- `src/pages/Vendas.tsx` (atual Index.tsx movido)
-
-### Detalhes técnicos
-
-- A navbar institucional usará `react-router-dom` `Link`/`NavLink` para navegação entre páginas
-- O botão "Comprar online" usará `<Link to="/vendas">` 
-- A página `/vendas` continuará com seu próprio Header (o atual), independente do layout institucional
-- Framer Motion será usado nas novas páginas para consistência visual
-- Paleta de cores azul já existente será mantida
-- Layout totalmente responsivo (mobile + desktop)
-- Sem carrinho ou checkout nas páginas institucionais
+6 farmácias no RJ com coordenadas aproximadas e imagens placeholder. Quando você enviar a lista real, substituirei tudo.
 
