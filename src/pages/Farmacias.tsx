@@ -187,7 +187,7 @@ const Farmacias = () => {
       maxBoundsViscosity: 1.0,
     });
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
     }).addTo(map);
 
@@ -350,7 +350,7 @@ const Farmacias = () => {
 
           <div className="mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
             <Select value={selectedState || "all"} onValueChange={handleStateChange}>
-              <SelectTrigger className="w-full bg-card sm:w-48">
+              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedState ? "border-primary bg-primary/10 text-primary font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Estado" />
               </SelectTrigger>
               <SelectContent>
@@ -364,7 +364,7 @@ const Farmacias = () => {
             </Select>
 
             <Select value={selectedCity || "all"} onValueChange={handleCityChange}>
-              <SelectTrigger className="w-full bg-card sm:w-48">
+              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedCity ? "border-primary bg-primary/10 text-primary font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Cidade" />
               </SelectTrigger>
               <SelectContent>
