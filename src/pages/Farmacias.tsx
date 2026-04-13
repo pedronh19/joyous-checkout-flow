@@ -99,6 +99,16 @@ const pharmacies: Pharmacy[] = [
   },
 ];
 
+const stateNames: Record<string, string> = {
+  AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia",
+  CE: "Ceará", DF: "Distrito Federal", ES: "Espírito Santo", GO: "Goiás",
+  MA: "Maranhão", MT: "Mato Grosso", MS: "Mato Grosso do Sul", MG: "Minas Gerais",
+  PA: "Pará", PB: "Paraíba", PR: "Paraná", PE: "Pernambuco", PI: "Piauí",
+  RJ: "Rio de Janeiro", RN: "Rio Grande do Norte", RS: "Rio Grande do Sul",
+  RO: "Rondônia", RR: "Roraima", SC: "Santa Catarina", SP: "São Paulo",
+  SE: "Sergipe", TO: "Tocantins",
+};
+
 const BRAZIL_CENTER: [number, number] = [-14.235, -51.9253];
 const BRAZIL_ZOOM = 4;
 const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[5.3, -73.99], [-33.75, -34.79]];
@@ -377,8 +387,8 @@ const Farmacias = () => {
               <SelectContent className="z-[9999]">
                 <SelectItem value="all">Todos os estados</SelectItem>
                 {states.map((state) => (
-                  <SelectItem key={state} value={state}>
-                    {state}
+                <SelectItem key={state} value={state}>
+                    {stateNames[state] || state}
                   </SelectItem>
                 ))}
               </SelectContent>
