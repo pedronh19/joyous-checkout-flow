@@ -1,23 +1,18 @@
 
 
-## Plano: Travar mapa sem mostrar África
+## Plano: Dropdown de cidades aparecendo atrás do mapa
 
 ### Problema
-Os bounds atuais (`[[5.3, -73.99], [-33.75, -34.79]]`) correspondem exatamente ao contorno do Brasil. Como o mapa tem uma largura de viewport grande, ao arrastar para leste o usuário vê a costa da África antes do "elástico" travar.
+O componente `SelectContent` usa um Radix Portal que renderiza no `<body>` com `z-index: 50` (classe `z-50`). O mapa Leaflet tem painéis com z-index na faixa de 200-800. Como os filtros estão logo acima do mapa, o dropdown abre para baixo e os itens depois dos 2 primeiros (Barra Mansa e Pinheiral) ficam escondidos atrás do mapa.
+
+O `z-[1000]` que adicionamos no container dos filtros não ajuda porque o Radix Portal renderiza fora desse container, diretamente no `<body>`.
 
 ### Solução
-Apertar os bounds leste-oeste para que o mapa nunca consiga mostrar além do Brasil. Vou reduzir a margem leste (de `-34.79` para algo como `-28`) e oeste (de `-73.99` para `-76`), e também ajustar norte/sul com margem. Isso faz o `maxBoundsViscosity: 1.0` travar antes de mostrar outros continentes.
+Passar uma classe de z-index alto nos dois `SelectContent` da página de farmácias para que o portal fique acima do mapa.
 
 ### Mudança
 
-**`src/pages/Farmacias.tsx`** — linha 104:
-```typescript
-// De:
-const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[5.3, -73.99], [-33.75, -34.79]];
+**`src/pages/Farmacias.tsx`** — nos dois `<SelectContent>`:
 
-// Para (bounds mais apertados):
-const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[6, -75], [-35, -28]];
-```
-
-Isso garante que mesmo no zoom 4 com viewport de 1440px, a África e outros continentes não apareçam ao arrastar.
+Adicionar `className="z-[9999]"` em ambos os `<SelectContent>`, garantindo que o portal do dropdown fique acima de qualquer camada do Leaflet.
 
