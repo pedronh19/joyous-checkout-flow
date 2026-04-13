@@ -182,11 +182,22 @@ const Farmacias = () => {
       zoom: BRAZIL_ZOOM,
       scrollWheelZoom: true,
       zoomControl: true,
-      dragging: true,
+      dragging: false,
       minZoom: 4,
       maxBounds: BRAZIL_BOUNDS,
       maxBoundsViscosity: 1.0,
     });
+
+    // Enable dragging only when zoomed in beyond minimum
+    const toggleDragging = () => {
+      if (map.getZoom() > BRAZIL_ZOOM) {
+        map.dragging.enable();
+      } else {
+        map.dragging.disable();
+        map.setView(BRAZIL_CENTER, BRAZIL_ZOOM);
+      }
+    };
+    map.on("zoomend", toggleDragging);
 
     // Base layer without labels
     L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
