@@ -117,7 +117,7 @@ const Farmacias = () => {
   const [selectedCity, setSelectedCity] = useState<string>("");
   const [mapCenter, setMapCenter] = useState<[number, number]>([BRAZIL_CENTER.lat, BRAZIL_CENTER.lng]);
   const [mapZoom, setMapZoom] = useState(BRAZIL_ZOOM);
-  const markerRefs = useRef<Record<number, L.Marker>({});
+  const markerRefs = useRef<Record<number, L.Marker>>({});
 
   const states = useMemo(() => [...new Set(pharmacies.map((p) => p.state))].sort(), []);
 
