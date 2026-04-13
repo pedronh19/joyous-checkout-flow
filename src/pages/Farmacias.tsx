@@ -99,8 +99,13 @@ const pharmacies: Pharmacy[] = [
   },
 ];
 
-const BRAZIL_CENTER: [number, number] = [-14.235, -51.9253];
-const BRAZIL_ZOOM = 4;
+const BRAZIL_CENTER: [number, number] = [-15.78, -47.93];
+const BRAZIL_ZOOM = 5;
+
+const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [
+  [5.3, -73.99],
+  [-33.75, -34.79],
+];
 
 const defaultIcon = L.icon({
   iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
