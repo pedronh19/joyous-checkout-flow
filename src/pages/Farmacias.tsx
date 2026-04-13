@@ -374,7 +374,7 @@ const Farmacias = () => {
               <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedState ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Estado" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="z-[9999]">
                 <SelectItem value="all">Todos os estados</SelectItem>
                 {states.map((state) => (
                   <SelectItem key={state} value={state}>
@@ -388,7 +388,7 @@ const Farmacias = () => {
               <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedCity ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
                 <SelectValue placeholder="Cidade" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="z-[9999]">
                 <SelectItem value="all">Todas as cidades</SelectItem>
                 {cities.map((city) => (
                   <SelectItem key={city} value={city}>
