@@ -101,6 +101,7 @@ const pharmacies: Pharmacy[] = [
 
 const BRAZIL_CENTER: [number, number] = [-14.235, -51.9253];
 const BRAZIL_ZOOM = 4;
+const BRAZIL_BOUNDS: L.LatLngBoundsExpression = [[5.3, -73.99], [-33.75, -34.79]];
 
 const defaultIcon = L.icon({
   iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
@@ -182,10 +183,12 @@ const Farmacias = () => {
       scrollWheelZoom: true,
       zoomControl: true,
       minZoom: 4,
+      maxBounds: BRAZIL_BOUNDS,
+      maxBoundsViscosity: 1.0,
     });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
     }).addTo(map);
 
     // Fetch Brazil GeoJSON and mask everything outside
