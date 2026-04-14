@@ -1,27 +1,78 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { MapPin, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { MarqueeRow, type TestimonialCardT } from "@/components/ui/testimonial-marquee";
+import instagramLogo from "@/assets/instagram-logo.png";
+import shopeeLogo from "@/assets/shopee-logo.png";
+import mercadoLivreLogo from "@/assets/mercadolivre-logo.png";
 
-const testimonials = [
-  { name: "Ana Paula", text: "Minha filha estava com piolhos há semanas. Depois do Piocepse, resolveu rapidinho! Super recomendo para todas as mães.", rating: 5 },
-  { name: "Carla Mendes", text: "Excelente shampoo! Além de eliminar os piolhos, deixou o cabelo super macio e com um cheiro delicioso.", rating: 5 },
-  { name: "Juliana Costa", text: "Recomendo para todas as mães. Prático, eficaz e com cheiro agradável. Virou o shampoo oficial aqui de casa.", rating: 5 },
-  { name: "Marcos Oliveira", text: "Comprei para meu filho e o resultado foi incrível. Em poucos dias os piolhos sumiram completamente.", rating: 5 },
-  { name: "Fernanda Lima", text: "Já testei vários produtos e nenhum foi tão eficaz quanto o Piocepse. A fórmula com Neem faz toda a diferença.", rating: 5 },
-  { name: "Patricia Santos", text: "Além de tratar os piolhos, minha caspa melhorou muito! Não esperava esse bônus. Produto excelente!", rating: 5 },
-  { name: "Roberto Alves", text: "Minha esposa comprou e usamos em toda a família. Cabelos limpos e protegidos. Vale cada centavo.", rating: 4 },
-  { name: "Luciana Ferreira", text: "O atendimento pelo WhatsApp foi super rápido e o produto chegou antes do prazo. Muito satisfeita!", rating: 5 },
-  { name: "Daniela Souza", text: "Produto natural e que realmente funciona. Fiquei impressionada com a eficácia. Já indiquei para várias amigas.", rating: 5 },
+const ig = instagramLogo;
+const sp = shopeeLogo;
+const ml = mercadoLivreLogo;
+
+const allTestimonials: TestimonialCardT[] = [
+  { image: ig, name: "tialusilva2017", city: "Instagram", text: "Simplesmente maravilhoso, super indico. Minha irmã usou na filha dela pra piolho, eu já usei pra caspa, ele é excelente, deixa o cabelo muito limpo, leve, solto, deixa tb com muito brilho. O produto é excepcional pq ele faz é uma limpeza profunda no cabelo. Muito bom mesmo.", rating: 5 },
+  { image: ig, name: "williamrfds", city: "Instagram", text: "Produto sem igual super indico.", rating: 5 },
+  { image: sp, name: "deyrybeiro", city: "Shopee", text: "Chegou rápido minha neta adorou o mimo a loja é 10", rating: 5 },
+  { image: ig, name: "carolromero603", city: "Instagram", text: "Realmente esse produto é maravilhoso!!!", rating: 5 },
+  { image: ig, name: "brufrota", city: "Instagram", text: "O melhor shampoo! Eu tô impactada até hojeeeeee , minha filha só usou uma vez e nunca mais teve a mais de 1 ano.", rating: 5 },
+  { image: sp, name: "gabrielamartins892", city: "Shopee", text: "Eu super indico o piocepse. Eu já havia usado vários outros produtos e nada dava jeito, esse produto é perfeito. diz que Elimina os piolhos em 30 mnts é verdade mesmo, eu fiz o tratamento certinho como a indicação no vidro, com 6 dias de tratamento as lêndeas secaram e caíram todas nem usei pente fino, isso é impressionante. um dia após o uso do produto minha filha não coçava mais a cabeça, ele tira toda a coceira também. Parabéns aos fabricantes, agora piolho tem jeito!", rating: 5 },
+  { image: ig, name: "anapaulagomesdeoliveira444", city: "Instagram", text: "Muito bom mesmo eu comprei mas não acreditei mas é verdade muito bom", rating: 5 },
+  { image: ig, name: "nai_felixx", city: "Instagram", text: "eu amo!!!", rating: 5 },
+  { image: ig, name: "michellevaladao", city: "Instagram", text: "É maravilhoso", rating: 5 },
+  { image: sp, name: "nathy2505w", city: "Shopee", text: "Comprem sem medo! Aqui em casa minha filha tinha uma criação de boi na cabeça,e olha que só estou no segundo dia e o resultado e ótimo", rating: 5 },
+  { image: ig, name: "bella_senra_", city: "Instagram", text: "ótima experiência", rating: 5 },
+  { image: ig, name: "drogarialagosfarma", city: "Instagram", text: "O melhor que tem ✅", rating: 5 },
+  { image: ig, name: "anacarvalh000", city: "Instagram", text: "Melhor produto, e por um preço ótimo", rating: 5 },
+  { image: ig, name: "rosimere.santos.790", city: "Instagram", text: "Maravilha de produto!! Uso e recomendo.👏👏", rating: 5 },
+  { image: sp, name: "32ekhhu1a8", city: "Shopee", text: "Eu estou no terceiro dia de uso e estou percebendo uma diferença. Minha filha parou de coçar a cabeça e as lendeas secaram. Eu não sabia mais o que fazer pois usei vários e nada adiantava. Eu conseguia eliminar os piolhos grandes mas os ovinhos continuavam e se proliferava de novo. Agora não vejo mais piolhos e nem lendeas.", rating: 5 },
+  { image: ig, name: "dramairaramalhofisio", city: "Instagram", text: "Produto maravilhoso 👏 os ativos são excelentes", rating: 5 },
+  { image: ig, name: "dossantos2617", city: "Instagram", text: "Eu uso ele nas minhas filhas há mais de 2 anos.... Ele e maravilhoso", rating: 5 },
+  { image: ig, name: "jheneferferreira", city: "Instagram", text: "É muito bom, o único que teve resultado nos meus filhos, e na primeira vez que usa já vê resultado perfeito.", rating: 5 },
+  { image: ig, name: "nathalya.azevedoo", city: "Instagram", text: "Amooooooo o melhor", rating: 5 },
+  { image: sp, name: "373wskb4_3", city: "Shopee", text: "Vendedor mandou rápido o produto e eu aprovo", rating: 5 },
+  { image: ig, name: "bruna.santosluna", city: "Instagram", text: "Amoooo muito bom", rating: 5 },
+  { image: ig, name: "oliveiradossantosregiane", city: "Instagram", text: "Muito bom", rating: 5 },
+  { image: ig, name: "dudah02244", city: "Instagram", text: "Produto maravilhoso! 🙏🏾👏🏽", rating: 5 },
+  { image: ig, name: "nanda.v.s.costa", city: "Instagram", text: "Excelente e não danifica os fios", rating: 5 },
+  { image: ig, name: "aneh_cf", city: "Instagram", text: "Uso na minha filha e é ótimo", rating: 5 },
+  { image: ig, name: "viana_marci", city: "Instagram", text: "Esse produto é ótimo, usei no meu filho ele tem síndrome de down e da muita caspa, super resolveu, minha filha tmbm cm piolho eliminou tudo em 5 min. Maravilhoso. Ameiii", rating: 5 },
+  { image: sp, name: "h2eti_099z", city: "Shopee", text: "Mto bom com duas aplicações não encontro mas nenhum amiguinho indesejável na kbç da minha filha", rating: 5 },
+  { image: ig, name: "kayo_.mn", city: "Instagram", text: "Eu comprei um desses pra mim irmã e realmente o produto e muito bom matar todos os piolhos eu indico pra todos", rating: 5 },
+  { image: ig, name: "floragabss", city: "Instagram", text: "Eu estou surpresa com esse produto, eliminou o piolho em 15 mns , nunca vi nada igual, só quero esse pata sempre.", rating: 5 },
+  { image: sp, name: "vandacruz183", city: "Shopee", text: "Quando coloquei na cabeça da minha filha vi uma diminuição tou expirementado", rating: 5 },
+  { image: ig, name: "maryvenenosa", city: "Instagram", text: "Comprei esse produto pra piolhos foi muito. Bom as caspas sumiram todas super indico.", rating: 5 },
+  { image: ig, name: "gabi_atrevida", city: "Instagram", text: "Recomendo muito o produto pois ele e excelente já havia gastado dinheiro com a minha filha e nada resolvia porém com esse shampoo tive um retorno imediato muito bom😍", rating: 5 },
+  { image: sp, name: "amandachaves093", city: "Shopee", text: "Eliminação: o shampoo é muito bom, cumpre o que promete. excelente eliminação dos piolhos.", rating: 5 },
+  { image: ig, name: "ramaianamoraes", city: "Instagram", text: "Eu uso esse shampoo há algum tempo e é maravilhoso eu faço a lavagem no cabelo da minha fiz com ele e passa 3 a 4 meses ela sem pegar piolho nemhum😍", rating: 5 },
+  { image: ig, name: "graziamparo", city: "Instagram", text: "O produto está de parabéns 👏🏻👏🏻👏🏻 comprem sem medo !!!", rating: 5 },
+  { image: sp, name: "Joyce", city: "Shopee", text: "ótimo muito bom!", rating: 5 },
+  { image: ig, name: "edilainedennys", city: "Instagram", text: "Gente isso é muito bommm produto incrível", rating: 5 },
+  { image: ig, name: "anamotta1977", city: "Instagram", text: "Nunca vi um produto com resultado igual. Matou tudo no primeiro dia e levou mais 4 dias usando pra sair todas as lêndeas. Amei!", rating: 5 },
+  { image: ig, name: "alanna_ramos20", city: "Instagram", text: "👏top dms muito bom", rating: 5 },
+  { image: sp, name: "Benbeca", city: "Shopee", text: "Gostei muito, achei o produto excelente. Ótimo custo benefício", rating: 5 },
+  { image: ig, name: "leyla.corado", city: "Instagram", text: "👏👏 muito bom, rápido o resultado.", rating: 5 },
+  { image: ig, name: "junioroliveiracf", city: "Instagram", text: "Acabou com meu problema com caspa, produto com um ótimo resultado🔥", rating: 5 },
+  { image: ig, name: "paulaandrade500", city: "Instagram", text: "Muito bom! Excelente 👏👏👏", rating: 5 },
+  { image: ml, name: "Mercado livre", city: "Mercado Livre", text: "Muito bom, usei por 3 dias e está dando resultado.", rating: 5 },
+  { image: ig, name: "elianedesouzaandrade", city: "Instagram", text: "Gente produto maravilhoso, foi a única coisa que resolveu o problema de piolho da minha filha . Super indico", rating: 5 },
 ];
+
+// Split into 4 rows
+const chunkSize = Math.ceil(allTestimonials.length / 4);
+const row1 = allTestimonials.slice(0, chunkSize);
+const row2 = allTestimonials.slice(chunkSize, chunkSize * 2);
+const row3 = allTestimonials.slice(chunkSize * 2, chunkSize * 3);
+const row4 = allTestimonials.slice(chunkSize * 3);
 
 const DepoimentosPage = () => {
   return (
     <>
-      <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
+      <section className="pt-14 pb-8 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Depoimentos</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">Depoimentos</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Veja o que nossos clientes dizem sobre o Shampoo Piocepse. Experiências reais de quem já usou e aprovou.
             </p>
@@ -29,37 +80,40 @@ const DepoimentosPage = () => {
         </div>
       </section>
 
+      <section className="py-10 bg-background overflow-hidden">
+        <style>{`
+          @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.333%); }
+          }
+        `}</style>
+        <div className="space-y-4">
+          <MarqueeRow data={row1} speed={160} />
+          <MarqueeRow data={row2} speed={160} reverse />
+          <MarqueeRow data={row3} speed={180} />
+          <MarqueeRow data={row4} speed={180} reverse />
+        </div>
+      </section>
+
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {testimonials.map((t, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="bg-card rounded-xl border border-border p-6 hover:shadow-lg transition-shadow"
-              >
-                <div className="flex gap-0.5 mb-3">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star
-                      key={j}
-                      className={`w-4 h-4 ${j < t.rating ? "text-accent fill-accent" : "text-muted"}`}
-                    />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground mb-4 italic leading-relaxed">"{t.text}"</p>
-                <p className="text-sm font-semibold text-foreground">{t.name}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="text-center mt-16">
-            <Link to="/vendas">
-              <Button size="lg" className="text-base px-8">Comprar online</Button>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <Link to="/farmacias">
+              <Button variant="outline" size="lg" className="text-base px-8">
+                <MapPin className="w-4 h-4 mr-2" /> Farmácias próximas
+              </Button>
             </Link>
-          </div>
+            <Link to="/vendas">
+              <Button size="lg" className="text-base px-8">
+                <ShoppingCart className="w-4 h-4 mr-2" /> Comprar online
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </section>
     </>
