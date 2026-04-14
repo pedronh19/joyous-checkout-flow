@@ -48,7 +48,6 @@ const Contato = () => {
                 <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
                 <p className="text-xs text-primary font-medium mt-1">Resposta rápida</p>
               </div>
-              <span className="text-xs text-primary font-medium ml-auto shrink-0">→</span>
             </motion.a>
 
             <motion.a
@@ -66,7 +65,7 @@ const Contato = () => {
                 <p className="text-sm text-muted-foreground">contato@piocepse.com.br</p>
                 <p className="text-xs text-primary font-medium mt-1">Envie um e-mail</p>
               </div>
-              <span className="text-xs text-primary font-medium ml-auto shrink-0">→</span>
+              
             </motion.a>
           </div>
         </div>
