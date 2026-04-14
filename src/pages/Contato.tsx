@@ -46,6 +46,7 @@ const Contato = () => {
               <div className="text-left">
                 <h3 className="text-base font-semibold text-foreground">WhatsApp</h3>
                 <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
+                <p className="text-xs text-primary font-medium mt-1">Resposta rápida</p>
               </div>
               <span className="text-xs text-primary font-medium ml-auto shrink-0">→</span>
             </motion.a>
