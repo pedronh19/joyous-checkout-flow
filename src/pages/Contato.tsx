@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MessageCircle, Send } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,11 +10,11 @@ import { maskPhone } from "@/lib/masks";
 
 const Contato = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const body = `Nome: ${form.name}%0D%0AEmail: ${form.email}%0D%0ATelefone: ${form.phone}%0D%0AAssunto: ${form.subject}`;
+    const body = `Nome: ${form.name}%0D%0AEmail: ${form.email}%0D%0ATelefone: ${form.phone}%0D%0AAssunto: ${form.subject}%0D%0AMensagem: ${form.message}`;
     window.open(`mailto:contato@piocepse.com.br?subject=${encodeURIComponent(form.subject)}&body=${body}`, "_self");
     toast({ title: "Redirecionando para seu e-mail...", description: "Complete o envio pelo seu aplicativo de e-mail." });
   };
@@ -131,6 +132,17 @@ const Contato = () => {
                     required
                   />
                 </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="message">Mensagem</Label>
+                <Textarea
+                  id="message"
+                  placeholder="Escreva sua mensagem..."
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  rows={4}
+                  required
+                />
               </div>
               <Button type="submit" className="w-full mt-2" size="lg">
                 <Send className="w-4 h-4 mr-2" /> Enviar mensagem
