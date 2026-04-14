@@ -21,16 +21,16 @@ const Contato = () => {
   return (
     <>
       {/* Hero com canais de contato */}
-      <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
+      <section className="pt-14 pb-8 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Fale Conosco</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">Fale Conosco</h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
               Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência.
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className="grid sm:grid-cols-2 gap-5 max-w-xl mx-auto">
             <motion.a
               href="https://wa.me/5524998647969"
               target="_blank"
