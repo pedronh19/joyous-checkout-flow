@@ -64,6 +64,7 @@ const Contato = () => {
               <div className="text-left">
                 <h3 className="text-base font-semibold text-foreground">E-mail</h3>
                 <p className="text-sm text-muted-foreground">contato@piocepse.com.br</p>
+                <p className="text-xs text-primary font-medium mt-1">Envie um e-mail</p>
               </div>
               <span className="text-xs text-primary font-medium ml-auto shrink-0">→</span>
             </motion.a>
