@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
+import { Mail, MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,24 +20,68 @@ const Contato = () => {
 
   return (
     <>
+      {/* Hero com canais de contato */}
       <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Contato</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Tem alguma dúvida? Fale conosco! Respondemos rapidamente e estamos prontos para ajudar.
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Fale Conosco</h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
+              Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência.
             </p>
           </motion.div>
+
+          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <motion.a
+              href="https://wa.me/5524998647969"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="group flex flex-col items-center gap-3 bg-card rounded-2xl border border-border p-8 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+            >
+              <div className="w-14 h-14 rounded-full bg-success/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <MessageCircle className="w-7 h-7 text-success" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">WhatsApp</h3>
+              <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
+              <span className="text-xs text-primary font-medium mt-1">Resposta rápida →</span>
+            </motion.a>
+
+            <motion.a
+              href="mailto:contato@piocepse.com.br"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="group flex flex-col items-center gap-3 bg-card rounded-2xl border border-border p-8 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+            >
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <Mail className="w-7 h-7 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">E-mail</h3>
+              <p className="text-sm text-muted-foreground">contato@piocepse.com.br</p>
+              <span className="text-xs text-primary font-medium mt-1">Enviar e-mail →</span>
+            </motion.a>
+          </div>
         </div>
       </section>
 
-      <section className="py-16 bg-background">
+      {/* Formulário */}
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            {/* Form */}
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
-              <h2 className="text-2xl font-bold text-foreground mb-6">Envie uma mensagem</h2>
-              <form onSubmit={handleSubmit} className="space-y-5">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="max-w-xl mx-auto"
+          >
+            <div className="text-center mb-10">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Envie uma mensagem</h2>
+              <p className="text-muted-foreground">Preencha o formulário abaixo e entraremos em contato.</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="bg-card rounded-2xl border border-border p-8 space-y-5 shadow-sm">
+              <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <Label htmlFor="name">Nome</Label>
                   <Input
@@ -59,6 +103,8 @@ const Contato = () => {
                     required
                   />
                 </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <Label htmlFor="phone">Telefone</Label>
                   <Input
@@ -80,57 +126,12 @@ const Contato = () => {
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full">
-                  <Send className="w-4 h-4 mr-2" /> Enviar mensagem
-                </Button>
-              </form>
-            </motion.div>
-
-            {/* Info */}
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-              <h2 className="text-2xl font-bold text-foreground mb-6">Outras formas de contato</h2>
-
-              <div className="space-y-6">
-                <a
-                  href="https://wa.me/5524998647969"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-4 bg-card rounded-xl border border-border p-5 hover:shadow-lg transition-shadow"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-5 h-5 text-success" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">WhatsApp</h3>
-                    <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
-                    <p className="text-xs text-muted-foreground mt-1">Resposta rápida e atendimento humanizado</p>
-                  </div>
-                </a>
-
-                <div className="flex items-start gap-4 bg-card rounded-xl border border-border p-5">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">E-mail</h3>
-                    <a href="mailto:contato@piocepse.com.br" className="text-sm text-primary hover:underline">
-                      contato@piocepse.com.br
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 bg-card rounded-xl border border-border p-5">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">Localização</h3>
-                    <p className="text-sm text-muted-foreground">Brasil</p>
-                  </div>
-                </div>
               </div>
-            </motion.div>
-          </div>
+              <Button type="submit" className="w-full mt-2" size="lg">
+                <Send className="w-4 h-4 mr-2" /> Enviar mensagem
+              </Button>
+            </form>
+          </motion.div>
         </div>
       </section>
     </>
