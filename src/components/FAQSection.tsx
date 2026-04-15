@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     question: "Posso parcelar minha compra?",
-    answer: "Sim! Aceitamos pagamento em até 3x sem juros no cartão de crédito, além de Pix e boleto bancário.",
+    answer: "Sim! Aceitamos pagamento em até 2x sem juros no cartão de crédito, além de Pix e boleto bancário.",
   },
   {
     question: "Com que frequência posso usar o Piocepse?",
