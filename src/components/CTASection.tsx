@@ -30,7 +30,7 @@ const CTASection = ({ onBuyClick }: CTASectionProps) => {
           </h2>
 
           <p className="text-primary-foreground/50 text-lg max-w-xl mx-auto">
-            Garanta seu Shampoo Piocepse com 40% de desconto. Estoque limitado, aproveite antes que acabe!
+            Garanta seu Shampoo Piocepse com 33% de desconto. Estoque limitado, aproveite antes que acabe!
           </p>
 
           <motion.button

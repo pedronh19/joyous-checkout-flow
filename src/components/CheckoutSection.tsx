@@ -18,7 +18,7 @@ const CheckoutSection = () => {
     name: string; price: number; days: number;
   } | null>(null);
 
-  const productPrice = 26.90;
+  const productPrice = 29.90;
   const total = productPrice + (selectedShipping?.price ?? 0);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
