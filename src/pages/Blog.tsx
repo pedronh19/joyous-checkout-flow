@@ -43,12 +43,26 @@ const articles = [
 const Blog = () => {
   return (
     <>
-      <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
-        <div className="container mx-auto px-4">
+      <section className="relative overflow-hidden py-24" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-0 -left-32 w-[400px] h-[400px] rounded-full bg-primary/20 blur-3xl"
+          />
+          <motion.div
+            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+            className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl"
+          />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Blog</h1>
-              <p className="text-lg text-muted-foreground">
+              <h1 className="text-4xl md:text-6xl font-serif text-primary-foreground mb-4">
+                <span className="text-gradient-gold">Blog</span>
+              </h1>
+              <p className="text-lg text-primary-foreground/60 font-light">
                 Artigos informativos sobre piolhos, cuidados capilares e prevenção.
               </p>
             </motion.div>

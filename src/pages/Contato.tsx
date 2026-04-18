@@ -22,11 +22,20 @@ const Contato = () => {
   return (
     <>
       {/* Hero com canais de contato */}
-      <section className="pt-14 pb-8 bg-gradient-to-b from-primary/5 to-background">
-        <div className="container mx-auto px-4 text-center">
+      <section className="relative overflow-hidden pt-24 pb-16" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-0 -left-32 w-[400px] h-[400px] rounded-full bg-primary/20 blur-3xl"
+          />
+        </div>
+        <div className="container mx-auto px-4 text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">Fale Conosco</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+            <h1 className="text-4xl md:text-6xl font-serif text-primary-foreground mb-3">
+              Fale <span className="text-gradient-gold">Conosco</span>
+            </h1>
+            <p className="text-lg text-primary-foreground/60 max-w-2xl mx-auto mb-10 font-light">
               Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência.
             </p>
           </motion.div>
