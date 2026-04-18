@@ -388,9 +388,9 @@ const Farmacias = () => {
             </p>
           </motion.div>
 
-          <div className="relative z-[1000] mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="relative z-[1000] mx-auto flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
             <Select value={selectedState || "all"} onValueChange={handleStateChange}>
-              <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedState ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
+              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedState ? "border-accent bg-accent/20 text-primary-foreground [&>span]:font-semibold" : "bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground"}`}>
                 <SelectValue placeholder="Estado" />
               </SelectTrigger>
               <SelectContent className="z-[9999]">
@@ -404,7 +404,7 @@ const Farmacias = () => {
             </Select>
 
             <Select value={selectedCity || "all"} onValueChange={handleCityChange}>
-              <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedCity ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
+              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedCity ? "border-accent bg-accent/20 text-primary-foreground [&>span]:font-semibold" : "bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground"}`}>
                 <SelectValue placeholder="Cidade" />
               </SelectTrigger>
               <SelectContent className="z-[9999]">
