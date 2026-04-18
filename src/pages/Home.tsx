@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 const benefits = [
   { icon: Bug, title: "Elimina piolhos e lêndeas", desc: "Ação profunda que auxilia na remoção completa de piolhos e lêndeas." },
@@ -26,35 +26,53 @@ const testimonials = [
 const Home = () => {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-primary/10 py-20 md:py-32">
-        <div className="container mx-auto px-4">
+      {/* Hero - dark navy gradient like /vendas */}
+      <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-10 -left-32 w-[500px] h-[500px] rounded-full bg-primary/20 blur-3xl"
+          />
+          <motion.div
+            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+            className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl"
+          />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="inline-block bg-primary/10 text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <span className="inline-block glass-card text-primary-foreground/90 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
                 Shampoo com Extrato de Neem
               </span>
-              <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-tight mb-6">
+              <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-6">
                 Cabelos limpos, protegidos e{" "}
-                <span className="text-primary">sem complicações</span>
+                <span className="text-gradient-gold">sem complicações</span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+              <p className="text-lg md:text-xl text-primary-foreground/60 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
                 O Shampoo Piocepse oferece limpeza profunda auxiliando na eliminação de piolhos e lêndeas, com uma fórmula segura e eficaz à base de Extrato de Neem.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/produto">
-                  <Button size="lg" variant="outline" className="text-base px-8">
-                    Saiba mais <ArrowRight className="w-4 h-4 ml-1" />
-                  </Button>
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+                  >
+                    Saiba mais <ArrowRight className="w-4 h-4" />
+                  </motion.button>
                 </Link>
                 <Link to="/vendas">
-                  <Button size="lg" className="text-base px-8 bg-primary text-primary-foreground hover:bg-primary/90">
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/40 transition-all uppercase tracking-wide text-foreground"
+                    style={{ background: "var(--gradient-gold)" }}
+                  >
                     Comprar online
-                  </Button>
+                  </motion.button>
                 </Link>
               </div>
             </motion.div>
@@ -62,14 +80,16 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      {/* Benefits with GlowCards */}
+      <section className="py-24 bg-background relative overflow-hidden">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
+        <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Benefícios principais</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">Uma fórmula completa para cuidar dos seus cabelos com segurança e eficácia.</p>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Benefícios principais</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-lg">Uma fórmula completa para cuidar dos seus cabelos com segurança e eficácia.</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto justify-items-center">
             {benefits.map((b, i) => (
               <motion.div
                 key={i}
@@ -77,13 +97,15 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-card rounded-xl border border-border p-6 hover:shadow-lg transition-shadow"
+                className="h-full w-full"
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <b.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">{b.title}</h3>
-                <p className="text-sm text-muted-foreground">{b.desc}</p>
+                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
+                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
+                    <b.icon className="w-8 h-8 text-primary mb-5" />
+                    <h3 className="font-bold text-lg mb-3 text-foreground">{b.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+                  </div>
+                </GlowCard>
               </motion.div>
             ))}
           </div>
@@ -91,11 +113,11 @@ const Home = () => {
       </section>
 
       {/* How it works */}
-      <section className="py-20 bg-card">
+      <section className="py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Como funciona</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">Simples, prático e eficaz. Siga três passos para resultados visíveis.</p>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Como funciona</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-lg">Simples, prático e eficaz. Siga três passos para resultados visíveis.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {steps.map((s, i) => (
@@ -107,7 +129,7 @@ const Home = () => {
                 transition={{ delay: i * 0.15 }}
                 className="text-center"
               >
-                <span className="text-5xl font-bold text-primary/20 block mb-3">{s.num}</span>
+                <span className="text-6xl font-black text-gradient-gold block mb-3">{s.num}</span>
                 <h3 className="font-semibold text-foreground mb-2 text-lg">{s.title}</h3>
                 <p className="text-sm text-muted-foreground">{s.desc}</p>
               </motion.div>
@@ -117,11 +139,11 @@ const Home = () => {
       </section>
 
       {/* Safety */}
-      <section className="py-20 bg-background">
+      <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto bg-gradient-to-r from-primary/5 to-primary/10 rounded-2xl p-8 md:p-12 border border-primary/20">
             <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Segurança e eficácia</h2>
+              <h2 className="text-3xl md:text-4xl font-serif text-foreground mb-4">Segurança e eficácia</h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
                 Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.
               </p>
@@ -145,10 +167,10 @@ const Home = () => {
       </section>
 
       {/* Testimonials preview */}
-      <section className="py-20 bg-card">
+      <section className="py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">O que dizem nossos clientes</h2>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">O que dizem nossos clientes</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {testimonials.map((t, i) => (
@@ -158,7 +180,7 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-background rounded-xl border border-border p-6"
+                className="bg-background rounded-xl border border-border p-6 hover:shadow-xl hover:border-primary/30 transition-all"
               >
                 <div className="flex gap-0.5 mb-3">
                   {Array.from({ length: t.rating }).map((_, j) => (
@@ -172,33 +194,51 @@ const Home = () => {
           </div>
           <div className="text-center mt-10">
             <Link to="/depoimentos">
-              <Button variant="outline">
-                Ver todos os depoimentos <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-foreground border border-border hover:border-primary/40 hover:bg-primary/5 transition-all"
+              >
+                Ver todos os depoimentos <ArrowRight className="w-4 h-4" />
+              </motion.button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-20 bg-primary">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+      {/* Final CTA - dark navy gradient */}
+      <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+        <motion.div
+          animate={{ scale: [1, 1.15, 1] }}
+          transition={{ duration: 8, repeat: Infinity }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-accent/5 blur-3xl"
+        />
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground mb-4">
             Pronto para resolver o problema?
           </h2>
-          <p className="text-primary-foreground/80 mb-8 max-w-lg mx-auto">
+          <p className="text-primary-foreground/60 mb-10 max-w-lg mx-auto text-lg">
             Adquira o Shampoo Piocepse e tenha cabelos limpos, saudáveis e protegidos.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/vendas">
-              <Button size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-base px-8">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
+                style={{ background: "var(--gradient-gold)" }}
+              >
                 Comprar online
-              </Button>
+              </motion.button>
             </Link>
             <Link to="/contato">
-              <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 text-base px-8">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+              >
                 Fale conosco
-              </Button>
+              </motion.button>
             </Link>
           </div>
         </div>
