@@ -118,14 +118,23 @@ const DepoimentosPage = () => {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link to="/farmacias">
-              <Button variant="outline" size="lg" className="text-base px-8">
-                <MapPin className="w-4 h-4 mr-2" /> Farmácias próximas
-              </Button>
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-foreground border-2 border-border hover:border-primary/40 hover:bg-primary/5 transition-all"
+              >
+                <MapPin className="w-4 h-4" /> Farmácias próximas
+              </motion.button>
             </Link>
             <Link to="/vendas">
-              <Button size="lg" className="text-base px-8">
-                <ShoppingCart className="w-4 h-4 mr-2" /> Comprar online
-              </Button>
+              <motion.button
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                <ShoppingCart className="w-4 h-4" /> Comprar online
+              </motion.button>
             </Link>
           </motion.div>
         </div>
