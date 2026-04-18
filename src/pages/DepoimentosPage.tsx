@@ -69,11 +69,25 @@ const row4 = allTestimonials.slice(chunkSize * 3);
 const DepoimentosPage = () => {
   return (
     <>
-      <section className="pt-14 pb-8 bg-gradient-to-b from-primary/5 to-background">
-        <div className="container mx-auto px-4 text-center">
+      <section className="relative overflow-hidden pt-24 pb-16" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-0 -left-32 w-[400px] h-[400px] rounded-full bg-primary/20 blur-3xl"
+          />
+          <motion.div
+            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+            className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl"
+          />
+        </div>
+        <div className="container mx-auto px-4 text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">Depoimentos</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-serif text-primary-foreground mb-3">
+              <span className="text-gradient-gold">Depoimentos</span>
+            </h1>
+            <p className="text-lg text-primary-foreground/60 max-w-2xl mx-auto font-light">
               Veja o que nossos clientes dizem sobre o Shampoo Piocepse. Experiências reais de quem já usou e aprovou.
             </p>
           </motion.div>
@@ -104,14 +118,23 @@ const DepoimentosPage = () => {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link to="/farmacias">
-              <Button variant="outline" size="lg" className="text-base px-8">
-                <MapPin className="w-4 h-4 mr-2" /> Farmácias próximas
-              </Button>
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-foreground border-2 border-border hover:border-primary/40 hover:bg-primary/5 transition-all"
+              >
+                <MapPin className="w-4 h-4" /> Farmácias próximas
+              </motion.button>
             </Link>
             <Link to="/vendas">
-              <Button size="lg" className="text-base px-8">
-                <ShoppingCart className="w-4 h-4 mr-2" /> Comprar online
-              </Button>
+              <motion.button
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                <ShoppingCart className="w-4 h-4" /> Comprar online
+              </motion.button>
             </Link>
           </motion.div>
         </div>

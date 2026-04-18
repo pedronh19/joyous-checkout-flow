@@ -370,18 +370,27 @@ const Farmacias = () => {
 
   return (
     <>
-      <section className="bg-gradient-to-b from-primary/5 to-background py-16">
-        <div className="container mx-auto px-4 text-center">
+      <section className="relative overflow-hidden py-24" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-0 -left-32 w-[400px] h-[400px] rounded-full bg-primary/20 blur-3xl"
+          />
+        </div>
+        <div className="container mx-auto px-4 text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="mb-4 text-4xl font-bold text-foreground md:text-5xl">Farmácias parceiras</h1>
-            <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
+            <h1 className="mb-4 text-4xl md:text-6xl font-serif text-primary-foreground">
+              Farmácias <span className="text-gradient-gold">parceiras</span>
+            </h1>
+            <p className="mx-auto mb-10 max-w-2xl text-lg text-primary-foreground/60 font-light">
               Encontre o Shampoo Piocepse nas melhores farmácias da sua região.
             </p>
           </motion.div>
 
-          <div className="relative z-[1000] mx-auto mb-8 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="relative z-[1000] mx-auto flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
             <Select value={selectedState || "all"} onValueChange={handleStateChange}>
-              <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedState ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
+              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedState ? "border-accent bg-accent/20 text-primary-foreground [&>span]:font-semibold" : "bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground"}`}>
                 <SelectValue placeholder="Estado" />
               </SelectTrigger>
               <SelectContent className="z-[9999]">
@@ -395,7 +404,7 @@ const Farmacias = () => {
             </Select>
 
             <Select value={selectedCity || "all"} onValueChange={handleCityChange}>
-              <SelectTrigger className={`w-full sm:w-48 transition-colors [&>span]:text-primary ${selectedCity ? "border-primary bg-primary/10 [&>span]:font-semibold" : "bg-card"}`}>
+              <SelectTrigger className={`w-full sm:w-48 transition-colors ${selectedCity ? "border-accent bg-accent/20 text-primary-foreground [&>span]:font-semibold" : "bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground"}`}>
                 <SelectValue placeholder="Cidade" />
               </SelectTrigger>
               <SelectContent className="z-[9999]">
