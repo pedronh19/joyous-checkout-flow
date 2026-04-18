@@ -36,8 +36,8 @@ const InstitutionalLayout = () => {
                 to={link.to}
                 end={link.to === "/"}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-muted-foreground"
+                  `text-sm font-medium transition-colors hover:text-accent ${
+                    isActive ? "text-accent" : "text-muted-foreground"
                   }`
                 }
               >
