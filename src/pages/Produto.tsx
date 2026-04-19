@@ -21,14 +21,18 @@ const howItWorks = [
   { step: "03", title: "Equilibra e protege", desc: "Restabelece o equilíbrio natural do couro cabeludo, prevenindo novas infestações e irritações." },
 ];
 
-const differentials = [
-  "Fórmula suave, indicada para toda a família",
-  "Não agride o couro cabeludo sensível",
-  "Pode ser usado como shampoo de uso diário",
+const comparison = [
+  "Mata piolhos e lêndeas",
+  "Combate caspa e seborreia",
+  "Controla a oleosidade",
+  "Extrato de Neem 100% natural",
   "Sem parabenos prejudiciais",
-  "Fragrância agradável e suave",
-  "Resultados visíveis desde a primeira aplicação",
+  "Indicado para toda a família",
+  "Resultados desde a 1ª aplicação",
 ];
+
+const piocepseHas = [true, true, true, true, true, true, true];
+const genericHas = [false, false, true, false, false, false, false];
 
 const safety = [
   { icon: Shield, title: "Dermatologicamente testado", desc: "Aprovado em testes dermatológicos rigorosos para garantir segurança em todos os tipos de pele e cabelo." },
