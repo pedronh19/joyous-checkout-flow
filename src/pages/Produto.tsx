@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Leaf, Bug, Droplets, Sparkles, CheckCircle, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, BookOpen } from "lucide-react";
+import { Shield, Leaf, Bug, Droplets, Sparkles, Check, X, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, BookOpen } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
+import genericShampoo from "@/assets/generic-shampoo.png";
 
 const benefits = [
   { icon: Bug, title: "Eliminação de piolhos e lêndeas", desc: "A fórmula age diretamente nos parasitas, auxiliando na eliminação completa de piolhos e lêndeas." },
