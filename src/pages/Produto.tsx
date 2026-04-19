@@ -1,14 +1,23 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Leaf, Bug, Droplets, Sparkles, CheckCircle, ArrowRight } from "lucide-react";
+import { Shield, Leaf, Bug, Droplets, Sparkles, CheckCircle, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, BookOpen } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import ProductGallery from "@/components/ProductGallery";
+import productHero from "@/assets/product-hero.png";
+import gallery3 from "@/assets/product-gallery-3.jpg";
 
 const benefits = [
-  { icon: Bug, title: "Eliminação de piolhos e lêndeas", desc: "A fórmula age diretamente nos parasitas, auxiliando na eliminação completa de piolhos e lêndeas, promovendo uma limpeza profunda e eficaz do couro cabeludo." },
-  { icon: Leaf, title: "Extrato de Neem 100% natural", desc: "Ingrediente natural reconhecido mundialmente por suas propriedades inseticidas e antifúngicas, seguro para uso em crianças e adultos." },
-  { icon: Droplets, title: "Controle de oleosidade", desc: "Regula a produção de sebo, mantendo os cabelos limpos e frescos por mais tempo, sem ressecar os fios." },
-  { icon: Shield, title: "Combate caspa e seborreia", desc: "Propriedades antifúngicas que ajudam a controlar a caspa e a seborreia, promovendo um couro cabeludo equilibrado." },
-  { icon: Sparkles, title: "Limpeza profunda dos fios", desc: "Remove resíduos de produtos, poluição e impurezas acumuladas, devolvendo a leveza e o brilho natural dos cabelos." },
+  { icon: Bug, title: "Eliminação de piolhos e lêndeas", desc: "A fórmula age diretamente nos parasitas, auxiliando na eliminação completa de piolhos e lêndeas." },
+  { icon: Leaf, title: "Extrato de Neem 100% natural", desc: "Ingrediente reconhecido mundialmente por suas propriedades inseticidas e antifúngicas." },
+  { icon: Droplets, title: "Controle de oleosidade", desc: "Regula a produção de sebo, mantendo os cabelos limpos e frescos por mais tempo." },
+  { icon: Shield, title: "Combate caspa e seborreia", desc: "Propriedades antifúngicas que ajudam a controlar a caspa, promovendo um couro cabeludo equilibrado." },
+  { icon: Sparkles, title: "Limpeza profunda dos fios", desc: "Remove resíduos de produtos, poluição e impurezas, devolvendo a leveza e o brilho natural." },
+];
+
+const howItWorks = [
+  { step: "01", title: "Penetra no couro cabeludo", desc: "Os ativos do Neem penetram profundamente no couro cabeludo, alcançando a raiz do problema." },
+  { step: "02", title: "Age sobre piolhos e lêndeas", desc: "A azadiractina, presente no Neem, interrompe o ciclo de vida dos parasitas, eliminando-os." },
+  { step: "03", title: "Equilibra e protege", desc: "Restabelece o equilíbrio natural do couro cabeludo, prevenindo novas infestações e irritações." },
 ];
 
 const differentials = [
@@ -20,10 +29,16 @@ const differentials = [
   "Resultados visíveis desde a primeira aplicação",
 ];
 
+const safety = [
+  { icon: Shield, title: "Dermatologicamente testado", desc: "Aprovado em testes dermatológicos rigorosos para garantir segurança em todos os tipos de pele e cabelo." },
+  { icon: Award, title: "Registrado na ANVISA", desc: "Produto regularizado e aprovado pelos órgãos competentes, atendendo às normas brasileiras de cosméticos." },
+  { icon: FlaskConical, title: "Eficácia comprovada", desc: "Estudos clínicos demonstram resultados visíveis desde as primeiras aplicações no combate aos parasitas." },
+];
+
 const Produto = () => {
   return (
     <>
-      {/* 1. Hero - dark navy gradient */}
+      {/* 1. Header - Conhecer o produto */}
       <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-hero)" }}>
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
@@ -54,64 +69,154 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 2. Benefícios - GlowCards */}
+      {/* 2. Benefícios + foto */}
       <section className="py-24 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <h2 className="text-3xl md:text-5xl font-serif text-foreground text-center mb-14">Benefícios detalhados</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto justify-items-center">
-            {benefits.map((b, i) => (
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground">Benefícios <span className="text-gradient-gold">detalhados</span></h2>
+          </div>
+          <div className="grid lg:grid-cols-5 gap-8 items-center max-w-6xl mx-auto">
+            {/* Foto */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-2 relative"
+            >
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
+                <img
+                  src={productHero}
+                  alt="Shampoo Piocepse - Frasco com extrato de Neem"
+                  className="w-full h-full object-contain drop-shadow-2xl"
+                />
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
+              </div>
+            </motion.div>
+
+            {/* Cards */}
+            <div className="lg:col-span-3 grid sm:grid-cols-2 gap-4">
+              {benefits.map((b, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="h-full"
+                >
+                  <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
+                    <div className="flex flex-col p-5 relative z-10 h-full">
+                      <b.icon className="w-7 h-7 text-primary mb-3" />
+                      <h3 className="font-bold text-base mb-2 text-foreground">{b.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{b.desc}</p>
+                    </div>
+                  </GlowCard>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Fotos do shampoo */}
+      <ProductGallery />
+
+      {/* 4. Como funciona? */}
+      <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 10, repeat: Infinity }}
+          className="absolute top-1/4 -left-20 w-96 h-96 rounded-full bg-primary/15 blur-3xl"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 12, repeat: Infinity, delay: 3 }}
+          className="absolute bottom-1/4 -right-20 w-96 h-96 rounded-full bg-accent/15 blur-3xl"
+        />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-14">
+            <span className="inline-block glass-card text-primary-foreground/90 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+              Mecanismo de ação
+            </span>
+            <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground">
+              Como <span className="text-gradient-gold">funciona?</span>
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {howItWorks.map((s, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="h-full w-full"
+                transition={{ delay: i * 0.15 }}
+                className="relative glass-card rounded-2xl p-7 border border-primary-foreground/10"
               >
-                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
-                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
-                    <b.icon className="w-8 h-8 text-primary mb-5" />
-                    <h3 className="font-bold text-lg mb-3 text-foreground">{b.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-                  </div>
-                </GlowCard>
+                <div className="text-5xl font-serif text-gradient-gold mb-4">{s.step}</div>
+                <h3 className="text-lg font-bold text-primary-foreground mb-3">{s.title}</h3>
+                <p className="text-sm text-primary-foreground/60 leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Comprar online (CTA) - dark navy + gold button */}
-      <section className="py-20 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
-        <motion.div
-          animate={{ scale: [1, 1.15, 1] }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-accent/5 blur-3xl"
-        />
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-2xl md:text-4xl font-serif text-primary-foreground mb-8">
-            Gostou? <span className="text-gradient-gold">Experimente agora!</span>
-          </h2>
-          <Link to="/vendas">
-            <motion.button
-              whileHover={{ scale: 1.05, y: -3 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
-              style={{ background: "var(--gradient-gold)" }}
-            >
-              Comprar online <ArrowRight className="w-5 h-5" />
-            </motion.button>
-          </Link>
+      {/* 5. Indicação de uso (link para blog) */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
+                Indicação de <span className="text-gradient-gold">uso</span>
+              </h2>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                Aprenda o passo a passo correto para extrair o máximo dos resultados.
+              </p>
+            </div>
+
+            <Link to="/blog" className="block group">
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-border bg-card shadow-lg hover:shadow-2xl transition-all"
+              >
+                <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden">
+                  <img
+                    src={gallery3}
+                    alt="Como usar o Shampoo Piocepse corretamente"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
+                </div>
+                <div className="p-8 md:p-10 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider mb-4">
+                    <BookOpen className="w-4 h-4" /> Tutorial completo no blog
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-4">
+                    Guia completo de aplicação do <span className="text-gradient-gold">Piocepse</span>
+                  </h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    Veja a forma correta de aplicar, tempo de ação, frequência ideal e dicas para potencializar o tratamento contra piolhos e lêndeas.
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
+                    Ler artigo no blog <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* 4. Diferenciais */}
+      {/* 6. Diferenciais */}
       <section className="py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground text-center mb-14">Diferenciais</h2>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground text-center mb-14">
+              Nossos <span className="text-gradient-gold">diferenciais</span>
+            </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {differentials.map((d, i) => (
                 <motion.div
@@ -131,20 +236,81 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 5. Indicação de uso */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground text-center mb-14">Indicação de uso</h2>
-            <div className="bg-card rounded-2xl border border-border p-8 shadow-sm">
-              <ul className="space-y-4 text-muted-foreground">
-                <li className="flex gap-3"><span className="text-accent font-bold">•</span> Aplique nos cabelos molhados, massageando suavemente o couro cabeludo.</li>
-                <li className="flex gap-3"><span className="text-accent font-bold">•</span> Deixe agir por 2 a 3 minutos.</li>
-                <li className="flex gap-3"><span className="text-accent font-bold">•</span> Enxágue completamente com água abundante.</li>
-                <li className="flex gap-3"><span className="text-accent font-bold">•</span> Para tratamento intensivo, repita a aplicação e use diariamente por 7 dias.</li>
-                <li className="flex gap-3"><span className="text-accent font-bold">•</span> Para manutenção, use 2 a 3 vezes por semana.</li>
-              </ul>
-            </div>
+      {/* 7. Segurança e eficácia */}
+      <section className="py-24 bg-background relative overflow-hidden">
+        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground">
+              Segurança e <span className="text-gradient-gold">eficácia</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Um produto desenvolvido com rigor científico e aprovado pelos principais órgãos reguladores.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto justify-items-center">
+            {safety.map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="h-full w-full"
+              >
+                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
+                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
+                    <s.icon className="w-8 h-8 text-primary mb-5" />
+                    <h3 className="font-bold text-lg mb-3 text-foreground">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                  </div>
+                </GlowCard>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. CTA final - Pronto para resolver seu problema? */}
+      <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+        <motion.div
+          animate={{ scale: [1, 1.15, 1] }}
+          transition={{ duration: 8, repeat: Infinity }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-accent/5 blur-3xl"
+        />
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-5xl font-serif text-primary-foreground mb-6"
+          >
+            Pronto para resolver <span className="text-gradient-gold">seu problema?</span>
+          </motion.h2>
+          <p className="text-primary-foreground/60 max-w-xl mx-auto mb-10 text-base md:text-lg font-light">
+            Encontre o Piocepse na farmácia mais próxima ou compre online com entrega para todo o Brasil.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link to="/farmacias">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl text-base font-bold border border-primary-foreground/20 bg-primary-foreground/5 hover:bg-primary-foreground/10 text-primary-foreground transition-all uppercase tracking-wide"
+              >
+                <MapPin className="w-5 h-5" /> Farmácias próximas
+              </motion.button>
+            </Link>
+            <Link to="/vendas">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                <ShoppingCart className="w-5 h-5" /> Comprar online
+              </motion.button>
+            </Link>
           </div>
         </div>
       </section>
