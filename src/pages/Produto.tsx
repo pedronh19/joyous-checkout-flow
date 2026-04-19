@@ -31,8 +31,8 @@ const comparison = [
   "Resultados desde a 1ª aplicação",
 ];
 
-const piocepseHas = [true, true, true, true, true, true, true];
-const genericHas = [false, false, true, false, false, false, false];
+const piocepseChecks: boolean[] = [true, true, true, true, true, true, true];
+const genericChecks: boolean[] = [false, false, true, false, false, false, false];
 
 const safety = [
   { icon: Shield, title: "Dermatologicamente testado", desc: "Aprovado em testes dermatológicos rigorosos para garantir segurança em todos os tipos de pele e cabelo." },
@@ -282,7 +282,7 @@ const Produto = () => {
                     {feature}
                   </div>
                   <div className="flex justify-center p-3 sm:p-5 border-l border-border bg-accent/5">
-                    {piocepseHas[i] ? (
+                    {piocepseChecks[i] ? (
                       <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-success/15 flex items-center justify-center">
                         <Check className="w-5 h-5 sm:w-6 sm:h-6 text-success" strokeWidth={3} />
                       </div>
@@ -293,7 +293,7 @@ const Produto = () => {
                     )}
                   </div>
                   <div className="flex justify-center p-3 sm:p-5 border-l border-border">
-                    {genericHas[i] ? (
+                    {genericChecks[i] ? (
                       <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-success/10 flex items-center justify-center">
                         <Check className="w-5 h-5 sm:w-6 sm:h-6 text-success/70" strokeWidth={3} />
                       </div>
