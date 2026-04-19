@@ -31,8 +31,8 @@ const comparison = [
   "Resultados desde a 1ª aplicação",
 ];
 
-const piocepseHas = [true, true, true, true, true, true, true];
-const genericHas = [false, false, true, false, false, false, false];
+const piocepseChecks: boolean[] = [true, true, true, true, true, true, true];
+const genericChecks: boolean[] = [false, false, true, false, false, false, false];
 
 const safety = [
   { icon: Shield, title: "Dermatologicamente testado", desc: "Aprovado em testes dermatológicos rigorosos para garantir segurança em todos os tipos de pele e cabelo." },
