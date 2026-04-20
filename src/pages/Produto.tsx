@@ -8,12 +8,11 @@ import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
 
 const benefits = [
-  { icon: Bug, title: "Mata piolhos e lêndeas" },
-  { icon: Sparkles, title: "Acaba com a caspa" },
-  { icon: Droplets, title: "Controla a oleosidade" },
-  { icon: Leaf, title: "Extrato de Neem 100% natural" },
-  { icon: Baby, title: "Indicado para todas as idades" },
-  { icon: FlaskConical, title: "Resultados desde a 1ª aplicação" },
+  { icon: Bug, title: "Piolho & Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
+  { icon: Sparkles, title: "Caspa", desc: "Combate a descamação do couro cabeludo, reduzindo a caspa desde as primeiras lavagens e devolvendo a saúde capilar." },
+  { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade excessiva do couro cabeludo, promovendo uma limpeza profunda sem ressecar os fios." },
+  { icon: Shield, title: "Seborreia", desc: "Auxilia no tratamento da dermatite seborreica, aliviando a coceira e a irritação com ingredientes suaves e eficazes." },
+  { icon: Leaf, title: "Composição Natural", desc: "Formulado com extrato de Neem 100% natural, livre de parabenos agressivos, seguro para toda a família incluindo crianças." },
 ];
 
 const howItWorks = [
@@ -115,7 +114,10 @@ const Produto = () => {
                   <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
                     <b.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <span className="font-semibold text-base md:text-lg text-foreground pt-2">{b.title}</span>
+                  <div className="flex-1 pt-0.5">
+                    <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+                  </div>
                 </motion.li>
               ))}
             </ul>
