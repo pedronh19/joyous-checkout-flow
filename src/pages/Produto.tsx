@@ -169,54 +169,8 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 5. Indicação de uso (link para blog) */}
+      {/* 5. Diferenciais - Comparação */}
       <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
-                Indicação de <span className="text-gradient-gold">uso</span>
-              </h2>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Aprenda o passo a passo correto para extrair o máximo dos resultados.
-              </p>
-            </div>
-
-            <Link to="/blog" className="block group">
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-border bg-card shadow-lg hover:shadow-2xl transition-all"
-              >
-                <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden">
-                  <img
-                    src={gallery3}
-                    alt="Como usar o Shampoo Piocepse corretamente"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
-                </div>
-                <div className="p-8 md:p-10 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider mb-4">
-                    <BookOpen className="w-4 h-4" /> Tutorial completo no blog
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-4">
-                    Guia completo de aplicação do <span className="text-gradient-gold">Piocepse</span>
-                  </h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
-                    Veja a forma correta de aplicar, tempo de ação, frequência ideal e dicas para potencializar o tratamento contra piolhos e lêndeas.
-                  </p>
-                  <span className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-                    Ler artigo no blog <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </motion.div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Diferenciais - Comparação */}
-      <section className="py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-14">
@@ -233,7 +187,7 @@ const Produto = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-3xl overflow-hidden border border-border bg-background shadow-xl"
+              className="rounded-3xl overflow-hidden border border-border bg-card shadow-xl"
             >
               {/* Cabeçalho com produtos */}
               <div className="grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-[2fr_1fr_1fr] bg-primary/5 border-b border-border">
@@ -275,7 +229,7 @@ const Produto = () => {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.06 }}
                   className={`grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-[2fr_1fr_1fr] items-center ${
-                    i % 2 === 0 ? "bg-background" : "bg-primary/[0.02]"
+                    i % 2 === 0 ? "bg-card" : "bg-primary/[0.02]"
                   } ${i !== comparison.length - 1 ? "border-b border-border" : ""}`}
                 >
                   <div className="p-3 sm:p-5 text-xs sm:text-base font-semibold text-foreground">
@@ -306,6 +260,52 @@ const Produto = () => {
                 </motion.div>
               ))}
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Indicação de uso (link para blog) */}
+      <section className="py-24 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
+                Indicação de <span className="text-gradient-gold">uso</span>
+              </h2>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                Aprenda o passo a passo correto para extrair o máximo dos resultados.
+              </p>
+            </div>
+
+            <Link to="/blog" className="block group">
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-border bg-background shadow-lg hover:shadow-2xl transition-all"
+              >
+                <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden">
+                  <img
+                    src={gallery3}
+                    alt="Como usar o Shampoo Piocepse corretamente"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
+                </div>
+                <div className="p-8 md:p-10 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider mb-4">
+                    <BookOpen className="w-4 h-4" /> Tutorial completo no blog
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-4">
+                    Guia completo de aplicação do <span className="text-gradient-gold">Piocepse</span>
+                  </h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    Veja a forma correta de aplicar, tempo de ação, frequência ideal e dicas para potencializar o tratamento contra piolhos e lêndeas.
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
+                    Ler artigo no blog <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           </div>
         </div>
       </section>
