@@ -8,12 +8,11 @@ import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
 
 const benefits = [
-  { icon: Bug, title: "Mata piolhos e lêndeas" },
-  { icon: Sparkles, title: "Acaba com a caspa" },
-  { icon: Droplets, title: "Controla a oleosidade" },
-  { icon: Leaf, title: "Extrato de Neem 100% natural" },
-  { icon: Baby, title: "Indicado para todas as idades" },
-  { icon: FlaskConical, title: "Resultados desde a 1ª aplicação" },
+  { icon: Bug, title: "Piolho & Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
+  { icon: Sparkles, title: "Caspa", desc: "Combate a descamação do couro cabeludo, reduzindo a caspa desde as primeiras lavagens e devolvendo a saúde capilar." },
+  { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade excessiva do couro cabeludo, promovendo uma limpeza profunda sem ressecar os fios." },
+  { icon: Shield, title: "Seborreia", desc: "Auxilia no tratamento da dermatite seborreica, aliviando a coceira e a irritação com ingredientes suaves e eficazes." },
+  { icon: Leaf, title: "Composição Natural", desc: "Formulado com extrato de Neem 100% natural, livre de parabenos agressivos, seguro para toda a família incluindo crianças." },
 ];
 
 const howItWorks = [
