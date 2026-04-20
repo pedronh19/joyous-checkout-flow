@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Leaf, Bug, Droplets, Sparkles, Check, X, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, BookOpen } from "lucide-react";
+import { Shield, Leaf, Bug, Droplets, Sparkles, Check, X, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, BookOpen, Baby } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
@@ -8,11 +8,12 @@ import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
 
 const benefits = [
-  { icon: Bug, title: "Eliminação de piolhos e lêndeas", desc: "A fórmula age diretamente nos parasitas, auxiliando na eliminação completa de piolhos e lêndeas." },
-  { icon: Leaf, title: "Extrato de Neem 100% natural", desc: "Ingrediente reconhecido mundialmente por suas propriedades inseticidas e antifúngicas." },
-  { icon: Droplets, title: "Controle de oleosidade", desc: "Regula a produção de sebo, mantendo os cabelos limpos e frescos por mais tempo." },
-  { icon: Shield, title: "Combate caspa e seborreia", desc: "Propriedades antifúngicas que ajudam a controlar a caspa, promovendo um couro cabeludo equilibrado." },
-  { icon: Sparkles, title: "Limpeza profunda dos fios", desc: "Remove resíduos de produtos, poluição e impurezas, devolvendo a leveza e o brilho natural." },
+  { icon: Bug, title: "Mata piolhos e lêndeas" },
+  { icon: Sparkles, title: "Acaba com a caspa" },
+  { icon: Droplets, title: "Controla a oleosidade" },
+  { icon: Leaf, title: "Extrato de Neem 100% natural" },
+  { icon: Baby, title: "Indicado para todas as idades" },
+  { icon: FlaskConical, title: "Resultados desde a 1ª aplicação" },
 ];
 
 const howItWorks = [
@@ -112,13 +113,10 @@ const Produto = () => {
                   transition={{ delay: i * 0.08 }}
                   className="flex items-start gap-4 group"
                 >
-                  <div className="flex-shrink-0 w-11 h-11 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
                     <b.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <div className="flex-1 pt-1">
-                    <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-                  </div>
+                  <span className="font-semibold text-base md:text-lg text-foreground pt-2">{b.title}</span>
                 </motion.li>
               ))}
             </ul>
