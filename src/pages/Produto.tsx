@@ -82,7 +82,7 @@ const Produto = () => {
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground">Benefícios <span className="text-gradient-gold">detalhados</span></h2>
           </div>
-          <div className="grid lg:grid-cols-5 gap-8 items-center max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-5 gap-10 items-center max-w-6xl mx-auto">
             {/* Foto */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -101,27 +101,27 @@ const Produto = () => {
               </div>
             </motion.div>
 
-            {/* Cards */}
-            <div className="lg:col-span-3 grid sm:grid-cols-2 gap-4">
+            {/* Lista de benefícios */}
+            <ul className="lg:col-span-3 space-y-5">
               {benefits.map((b, i) => (
-                <motion.div
+                <motion.li
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="h-full"
+                  className="flex items-start gap-4 group"
                 >
-                  <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
-                    <div className="flex flex-col p-5 relative z-10 h-full">
-                      <b.icon className="w-7 h-7 text-primary mb-3" />
-                      <h3 className="font-bold text-base mb-2 text-foreground">{b.title}</h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{b.desc}</p>
-                    </div>
-                  </GlowCard>
-                </motion.div>
+                  <div className="flex-shrink-0 w-11 h-11 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
+                    <b.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+                  </div>
+                </motion.li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
