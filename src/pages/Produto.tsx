@@ -8,6 +8,14 @@ import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
 
 const benefits = [
+  { icon: Bug, title: "Piolho & Lêndeas", description: "Ação pediculicida que elimina piolhos e lêndeas desde a primeira aplicação. A fórmula age diretamente no couro cabeludo, quebrando o ciclo de infestação de forma eficaz e segura." },
+  { icon: Sparkles, title: "Caspa", description: "Combate a descamação e a coceira causadas pela caspa. Seus ativos antifúngicos regulam a renovação celular do couro cabeludo, proporcionando alívio duradouro e couro limpo." },
+  { icon: Droplets, title: "Cabelo Oleoso", description: "Controla a oleosidade excessiva sem ressecar os fios. A limpeza profunda remove o excesso de sebo, mantendo os cabelos leves, soltos e com aspecto saudável por mais tempo." },
+  { icon: Shield, title: "Seborreia", description: "Trata a dermatite seborreica com ação anti-inflamatória e antifúngica. Reduz a vermelhidão, irritação e as crostas no couro cabeludo, restaurando o equilíbrio natural da pele." },
+  { icon: FlaskConical, title: "Composição", description: "Formulado com extrato de Neem e ativos naturais de alta performance. Livre de parabenos e ingredientes agressivos, garante um tratamento potente e ao mesmo tempo gentil com os fios." },
+];
+
+const whyChoose = [
   { icon: Bug, title: "Mata piolhos e lêndeas" },
   { icon: Sparkles, title: "Acaba com a caspa" },
   { icon: Droplets, title: "Controla a oleosidade" },
