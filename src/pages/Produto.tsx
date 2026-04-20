@@ -83,7 +83,7 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 2. Benefícios + foto */}
+      {/* 2. Benefícios em cards */}
       <section className="py-24 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
@@ -91,43 +91,25 @@ const Produto = () => {
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground">Benefícios <span className="text-gradient-gold">detalhados</span></h2>
           </div>
-          <div className="grid lg:grid-cols-5 gap-10 items-center max-w-6xl mx-auto">
-            {/* Foto */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-2 relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
-                <img
-                  src={productHero}
-                  alt="Shampoo Piocepse - Frasco com extrato de Neem"
-                  className="w-full h-full object-contain drop-shadow-2xl"
-                />
-                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
-              </div>
-            </motion.div>
-
-            {/* Lista de benefícios */}
-            <ul className="lg:col-span-3 space-y-5">
-              {benefits.map((b, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-4 group"
-                >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
-                    <b.icon className="w-5 h-5 text-primary" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center">
+            {benefits.map((b, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="h-full w-full"
+              >
+                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
+                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
+                    <b.icon className="w-8 h-8 text-primary mb-5" />
+                    <h3 className="font-bold text-lg mb-3 text-foreground">{b.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{b.description}</p>
                   </div>
-                  <span className="font-semibold text-base md:text-lg text-foreground pt-2">{b.title}</span>
-                </motion.li>
-              ))}
-            </ul>
+                </GlowCard>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
