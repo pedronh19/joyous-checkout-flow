@@ -8,6 +8,14 @@ import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
 
 const benefits = [
+  { icon: Bug, title: "Piolho & Lêndeas", description: "Ação pediculicida que elimina piolhos e lêndeas desde a primeira aplicação. A fórmula age diretamente no couro cabeludo, quebrando o ciclo de infestação de forma eficaz e segura." },
+  { icon: Sparkles, title: "Caspa", description: "Combate a descamação e a coceira causadas pela caspa. Seus ativos antifúngicos regulam a renovação celular do couro cabeludo, proporcionando alívio duradouro e couro limpo." },
+  { icon: Droplets, title: "Cabelo Oleoso", description: "Controla a oleosidade excessiva sem ressecar os fios. A limpeza profunda remove o excesso de sebo, mantendo os cabelos leves, soltos e com aspecto saudável por mais tempo." },
+  { icon: Shield, title: "Seborreia", description: "Trata a dermatite seborreica com ação anti-inflamatória e antifúngica. Reduz a vermelhidão, irritação e as crostas no couro cabeludo, restaurando o equilíbrio natural da pele." },
+  { icon: FlaskConical, title: "Composição", description: "Formulado com extrato de Neem e ativos naturais de alta performance. Livre de parabenos e ingredientes agressivos, garante um tratamento potente e ao mesmo tempo gentil com os fios." },
+];
+
+const whyChoose = [
   { icon: Bug, title: "Mata piolhos e lêndeas" },
   { icon: Sparkles, title: "Acaba com a caspa" },
   { icon: Droplets, title: "Controla a oleosidade" },
@@ -75,7 +83,7 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 2. Benefícios + foto */}
+      {/* 2. Benefícios em cards */}
       <section className="py-24 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
@@ -83,43 +91,25 @@ const Produto = () => {
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground">Benefícios <span className="text-gradient-gold">detalhados</span></h2>
           </div>
-          <div className="grid lg:grid-cols-5 gap-10 items-center max-w-6xl mx-auto">
-            {/* Foto */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-2 relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
-                <img
-                  src={productHero}
-                  alt="Shampoo Piocepse - Frasco com extrato de Neem"
-                  className="w-full h-full object-contain drop-shadow-2xl"
-                />
-                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
-              </div>
-            </motion.div>
-
-            {/* Lista de benefícios */}
-            <ul className="lg:col-span-3 space-y-5">
-              {benefits.map((b, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-4 group"
-                >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
-                    <b.icon className="w-5 h-5 text-primary" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center">
+            {benefits.map((b, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="h-full w-full"
+              >
+                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
+                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
+                    <b.icon className="w-8 h-8 text-primary mb-5" />
+                    <h3 className="font-bold text-lg mb-3 text-foreground">{b.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{b.description}</p>
                   </div>
-                  <span className="font-semibold text-base md:text-lg text-foreground pt-2">{b.title}</span>
-                </motion.li>
-              ))}
-            </ul>
+                </GlowCard>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -167,97 +157,53 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 5. Diferenciais - Comparação */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
-                Por que escolher o <span className="text-gradient-gold">Piocepse?</span>
-              </h2>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Compare o Piocepse com um shampoo comum e veja a diferença.
-              </p>
-            </div>
-
+      {/* 5. Por que escolher o Piocepse? - Foto + lista */}
+      <section className="py-24 bg-background relative overflow-hidden">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground">
+              Por que escolher o <span className="text-gradient-gold">Piocepse?</span>
+            </h2>
+          </div>
+          <div className="grid lg:grid-cols-5 gap-10 items-center max-w-6xl mx-auto">
+            {/* Foto */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-3xl overflow-hidden border border-border bg-card shadow-xl"
+              className="lg:col-span-2 relative"
             >
-              {/* Cabeçalho com produtos */}
-              <div className="grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-[2fr_1fr_1fr] bg-primary/5 border-b border-border">
-                <div className="p-3 sm:p-6" />
-                <div className="flex flex-col items-center justify-end p-3 sm:p-6 border-l border-border bg-accent/5">
-                  <div className="h-20 sm:h-32 flex items-end justify-center mb-2">
-                    <img
-                      src={productHero}
-                      alt="Piocepse"
-                      loading="lazy"
-                      className="h-full w-auto object-contain drop-shadow-lg"
-                    />
-                  </div>
-                  <span className="text-[10px] sm:text-sm font-bold text-gradient-gold uppercase tracking-wider">
-                    Piocepse
-                  </span>
-                </div>
-                <div className="flex flex-col items-center justify-end p-3 sm:p-6 border-l border-border">
-                  <div className="h-20 sm:h-32 flex items-end justify-center mb-2">
-                    <img
-                      src={genericShampoo}
-                      alt="Shampoo comum"
-                      loading="lazy"
-                      className="h-full w-auto object-contain opacity-70"
-                    />
-                  </div>
-                  <span className="text-[10px] sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider text-center">
-                    Shampoo comum
-                  </span>
-                </div>
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
+                <img
+                  src={productHero}
+                  alt="Shampoo Piocepse - Frasco com extrato de Neem"
+                  className="w-full h-full object-contain drop-shadow-2xl"
+                />
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
               </div>
+            </motion.div>
 
-              {/* Linhas de comparação */}
-              {comparison.map((feature, i) => (
-                <motion.div
+            {/* Lista */}
+            <ul className="lg:col-span-3 space-y-5">
+              {whyChoose.map((b, i) => (
+                <motion.li
                   key={i}
-                  initial={{ opacity: 0, x: -10 }}
+                  initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.06 }}
-                  className={`grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-[2fr_1fr_1fr] items-center ${
-                    i % 2 === 0 ? "bg-card" : "bg-primary/[0.02]"
-                  } ${i !== comparison.length - 1 ? "border-b border-border" : ""}`}
+                  transition={{ delay: i * 0.08 }}
+                  className="flex items-start gap-4 group"
                 >
-                  <div className="p-3 sm:p-5 text-xs sm:text-base font-semibold text-foreground">
-                    {feature}
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
+                    <b.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <div className="flex justify-center p-3 sm:p-5 border-l border-border bg-accent/5">
-                    {piocepseChecks[i] ? (
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-success/15 flex items-center justify-center">
-                        <Check className="w-5 h-5 sm:w-6 sm:h-6 text-success" strokeWidth={3} />
-                      </div>
-                    ) : (
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-destructive/10 flex items-center justify-center">
-                        <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive" strokeWidth={3} />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex justify-center p-3 sm:p-5 border-l border-border">
-                    {genericChecks[i] ? (
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-success/10 flex items-center justify-center">
-                        <Check className="w-5 h-5 sm:w-6 sm:h-6 text-success/70" strokeWidth={3} />
-                      </div>
-                    ) : (
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-muted flex items-center justify-center">
-                        <X className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" strokeWidth={3} />
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
+                  <span className="font-semibold text-base md:text-lg text-foreground pt-2">{b.title}</span>
+                </motion.li>
               ))}
-            </motion.div>
+            </ul>
           </div>
         </div>
       </section>
