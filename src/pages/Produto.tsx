@@ -24,16 +24,15 @@ const howItWorks = [
 
 const comparison = [
   "Mata piolhos e lêndeas",
-  "Combate caspa e seborreia",
+  "Acaba com a caspa",
   "Controla a oleosidade",
   "Extrato de Neem 100% natural",
-  "Sem parabenos prejudiciais",
-  "Indicado para toda a família",
+  "Indicado para todas as idades",
   "Resultados desde a 1ª aplicação",
 ];
 
-const piocepseChecks: boolean[] = [true, true, true, true, true, true, true];
-const genericChecks: boolean[] = [false, false, true, false, false, false, false];
+const piocepseChecks: boolean[] = [true, true, true, true, true, true];
+const genericChecks: boolean[] = [false, false, true, false, false, false];
 
 const safety = [
   { icon: Shield, title: "Dermatologicamente testado", desc: "Aprovado em testes dermatológicos rigorosos para garantir segurança em todos os tipos de pele e cabelo." },
