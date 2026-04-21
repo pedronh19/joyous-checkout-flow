@@ -45,6 +45,21 @@ const row1: TestimonialCardT[] = [
     rating: 5,
   },
   {
+    image: sp, name: "gomesss33", city: "Shopee",
+    text: "perfeito, ja comprei pela segunda vez",
+    rating: 5,
+  },
+  {
+    image: sp, name: "isissilva85", city: "Shopee",
+    text: "o shampoo eliminou os piolhos e principalmente as lêndeas que são um terror para eliminar",
+    rating: 5,
+  },
+  {
+    image: sp, name: "jenicosta111", city: "Shopee",
+    text: "Produto muito bom mesmo, já se vê diferença na primeira aplicação. Podem comprar sem medo, produto entrega o prometido.",
+    rating: 5,
+  },
+  {
     image: ig, name: "nai_felixx", city: "Instagram",
     text: "eu amo!!!",
     rating: 5,
@@ -175,6 +190,26 @@ const row2: TestimonialCardT[] = [
   {
     image: sp, name: "amandachaves093", city: "Shopee",
     text: "Eliminação: o shampoo é muito bom, cumpre o que promete. excelente eliminação dos piolhos.",
+    rating: 5,
+  },
+  {
+    image: sp, name: "carolinemanuelachaves", city: "Shopee",
+    text: "Comprei por indicação, espero que seja bom. Entrega foi rápida e bem embalado",
+    rating: 5,
+  },
+  {
+    image: sp, name: "isissilva85", city: "Shopee",
+    text: "Gente este é o melhor produto de todos para eliminação de lêndeas e piolhos. Eu já tinha perdido a conta de quantos já comprei e não eliminava e toda semana a mesma coisa. Foi aí que vi uma avaliação aqui deste shampoo e resolvi comprar.",
+    rating: 5,
+  },
+  {
+    image: sp, name: "qpczszbi10", city: "Shopee",
+    text: "Gostei, ele é verde e cheiroso",
+    rating: 5,
+  },
+  {
+    image: sp, name: "isissilva85", city: "Shopee",
+    text: "Nossa realmente funciona pensa em um produto bom já faz quase um mês desde o tratamento e nada de piolho as lêndeas secaram. Indico o tratamento só comprem. Ao vendedor obrigada por este produto.",
     rating: 5,
   },
   {
