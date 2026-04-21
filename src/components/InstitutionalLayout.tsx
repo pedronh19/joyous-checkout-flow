@@ -112,70 +112,92 @@ const InstitutionalLayout = () => {
 
       {/* Footer */}
       <footer className="bg-card border-t border-border">
-        <div className="container mx-auto px-4 py-14">
-          <div className="grid md:grid-cols-3 gap-10">
-            <div className="space-y-4">
-              <img src={logo} alt="Piocepse" className="h-16" />
-              <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-                Shampoo Piocepse — Limpeza profunda com Extrato de Neem para cabelos limpos, protegidos e sem complicações.
+        <div className="container mx-auto px-4 pt-16 pb-10">
+          {/* Top: wordmark */}
+          <div className="pb-10 border-b border-border">
+            <Link to="/" className="inline-block">
+              <h2 className="text-5xl md:text-7xl font-black tracking-tight text-foreground uppercase leading-none">
+                Piocepse
+              </h2>
+            </Link>
+          </div>
+
+          {/* Middle: brand + columns */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pt-12">
+            {/* Brand */}
+            <div className="md:col-span-5 space-y-5">
+              <h3 className="text-xl font-bold text-foreground">Piocepse</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
+                Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
-              <div className="flex items-center gap-6 text-muted-foreground">
-                <span className="flex items-center gap-2 text-sm">
-                  <ShieldCheck className="w-4 h-4 text-success" /> Compra Segura
-                </span>
-                <span className="flex items-center gap-2 text-sm">
-                  <Lock className="w-4 h-4 text-primary" /> Dados Protegidos
-                </span>
+              <div className="flex items-center gap-3 pt-2">
+                <a
+                  href="https://www.instagram.com/piocepse/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-9 h-9 rounded-md border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://wa.me/5524998647969"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="w-9 h-9 rounded-md border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                >
+                  <Phone className="w-4 h-4" />
+                </a>
+                <a
+                  href="mailto:contato@piocepse.com.br"
+                  aria-label="E-mail"
+                  className="w-9 h-9 rounded-md border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h4 className="font-bold text-foreground text-sm uppercase tracking-wider">Navegação</h4>
-              <nav className="flex flex-col gap-2">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className="text-muted-foreground hover:text-primary text-sm transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Link to="/vendas" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Comprar online
-                </Link>
-              </nav>
-            </div>
+            {/* Columns */}
+            <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              <div className="space-y-4">
+                <h4 className="font-bold text-foreground text-sm">Produto</h4>
+                <nav className="flex flex-col gap-3">
+                  <Link to="/produto" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Sobre o produto</Link>
+                  <Link to="/vendas" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Comprar online</Link>
+                  <Link to="/farmacias" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Farmácias</Link>
+                </nav>
+              </div>
 
-            <div className="space-y-4">
-              <h4 className="font-bold text-foreground text-sm uppercase tracking-wider">Contato</h4>
-              <div className="space-y-3 text-sm text-muted-foreground">
-                <a href="mailto:contato@piocepse.com.br" className="flex items-center gap-2 hover:text-primary transition-colors">
-                  <Mail className="w-4 h-4 text-primary" /> contato@piocepse.com.br
-                </a>
-                <a href="https://wa.me/5524998647969" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
-                  <Phone className="w-4 h-4 text-primary" /> +55 24 99864-7969 (WhatsApp)
-                </a>
-                <a href="https://www.instagram.com/piocepse/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
-                  <Instagram className="w-4 h-4 text-primary" /> @piocepse
-                </a>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-primary" /> Brasil
-                </div>
+              <div className="space-y-4">
+                <h4 className="font-bold text-foreground text-sm">Saiba mais</h4>
+                <nav className="flex flex-col gap-3">
+                  <Link to="/blog" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Blog</Link>
+                  <Link to="/depoimentos" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Depoimentos</Link>
+                  <Link to="/" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Início</Link>
+                </nav>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="font-bold text-foreground text-sm">Suporte</h4>
+                <nav className="flex flex-col gap-3">
+                  <Link to="/contato" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Contato</Link>
+                  <button onClick={() => navigate("/politica-de-privacidade")} className="text-muted-foreground hover:text-foreground text-sm text-left transition-colors">Privacidade</button>
+                  <button onClick={() => navigate("/termos-de-uso")} className="text-muted-foreground hover:text-foreground text-sm text-left transition-colors">Termos de uso</button>
+                </nav>
               </div>
             </div>
           </div>
         </div>
 
+        {/* Bottom bar */}
         <div className="border-t border-border">
-          <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
             <p className="flex items-center gap-1">
-              © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-destructive fill-destructive" /> no Brasil
+              © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3 h-3 text-destructive fill-destructive" /> no Brasil
             </p>
-            <div className="flex gap-6">
-              <button onClick={() => navigate("/politica-de-privacidade")} className="hover:text-foreground transition-colors">Política de Privacidade</button>
-              <button onClick={() => navigate("/termos-de-uso")} className="hover:text-foreground transition-colors">Termos de Uso</button>
-            </div>
+            <p>Todos os direitos reservados.</p>
           </div>
         </div>
       </footer>
