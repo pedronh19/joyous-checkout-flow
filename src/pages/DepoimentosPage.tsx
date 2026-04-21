@@ -19,6 +19,8 @@ const allTestimonials: TestimonialCardT[] = [
   { image: ig, name: "brufrota", city: "Instagram", text: "O melhor shampoo! Eu tô impactada até hojeeeeee , minha filha só usou uma vez e nunca mais teve a mais de 1 ano.", rating: 5 },
   { image: sp, name: "gabrielamartins892", city: "Shopee", text: "Eu super indico o piocepse. Eu já havia usado vários outros produtos e nada dava jeito, esse produto é perfeito. diz que Elimina os piolhos em 30 mnts é verdade mesmo, eu fiz o tratamento certinho como a indicação no vidro, com 6 dias de tratamento as lêndeas secaram e caíram todas nem usei pente fino, isso é impressionante. um dia após o uso do produto minha filha não coçava mais a cabeça, ele tira toda a coceira também. Parabéns aos fabricantes, agora piolho tem jeito!", rating: 5 },
   { image: ig, name: "anapaulagomesdeoliveira444", city: "Instagram", text: "Muito bom mesmo eu comprei mas não acreditei mas é verdade muito bom", rating: 5 },
+  { image: sp, name: "isissilva85", city: "Shopee", text: "o shampoo eliminou os piolhos e principalmente as lêndeas que são um terror para eliminar", rating: 5 },
+  { image: sp, name: "gomesss33", city: "Shopee", text: "perfeito, ja comprei pela segunda vez", rating: 5 },
   { image: ig, name: "nai_felixx", city: "Instagram", text: "eu amo!!!", rating: 5 },
   { image: ig, name: "michellevaladao", city: "Instagram", text: "É maravilhoso", rating: 5 },
   { image: sp, name: "nathy2505w", city: "Shopee", text: "Comprem sem medo! Aqui em casa minha filha tinha uma criação de boi na cabeça,e olha que só estou no segundo dia e o resultado e ótimo", rating: 5 },
