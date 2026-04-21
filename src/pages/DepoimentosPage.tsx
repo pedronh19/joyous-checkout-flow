@@ -53,6 +53,8 @@ const allTestimonials: TestimonialCardT[] = [
   { image: ig, name: "ramaianamoraes", city: "Instagram", text: "Eu uso esse shampoo há algum tempo e é maravilhoso eu faço a lavagem no cabelo da minha fiz com ele e passa 3 a 4 meses ela sem pegar piolho nemhum😍", rating: 5 },
   { image: ig, name: "graziamparo", city: "Instagram", text: "O produto está de parabéns 👏🏻👏🏻👏🏻 comprem sem medo !!!", rating: 5 },
   { image: sp, name: "Joyce", city: "Shopee", text: "ótimo muito bom!", rating: 5 },
+  { image: sp, name: "jenicosta111", city: "Shopee", text: "Produto muito bom mesmo, já se vê diferença na primeira aplicação. Podem comprar sem medo, produto entrega o prometido.", rating: 5 },
+  { image: sp, name: "isissilva85", city: "Shopee", text: "Nossa realmente funciona pensa em um produto bom já faz quase um mês desde o tratamento e nada de piolho as lêndeas secaram. Indico o tratamento só comprem. Ao vendedor obrigada por este produto.", rating: 5 },
   { image: ig, name: "edilainedennys", city: "Instagram", text: "Gente isso é muito bommm produto incrível", rating: 5 },
   { image: ig, name: "anamotta1977", city: "Instagram", text: "Nunca vi um produto com resultado igual. Matou tudo no primeiro dia e levou mais 4 dias usando pra sair todas as lêndeas. Amei!", rating: 5 },
   { image: ig, name: "alanna_ramos20", city: "Instagram", text: "👏top dms muito bom", rating: 5 },
