@@ -6,6 +6,9 @@ import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
+import howtoStep1 from "@/assets/howto-step1.jpg";
+import howtoStep2 from "@/assets/howto-step2.jpg";
+import howtoStep3 from "@/assets/howto-step3.jpg";
 
 const benefits = [
   { icon: Bug, title: "Piolho & Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
@@ -16,9 +19,9 @@ const benefits = [
 ];
 
 const howItWorks = [
-  { step: "01", title: "Penetra no couro cabeludo", desc: "Os ativos do Neem penetram profundamente no couro cabeludo, alcançando a raiz do problema." },
-  { step: "02", title: "Age sobre piolhos e lêndeas", desc: "A azadiractina, presente no Neem, interrompe o ciclo de vida dos parasitas, eliminando-os." },
-  { step: "03", title: "Equilibra e protege", desc: "Restabelece o equilíbrio natural do couro cabeludo, prevenindo novas infestações e irritações." },
+  { step: "01", title: "Aplique o shampoo", desc: "Passe o shampoo antipiolhos em toda a cabeça, massageie bem e deixe-o penetrar no couro cabeludo.", image: howtoStep1 },
+  { step: "02", title: "Deixe agir 30 minutos", desc: "Aguarde 30 minutos para o shampoo fazer sua mágica e agir contra piolhos, lêndeas, caspa e oleosidade.", image: howtoStep2 },
+  { step: "03", title: "Enxágue e seque", desc: "Lave o cabelo, seque e veja seu cabelo perfeito: livre de piolhos, lêndeas e caspa, e com brilho e frescor renovados!", image: howtoStep3 },
 ];
 
 const comparison = [
@@ -128,7 +131,7 @@ const Produto = () => {
       {/* 3. Fotos do shampoo */}
       <ProductGallery />
 
-      {/* 4. Como funciona? */}
+      {/* 4. Como usar? */}
       <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
@@ -143,10 +146,10 @@ const Produto = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-14">
             <span className="inline-block glass-card text-primary-foreground/90 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-              Mecanismo de ação
+              Modo de uso
             </span>
             <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground">
-              Como <span className="text-gradient-gold">funciona?</span>
+              Como <span className="text-gradient-gold">usar?</span>
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -157,11 +160,21 @@ const Produto = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
-                className="relative glass-card rounded-2xl p-7 border border-primary-foreground/10"
+                className="relative glass-card rounded-2xl overflow-hidden border border-primary-foreground/10 flex flex-col"
               >
-                <div className="text-5xl font-serif text-gradient-gold mb-4">{s.step}</div>
-                <h3 className="text-lg font-bold text-primary-foreground mb-3">{s.title}</h3>
-                <p className="text-sm text-primary-foreground/60 leading-relaxed">{s.desc}</p>
+                <div className="p-7 pb-5">
+                  <div className="text-5xl font-serif text-gradient-gold mb-4">{s.step}</div>
+                  <h3 className="text-lg font-bold text-primary-foreground mb-3">{s.title}</h3>
+                  <p className="text-sm text-primary-foreground/60 leading-relaxed">{s.desc}</p>
+                </div>
+                <div className="mt-auto aspect-[4/3] overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </motion.div>
             ))}
           </div>
