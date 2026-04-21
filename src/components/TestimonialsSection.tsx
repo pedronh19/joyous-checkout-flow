@@ -45,6 +45,21 @@ const row1: TestimonialCardT[] = [
     rating: 5,
   },
   {
+    image: sp, name: "gomesss33", city: "Shopee",
+    text: "perfeito, ja comprei pela segunda vez",
+    rating: 5,
+  },
+  {
+    image: sp, name: "isissilva85", city: "Shopee",
+    text: "o shampoo eliminou os piolhos e principalmente as lêndeas que são um terror para eliminar",
+    rating: 5,
+  },
+  {
+    image: sp, name: "jenicosta111", city: "Shopee",
+    text: "Produto muito bom mesmo, já se vê diferença na primeira aplicação. Podem comprar sem medo, produto entrega o prometido.",
+    rating: 5,
+  },
+  {
     image: ig, name: "nai_felixx", city: "Instagram",
     text: "eu amo!!!",
     rating: 5,
