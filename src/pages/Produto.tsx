@@ -9,6 +9,7 @@ import genericShampoo from "@/assets/generic-shampoo.png";
 import howtoStep1 from "@/assets/howto-step1.jpg";
 import howtoStep2 from "@/assets/howto-step2.jpg";
 import howtoStep3 from "@/assets/howto-step3.jpg";
+import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
 
 const benefits = [
   { icon: Bug, title: "Piolho & Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
@@ -280,15 +281,6 @@ const Produto = () => {
       <section className="py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
-                Indicação de <span className="text-gradient-gold">uso</span>
-              </h2>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Aprenda o passo a passo correto para extrair o máximo dos resultados.
-              </p>
-            </div>
-
             <Link to="/blog" className="block group">
               <motion.div
                 whileHover={{ y: -4 }}
@@ -296,24 +288,24 @@ const Produto = () => {
               >
                 <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden">
                   <img
-                    src={gallery3}
-                    alt="Como usar o Shampoo Piocepse corretamente"
+                    src={blogPreviewShampoo}
+                    alt="Criança lavando o cabelo com Shampoo Piocepse"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
                 </div>
                 <div className="p-8 md:p-10 flex flex-col justify-center">
                   <div className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider mb-4">
-                    <BookOpen className="w-4 h-4" /> Tutorial completo no blog
+                    <BookOpen className="w-4 h-4" /> Conteúdos no blog
                   </div>
                   <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-4">
-                    Guia completo de aplicação do <span className="text-gradient-gold">Piocepse</span>
+                    Aprenda mais sobre o <span className="text-gradient-gold">Piocepse</span>
                   </h3>
                   <p className="text-muted-foreground mb-6 leading-relaxed">
-                    Veja a forma correta de aplicar, tempo de ação, frequência ideal e dicas para potencializar o tratamento contra piolhos e lêndeas.
+                    Encontre artigos sobre por que escolher o Piocepse, dicas de uso no dia a dia, cuidados capilares, prevenção e informações para quem deseja revender.
                   </p>
                   <span className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-                    Ler artigo no blog <ArrowRight className="w-4 h-4" />
+                    Ler artigos <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
               </motion.div>
