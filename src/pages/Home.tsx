@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import productHero from "@/assets/product-hero.png";
 
 const benefits = [
-  { icon: Bug, title: "Elimina piolhos e lêndeas", desc: "Ação profunda que auxilia na remoção completa de piolhos e lêndeas." },
-  { icon: Leaf, title: "Extrato de Neem natural", desc: "Fórmula com ingredientes naturais, sem produtos agressivos ao couro cabeludo." },
-  { icon: Droplets, title: "Controla a oleosidade", desc: "Equilíbrio ideal para cabelos limpos por mais tempo." },
-  { icon: Shield, title: "Combate caspa e seborreia", desc: "Tratamento eficaz que promove um couro cabeludo saudável." },
-  { icon: Sparkles, title: "Limpeza profunda", desc: "Remove impurezas e resíduos, deixando os cabelos leves e brilhantes." },
+  { icon: Bug, title: "Piolho & Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
+  { icon: Sparkles, title: "Caspa", desc: "Combate a descamação do couro cabeludo, reduzindo a caspa desde as primeiras lavagens e devolvendo a saúde capilar." },
+  { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade excessiva do couro cabeludo, promovendo uma limpeza profunda sem ressecar os fios." },
+  { icon: Shield, title: "Seborreia", desc: "Auxilia no tratamento da dermatite seborreica, aliviando a coceira e a irritação com ingredientes suaves e eficazes." },
+  { icon: Leaf, title: "Composição Natural", desc: "Formulado com extrato de Neem 100% natural, livre de parabenos agressivos, seguro para toda a família incluindo crianças." },
 ];
 
 const steps = [
@@ -80,34 +81,52 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Benefits with GlowCards */}
+      {/* Benefits moved from product page */}
       <section className="py-24 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Benefícios principais</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto text-lg">Uma fórmula completa para cuidar dos seus cabelos com segurança e eficácia.</p>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground">Benefícios <span className="text-gradient-gold">detalhados</span></h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto justify-items-center">
-            {benefits.map((b, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="h-full w-full"
-              >
-                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
-                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
-                    <b.icon className="w-8 h-8 text-primary mb-5" />
-                    <h3 className="font-bold text-lg mb-3 text-foreground">{b.title}</h3>
+          <div className="grid lg:grid-cols-5 gap-10 items-center max-w-6xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-2 relative"
+            >
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
+                <img
+                  src={productHero}
+                  alt="Shampoo Piocepse - Frasco com extrato de Neem"
+                  className="w-full h-full object-contain drop-shadow-2xl"
+                />
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
+              </div>
+            </motion.div>
+
+            <ul className="lg:col-span-3 space-y-5">
+              {benefits.map((b, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="flex items-start gap-4 group"
+                >
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
+                    <b.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div className="flex-1 pt-0.5">
+                    <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
                   </div>
-                </GlowCard>
-              </motion.div>
-            ))}
+                </motion.li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
