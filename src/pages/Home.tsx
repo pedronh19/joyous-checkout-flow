@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight } from "lucide-react";
-import { GlowCard } from "@/components/ui/spotlight-card";
 import productHero from "@/assets/product-hero.png";
 
 const benefits = [
