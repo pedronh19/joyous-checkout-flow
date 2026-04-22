@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Leaf, Bug, Droplets, Sparkles, Check, X, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, BookOpen, Baby } from "lucide-react";
+import { Shield, Leaf, Bug, Droplets, Sparkles, Check, X, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, Baby } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
@@ -295,9 +295,6 @@ const Produto = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
                 </div>
                 <div className="p-8 md:p-10 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider mb-4">
-                    <BookOpen className="w-4 h-4" /> Conteúdos no blog
-                  </div>
                   <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-4">
                     Aprenda mais sobre o <span className="text-gradient-gold">Piocepse</span>
                   </h3>
