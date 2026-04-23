@@ -60,6 +60,21 @@ const row1: TestimonialCardT[] = [
     rating: 5,
   },
   {
+    image: sp, name: "cezartetr4", city: "Shopee",
+    text: "Eliminação: O shampoo eliminou os piolhos e lendeas rapidamente. Aplicação: A aplicação é fácil como um shampoo comum.",
+    rating: 5,
+  },
+  {
+    image: sp, name: "gvx123gduj", city: "Shopee",
+    text: "testei pela primeira vez e ja vi a diferença nítida, eliminou mas de 70 % continuarei c o tratamento",
+    rating: 5,
+  },
+  {
+    image: sp, name: "erica_lima1", city: "Shopee",
+    text: "fiquei muito feliz por achar novamente esse produto, ele é muito bom. já usei a um tempo atrás acabou mesmo com os piolhos.",
+    rating: 5,
+  },
+  {
     image: ig, name: "nai_felixx", city: "Instagram",
     text: "eu amo!!!",
     rating: 5,
