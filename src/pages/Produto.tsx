@@ -220,13 +220,13 @@ const Produto = () => {
       {/* 6. Indicação de uso (link para blog) */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-2xl mx-auto">
             <Link to="/blog" className="block group">
               <motion.div
                 whileHover={{ y: -4 }}
-                className="grid md:grid-cols-2 gap-0 rounded-2xl overflow-hidden border border-border bg-background shadow-md hover:shadow-xl transition-all"
+                className="grid grid-cols-[40%_1fr] gap-0 rounded-2xl overflow-hidden border border-border bg-background shadow-md hover:shadow-xl transition-all"
               >
-                <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden">
+                <div className="relative overflow-hidden">
                   <img
                     src={blogPreviewShampoo}
                     alt="Criança lavando o cabelo com Shampoo Piocepse"
@@ -234,12 +234,12 @@ const Produto = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
                 </div>
-                <div className="p-6 md:p-7 flex flex-col justify-center">
-                  <h3 className="text-xl md:text-2xl font-serif text-foreground mb-3">
+                <div className="p-5 md:p-6 flex flex-col justify-center">
+                  <h3 className="text-lg md:text-xl font-serif text-foreground mb-2">
                     Aprenda mais sobre o <span className="text-gradient-gold">Piocepse</span>
                   </h3>
-                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                    Encontre artigos sobre por que escolher o Piocepse, dicas de uso no dia a dia, cuidados capilares, prevenção e informações para quem deseja revender.
+                  <p className="text-xs md:text-sm text-muted-foreground mb-3 leading-relaxed">
+                    Encontre artigos sobre por que escolher o Piocepse, dicas de uso, cuidados capilares, prevenção e informações para quem deseja revender.
                   </p>
                   <span className="inline-flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
                     Ler artigos <ArrowRight className="w-4 h-4" />
