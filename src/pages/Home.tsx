@@ -18,9 +18,9 @@ const steps = [
 ];
 
 const testimonials = [
-  { name: "Ana Paula", text: "Minha filha estava com piolhos há semanas. Depois do Piocepse, resolveu rapidinho!", rating: 5 },
-  { name: "Carla Mendes", text: "Excelente shampoo! Além de eliminar os piolhos, deixou o cabelo super macio.", rating: 5 },
-  { name: "Juliana Costa", text: "Recomendo para todas as mães. Prático, eficaz e com cheiro agradável.", rating: 5 },
+  { name: "brufrota", source: "Instagram", text: "O melhor shampoo! Eu tô impactada até hojeeeeee, minha filha só usou uma vez e nunca mais teve a mais de 1 ano.", rating: 5 },
+  { name: "gabrielamartins892", source: "Shopee", text: "Eu super indico o piocepse. Já havia usado vários outros produtos e nada dava jeito, esse é perfeito. Com 6 dias de tratamento as lêndeas secaram e caíram todas. Um dia após o uso minha filha não coçava mais a cabeça. Parabéns aos fabricantes!", rating: 5 },
+  { name: "tialusilva2017", source: "Instagram", text: "Simplesmente maravilhoso, super indico. Minha irmã usou na filha dela pra piolho, eu já usei pra caspa, é excelente, deixa o cabelo muito limpo, leve, solto e com muito brilho.", rating: 5 },
 ];
 
 const Home = () => {
