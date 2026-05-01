@@ -207,6 +207,7 @@ const Home = () => {
                 </div>
                 <p className="text-sm text-muted-foreground mb-4 italic">"{t.text}"</p>
                 <p className="text-sm font-semibold text-foreground">{t.name}</p>
+                <p className="text-xs text-muted-foreground">{t.source}</p>
               </motion.div>
             ))}
           </div>
