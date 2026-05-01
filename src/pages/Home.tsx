@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight } from "lucide-react";
+import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
 import productHero from "@/assets/product-hero.png";
 
 const benefits = [
@@ -234,29 +234,29 @@ const Home = () => {
         />
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground mb-4">
-            Pronto para resolver o seu problema?
+            Pronto para começar seu tratamento?
           </h2>
           <p className="text-primary-foreground/60 mb-10 max-w-lg mx-auto text-lg">
             Adquira o Shampoo Piocepse e tenha cabelos limpos, saudáveis e protegidos.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/farmacias">
               <motion.button
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border-2 border-primary-foreground/30 hover:border-primary-foreground/60 hover:bg-primary-foreground/10 transition-all"
               >
-                Encontrar farmácia
+                <MapPin className="w-4 h-4" /> Farmácias próximas
               </motion.button>
             </Link>
             <Link to="/vendas">
               <motion.button
                 whileHover={{ scale: 1.05, y: -3 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
+                className="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
                 style={{ background: "var(--gradient-gold)" }}
               >
-                Comprar online
+                <ShoppingCart className="w-4 h-4" /> Comprar online
               </motion.button>
             </Link>
           </div>
