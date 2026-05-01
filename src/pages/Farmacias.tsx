@@ -421,11 +421,40 @@ const Farmacias = () => {
         </div>
       </section>
 
-      <section className="bg-background">
+      <section className="bg-background pt-6">
         <div className="container mx-auto px-4">
-          <div className="overflow-hidden rounded-xl border border-border shadow-lg" style={{ height: "450px" }}>
+          <div
+            className="relative overflow-hidden rounded-xl border border-border shadow-lg transition-[height] duration-300"
+            style={{ height: mapExpanded ? "600px" : "280px" }}
+          >
             <div ref={mapContainerRef} className="h-full w-full" />
+            <button
+              type="button"
+              onClick={() => {
+                setMapExpanded((prev) => {
+                  const next = !prev;
+                  if (mapRef.current) {
+                    if (next) {
+                      mapRef.current.scrollWheelZoom.enable();
+                    } else {
+                      mapRef.current.scrollWheelZoom.disable();
+                    }
+                    setTimeout(() => mapRef.current?.invalidateSize(), 320);
+                  }
+                  return next;
+                });
+              }}
+              aria-label={mapExpanded ? "Reduzir mapa" : "Aumentar mapa"}
+              className="absolute left-[10px] top-[80px] z-[400] flex h-[30px] w-[30px] items-center justify-center rounded-[4px] border border-[rgba(0,0,0,0.2)] bg-white text-foreground shadow hover:bg-secondary"
+            >
+              {mapExpanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            </button>
           </div>
+          {!mapExpanded && (
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Use o botão <Maximize2 className="inline h-3 w-3" /> para aumentar o mapa e ativar o zoom com o scroll.
+            </p>
+          )}
         </div>
       </section>
 
