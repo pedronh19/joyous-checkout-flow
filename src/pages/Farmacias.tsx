@@ -191,7 +191,7 @@ const Farmacias = () => {
     const map = L.map(mapContainerRef.current, {
       center: BRAZIL_CENTER,
       zoom: BRAZIL_ZOOM,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
       zoomControl: true,
       dragging: false,
       minZoom: 4,
@@ -434,11 +434,6 @@ const Farmacias = () => {
                 setMapExpanded((prev) => {
                   const next = !prev;
                   if (mapRef.current) {
-                    if (next) {
-                      mapRef.current.scrollWheelZoom.enable();
-                    } else {
-                      mapRef.current.scrollWheelZoom.disable();
-                    }
                     setTimeout(() => mapRef.current?.invalidateSize(), 320);
                   }
                   return next;
@@ -452,7 +447,7 @@ const Farmacias = () => {
           </div>
           {!mapExpanded && (
             <p className="mt-2 text-center text-xs text-muted-foreground">
-              Use o botão <Maximize2 className="inline h-3 w-3" /> para aumentar o mapa e ativar o zoom com o scroll.
+              Use o botão <Maximize2 className="inline h-3 w-3" /> para aumentar o mapa.
             </p>
           )}
         </div>
