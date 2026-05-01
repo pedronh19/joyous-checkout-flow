@@ -225,7 +225,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Final CTA - dark navy gradient */}
+      {/* Final CTA - Pronto para resolver seu problema? (mesmo da página de produto) */}
       <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
@@ -233,30 +233,35 @@ const Home = () => {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-accent/5 blur-3xl"
         />
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground mb-4">
-            Pronto para começar seu tratamento?
-          </h2>
-          <p className="text-primary-foreground/60 mb-10 max-w-lg mx-auto text-lg">
-            Adquira o Shampoo Piocepse e tenha cabelos limpos, saudáveis e protegidos.
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-5xl font-serif text-primary-foreground mb-6"
+          >
+            Pronto para resolver <span className="text-gradient-gold">seu problema?</span>
+          </motion.h2>
+          <p className="text-primary-foreground/60 max-w-xl mx-auto mb-10 text-base md:text-lg font-light">
+            Encontre o Piocepse na farmácia mais próxima ou compre online com entrega para todo o Brasil.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/farmacias">
               <motion.button
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border-2 border-primary-foreground/30 hover:border-primary-foreground/60 hover:bg-primary-foreground/10 transition-all"
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl text-base font-bold border border-primary-foreground/20 bg-primary-foreground/5 hover:bg-primary-foreground/10 text-primary-foreground transition-all uppercase tracking-wide"
               >
-                <MapPin className="w-4 h-4" /> Farmácias próximas
+                <MapPin className="w-5 h-5" /> Farmácias próximas
               </motion.button>
             </Link>
             <Link to="/vendas">
               <motion.button
                 whileHover={{ scale: 1.05, y: -3 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
+                className="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl text-base font-black shadow-2xl shadow-accent/30 transition-all uppercase tracking-wide text-foreground"
                 style={{ background: "var(--gradient-gold)" }}
               >
-                <ShoppingCart className="w-4 h-4" /> Comprar online
+                <ShoppingCart className="w-5 h-5" /> Comprar online
               </motion.button>
             </Link>
           </div>
