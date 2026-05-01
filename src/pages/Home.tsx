@@ -250,13 +250,13 @@ const Home = () => {
                 Comprar online
               </motion.button>
             </Link>
-            <Link to="/contato">
+            <Link to="/farmacias">
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
               >
-                Fale conosco
+                Encontrar farmácia
               </motion.button>
             </Link>
           </div>
