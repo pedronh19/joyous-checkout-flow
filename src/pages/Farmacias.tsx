@@ -163,6 +163,7 @@ const Farmacias = () => {
   const [selectedCity, setSelectedCity] = useState<string>("");
   const [activePharmacyId, setActivePharmacyId] = useState<string | null>(null);
   const [geolocated, setGeolocated] = useState(false);
+  const [mapExpanded, setMapExpanded] = useState(false);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -190,7 +191,7 @@ const Farmacias = () => {
     const map = L.map(mapContainerRef.current, {
       center: BRAZIL_CENTER,
       zoom: BRAZIL_ZOOM,
-      scrollWheelZoom: true,
+      scrollWheelZoom: false,
       zoomControl: true,
       dragging: false,
       minZoom: 4,
