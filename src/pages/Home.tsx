@@ -234,12 +234,21 @@ const Home = () => {
         />
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground mb-4">
-            Pronto para resolver o problema?
+            Pronto para resolver o seu problema?
           </h2>
           <p className="text-primary-foreground/60 mb-10 max-w-lg mx-auto text-lg">
             Adquira o Shampoo Piocepse e tenha cabelos limpos, saudáveis e protegidos.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/farmacias">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+              >
+                Encontrar farmácia
+              </motion.button>
+            </Link>
             <Link to="/vendas">
               <motion.button
                 whileHover={{ scale: 1.05, y: -3 }}
@@ -248,15 +257,6 @@ const Home = () => {
                 style={{ background: "var(--gradient-gold)" }}
               >
                 Comprar online
-              </motion.button>
-            </Link>
-            <Link to="/farmacias">
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
-              >
-                Encontrar farmácia
               </motion.button>
             </Link>
           </div>
