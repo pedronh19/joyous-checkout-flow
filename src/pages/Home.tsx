@@ -4,16 +4,16 @@ import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, M
 import productHero from "@/assets/product-hero.png";
 
 const benefits = [
-  { icon: Bug, title: "Piolho & Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
+  { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
   { icon: Sparkles, title: "Caspa", desc: "Combate a descamação do couro cabeludo, reduzindo a caspa desde as primeiras lavagens e devolvendo a saúde capilar." },
   { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade excessiva do couro cabeludo, promovendo uma limpeza profunda sem ressecar os fios." },
   { icon: Shield, title: "Seborreia", desc: "Auxilia no tratamento da dermatite seborreica, aliviando a coceira e a irritação com ingredientes suaves e eficazes." },
-  { icon: Leaf, title: "Composição Natural", desc: "Formulado com extrato de Neem 100% natural, livre de parabenos agressivos, seguro para toda a família incluindo crianças." },
+  { icon: Leaf, title: "Composição Natural", desc: "Formulado com extrato de Neem, livre de parabenos agressivos, seguro para toda a família incluindo crianças." },
 ];
 
 const steps = [
   { num: "01", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente." },
-  { num: "02", title: "Massageie por 3 minutos", desc: "Deixe agir por alguns minutos para que a fórmula penetre profundamente." },
+  { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula penetre profundamente e faça efeito." },
   { num: "03", title: "Enxágue completamente", desc: "Enxágue bem e repita se necessário. Use regularmente para melhores resultados." },
 ];
 
