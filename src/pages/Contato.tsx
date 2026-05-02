@@ -36,22 +36,22 @@ const Contato = () => {
           />
         </div>
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-1 text-center lg:text-left"
+              className="text-center mb-12"
             >
               <h1 className="text-4xl md:text-5xl font-serif text-primary-foreground mb-4 leading-tight">
                 Fale <span className="text-gradient-gold">Conosco</span>
               </h1>
-              <p className="text-base md:text-lg text-primary-foreground/70 font-light leading-relaxed">
+              <p className="text-base md:text-lg text-primary-foreground/70 font-light leading-relaxed max-w-2xl mx-auto">
                 Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência e responderemos o quanto antes.
               </p>
             </motion.div>
 
-            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
               <motion.a
                 href="https://wa.me/5524998647969"
                 target="_blank"
