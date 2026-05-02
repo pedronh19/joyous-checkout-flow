@@ -111,15 +111,10 @@ const Home = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-4 group"
+                  className="border-l-2 border-primary/20 hover:border-accent pl-5 py-1 transition-colors"
                 >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
-                    <b.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1 pt-0.5">
-                    <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-                  </div>
+                  <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
                 </motion.li>
               ))}
             </ul>
