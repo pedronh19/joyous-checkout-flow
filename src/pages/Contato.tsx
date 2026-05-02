@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,11 +48,8 @@ const Contato = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="group flex flex-row items-center gap-4 bg-card rounded-xl border border-border px-6 py-4 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+              className="group bg-card rounded-xl border border-border px-6 py-4 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
             >
-              <div className="w-11 h-11 rounded-full bg-success/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                <MessageCircle className="w-5 h-5 text-success" />
-              </div>
               <div className="text-left">
                 <h3 className="text-base font-semibold text-foreground">WhatsApp</h3>
                 <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
@@ -65,11 +62,8 @@ const Contato = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="group flex flex-row items-center gap-4 bg-card rounded-xl border border-border px-6 py-4 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+              className="group bg-card rounded-xl border border-border px-6 py-4 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
             >
-              <div className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                <Mail className="w-5 h-5 text-primary" />
-              </div>
               <div className="text-left">
                 <h3 className="text-base font-semibold text-foreground">E-mail</h3>
                 <p className="text-sm text-muted-foreground">contato@piocepse.com.br</p>
