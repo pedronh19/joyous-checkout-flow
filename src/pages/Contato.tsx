@@ -21,56 +21,71 @@ const Contato = () => {
 
   return (
     <>
-      {/* Hero com canais de contato */}
-      <section className="relative overflow-hidden pt-24 pb-16" style={{ background: "var(--gradient-hero)" }}>
-        <div className="absolute inset-0 overflow-hidden">
+      {/* Hero com canais de contato — layout assimétrico */}
+      <section className="relative overflow-hidden pt-28 pb-20" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
             className="absolute top-0 -left-32 w-[400px] h-[400px] rounded-full bg-primary/20 blur-3xl"
           />
+          <motion.div
+            animate={{ scale: [1.1, 1, 1.1], opacity: [0.08, 0.18, 0.08] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-0 -right-32 w-[420px] h-[420px] rounded-full bg-secondary/20 blur-3xl"
+          />
         </div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-4xl md:text-6xl font-serif text-primary-foreground mb-3">
-              Fale <span className="text-gradient-gold">Conosco</span>
-            </h1>
-            <p className="text-lg text-primary-foreground/60 max-w-2xl mx-auto mb-10 font-light">
-              Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência.
-            </p>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 gap-5 max-w-xl mx-auto">
-            <motion.a
-              href="https://wa.me/5524998647969"
-              target="_blank"
-              rel="noopener noreferrer"
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="group bg-card rounded-xl border border-border px-6 py-4 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-1 text-center lg:text-left"
             >
-              <div className="text-left">
-                <h3 className="text-base font-semibold text-foreground">WhatsApp</h3>
-                <p className="text-sm text-muted-foreground">+55 24 99864-7969</p>
-                <p className="text-xs text-primary font-medium mt-1">Resposta rápida</p>
-              </div>
-            </motion.a>
+              <h1 className="text-4xl md:text-5xl font-serif text-primary-foreground mb-4 leading-tight">
+                Fale <span className="text-gradient-gold">Conosco</span>
+              </h1>
+              <p className="text-base md:text-lg text-primary-foreground/70 font-light leading-relaxed">
+                Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência e responderemos o quanto antes.
+              </p>
+            </motion.div>
 
-            <motion.a
-              href="mailto:contato@piocepse.com.br"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="group bg-card rounded-xl border border-border px-6 py-4 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
-            >
-              <div className="text-left">
-                <h3 className="text-base font-semibold text-foreground">E-mail</h3>
-                <p className="text-sm text-muted-foreground">contato@piocepse.com.br</p>
-                <p className="text-xs text-primary font-medium mt-1">Envie um e-mail</p>
-              </div>
-              
-            </motion.a>
+            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <motion.a
+                href="https://wa.me/5524998647969"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="group p-7 border border-primary-foreground/15 rounded-xl hover:bg-primary-foreground/5 hover:border-secondary/40 transition-all duration-300"
+              >
+                <h3 className="text-lg font-semibold text-secondary mb-2">WhatsApp</h3>
+                <p className="text-sm text-primary-foreground/60 mb-4 leading-relaxed">
+                  Resposta rápida e direta. Converse conosco a qualquer momento.
+                </p>
+                <span className="text-base font-medium text-secondary group-hover:underline underline-offset-4">
+                  +55 24 99864-7969
+                </span>
+              </motion.a>
+
+              <motion.a
+                href="mailto:contato@piocepse.com.br"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="group p-7 border border-primary-foreground/15 rounded-xl hover:bg-primary-foreground/5 hover:border-secondary/40 transition-all duration-300"
+              >
+                <h3 className="text-lg font-semibold text-secondary mb-2">E-mail</h3>
+                <p className="text-sm text-primary-foreground/60 mb-4 leading-relaxed">
+                  Envie detalhes ou solicite informações personalizadas.
+                </p>
+                <span className="text-base font-medium text-secondary group-hover:underline underline-offset-4 break-all">
+                  contato@piocepse.com.br
+                </span>
+              </motion.a>
+            </div>
           </div>
         </div>
       </section>
