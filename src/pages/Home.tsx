@@ -44,9 +44,6 @@ const Home = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <span className="inline-block glass-card text-primary-foreground/90 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
-                Shampoo com Extrato de Neem
-              </span>
               <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-6">
                 Cabelos limpos, protegidos e{" "}
                 <span className="text-gradient-gold">sem complicações</span>
@@ -114,15 +111,10 @@ const Home = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-4 group"
+                  className="border-l-2 border-primary/20 hover:border-accent pl-5 py-1 transition-colors"
                 >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors flex items-center justify-center">
-                    <b.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1 pt-0.5">
-                    <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-                  </div>
+                  <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
                 </motion.li>
               ))}
             </ul>
@@ -157,32 +149,55 @@ const Home = () => {
       </section>
 
       {/* Safety */}
-      <section className="py-24 bg-background">
+      <section className="py-24 bg-background relative overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-primary/5 to-primary/10 rounded-2xl p-8 md:p-12 border border-primary/20">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-serif text-foreground mb-4">Segurança e eficácia</h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="lg:col-span-5"
+            >
+              <span className="inline-block text-xs font-bold tracking-[0.2em] text-accent uppercase mb-4">
+                Compromisso
+              </span>
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-[1.1] mb-5">
+                Segurança e <span className="text-gradient-gold">eficácia</span>
+              </h2>
+              <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
+                Nosso compromisso é oferecer um produto seguro e eficaz para toda a família, com qualidade comprovada e ingredientes selecionados.
               </p>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-6 text-center">
+            </motion.div>
+
+            <div className="lg:col-span-7 space-y-3">
               {[
-                { icon: Shield, text: "Fórmula segura para crianças e adultos" },
-                { icon: Leaf, text: "Ingredientes naturais de alta qualidade" },
-                { icon: CheckCircle, text: "Testado e aprovado por consumidores" },
+                { num: "01", title: "Fórmula segura", text: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
+                { num: "02", title: "Ingredientes naturais", text: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
+                { num: "03", title: "Aprovado pelos consumidores", text: "Testado e validado por milhares de famílias brasileiras." },
               ].map((item, i) => (
-                <div key={i} className="flex flex-col items-center gap-3">
-                  <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
-                    <item.icon className="w-7 h-7 text-primary" />
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group flex items-baseline gap-6 p-5 rounded-2xl border border-border/60 hover:border-accent/40 hover:bg-card transition-all"
+                >
+                  <span className="text-2xl font-serif text-accent/60 group-hover:text-accent transition-colors">
+                    {item.num}
+                  </span>
+                  <div className="flex-1 border-l border-border/60 pl-6">
+                    <h3 className="font-bold text-foreground text-lg mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
                   </div>
-                  <p className="text-sm font-medium text-foreground">{item.text}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
+
 
       {/* Testimonials preview */}
       <section className="py-24 bg-card">
