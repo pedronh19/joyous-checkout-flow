@@ -22,7 +22,7 @@ const Contato = () => {
   return (
     <>
       {/* Hero com canais de contato — layout assimétrico */}
-      <section className="relative overflow-hidden pt-28 pb-20" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden pt-24 pb-10" style={{ background: "var(--gradient-hero)" }}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
@@ -41,12 +41,12 @@ const Contato = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-12"
+              className="text-center mb-8"
             >
-              <h1 className="text-4xl md:text-5xl font-serif text-primary-foreground mb-4 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-serif text-primary-foreground mb-3 leading-tight">
                 Fale <span className="text-gradient-gold">Conosco</span>
               </h1>
-              <p className="text-base md:text-lg text-primary-foreground/70 font-light leading-relaxed max-w-2xl mx-auto">
+              <p className="text-sm md:text-base text-primary-foreground/70 font-light leading-relaxed max-w-2xl mx-auto">
                 Tem alguma dúvida? Estamos prontos para ajudar. Escolha o canal de sua preferência e responderemos o quanto antes.
               </p>
             </motion.div>
@@ -59,13 +59,13 @@ const Contato = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="group p-7 border border-primary-foreground/15 rounded-xl hover:bg-primary-foreground/5 hover:border-secondary/40 transition-all duration-300"
+                className="group p-5 border border-primary-foreground/15 rounded-xl hover:bg-primary-foreground/5 hover:border-secondary/40 transition-all duration-300"
               >
-                <h3 className="text-lg font-semibold text-secondary mb-2">WhatsApp</h3>
-                <p className="text-sm text-primary-foreground/60 mb-4 leading-relaxed">
+                <h3 className="text-base font-semibold text-secondary mb-1">WhatsApp</h3>
+                <p className="text-xs text-primary-foreground/60 mb-2 leading-relaxed">
                   Resposta rápida e direta. Converse conosco a qualquer momento.
                 </p>
-                <span className="text-base font-medium text-secondary group-hover:underline underline-offset-4">
+                <span className="text-sm font-medium text-secondary group-hover:underline underline-offset-4">
                   +55 24 99864-7969
                 </span>
               </motion.a>
@@ -75,13 +75,13 @@ const Contato = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="group p-7 border border-primary-foreground/15 rounded-xl hover:bg-primary-foreground/5 hover:border-secondary/40 transition-all duration-300"
+                className="group p-5 border border-primary-foreground/15 rounded-xl hover:bg-primary-foreground/5 hover:border-secondary/40 transition-all duration-300"
               >
-                <h3 className="text-lg font-semibold text-secondary mb-2">E-mail</h3>
-                <p className="text-sm text-primary-foreground/60 mb-4 leading-relaxed">
+                <h3 className="text-base font-semibold text-secondary mb-1">E-mail</h3>
+                <p className="text-xs text-primary-foreground/60 mb-2 leading-relaxed">
                   Envie detalhes ou solicite informações personalizadas.
                 </p>
-                <span className="text-base font-medium text-secondary group-hover:underline underline-offset-4 break-all">
+                <span className="text-sm font-medium text-secondary group-hover:underline underline-offset-4 break-all">
                   contato@piocepse.com.br
                 </span>
               </motion.a>
