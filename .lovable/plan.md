@@ -1,35 +1,13 @@
+Remover os ícones (círculos com símbolos do WhatsApp e e-mail) dos dois botões de contato na seção "Fale Conosco" da página `/contato`.
 
+## Mudanças em `src/pages/Contato.tsx`
 
-## Plano: Mostrar nome completo dos estados no dropdown
+Nos dois cards (`<motion.a>` do WhatsApp e do E-mail) dentro do hero:
 
-### Problema
-O dropdown de Estado mostra apenas a sigla (ex: "RJ") em vez do nome completo ("Rio de Janeiro").
+- Remover o `<div>` com a bolinha de fundo e o ícone (`MessageCircle` e `Mail`).
+- Remover o `gap-4` e o layout `flex-row items-center` deixando apenas o bloco de texto alinhado à esquerda.
+- Remover o import `MessageCircle` e `Mail` de `lucide-react` (mantendo `Send` que é usado no botão do formulário).
 
-### Solução
-Criar um mapa de siglas para nomes completos e usá-lo no `SelectItem` do dropdown de estados.
+Resultado: cards mais limpos, apenas com título ("WhatsApp" / "E-mail"), contato e a linha de destaque ("Resposta rápida" / "Envie um e-mail"), preservando o hover, borda e sombra atuais.
 
-### Mudança
-
-**`src/pages/Farmacias.tsx`**:
-
-1. Adicionar um objeto de mapeamento de siglas para nomes:
-```ts
-const stateNames: Record<string, string> = {
-  RJ: "Rio de Janeiro",
-  SP: "São Paulo",
-  MG: "Minas Gerais",
-  // etc — incluir todos os estados presentes nos dados
-};
-```
-
-2. No `SelectItem` dos estados, trocar `{state}` por `{stateNames[state] || state}`:
-```tsx
-{states.map((state) => (
-  <SelectItem key={state} value={state}>
-    {stateNames[state] || state}
-  </SelectItem>
-))}
-```
-
-O `value` continua sendo a sigla para manter a lógica de filtragem inalterada.
-
+Nada mais é alterado (formulário, hero, animações permanecem iguais).
