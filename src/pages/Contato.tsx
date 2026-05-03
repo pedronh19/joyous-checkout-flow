@@ -22,7 +22,7 @@ const Contato = () => {
   return (
     <>
       {/* Hero com canais de contato — layout assimétrico */}
-      <section className="relative overflow-hidden pt-24 pb-10" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden pt-12 pb-10" style={{ background: "var(--gradient-hero)" }}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
