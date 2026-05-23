@@ -116,11 +116,11 @@ const Home = () => {
       </section>
 
       {/* Benefits — editorial timeline with gold accents */}
-      <section className="py-24 md:py-32 bg-background relative overflow-hidden">
+      <section className="py-12 md:py-16 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             {/* Product visual */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -129,11 +129,12 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="relative flex justify-center items-center"
             >
-              <div className="absolute w-[560px] h-[560px] bg-accent/10 rounded-full blur-3xl" />
-              <div className="relative z-10 w-full max-w-[720px] aspect-[4/5]">
+              <div className="absolute w-[680px] h-[680px] bg-accent/10 rounded-full blur-3xl" />
+              <div className="relative z-10 w-full max-w-[900px] aspect-[4/5]">
                 <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
               </div>
             </motion.div>
+
 
             {/* Content */}
             <div className="flex flex-col">
