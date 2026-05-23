@@ -115,43 +115,69 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Benefits moved from product page */}
-      <section className="py-24 bg-background relative overflow-hidden">
+      {/* Benefits — editorial timeline with gold accents */}
+      <section className="py-24 md:py-32 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground">Benefícios <span className="text-gradient-gold">detalhados</span></h2>
-          </div>
-          <div className="grid lg:grid-cols-5 gap-10 items-center max-w-6xl mx-auto">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            {/* Product visual */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-2 relative"
+              className="lg:col-span-5 relative"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
-                <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
-                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative flex justify-center items-center">
+                <div className="absolute inset-0 bg-primary/5 rounded-[60px] rotate-6 scale-105 -z-10" />
+                <div className="absolute inset-0 border border-accent/15 rounded-[60px] -rotate-3 -z-10" />
+                <div className="bg-card p-8 lg:p-12 rounded-[48px] shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.15)] relative overflow-hidden w-full aspect-[4/5] flex items-center justify-center">
+                  <div className="absolute inset-0 bg-gradient-to-br from-background via-transparent to-card opacity-50 pointer-events-none" />
+                  <div className="relative z-10 w-full h-full">
+                    <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
+                  </div>
+                  <div className="absolute bottom-6 right-6 z-20 bg-accent text-foreground text-[10px] font-bold tracking-widest px-3 py-1.5 rounded-full uppercase">
+                    Premium
+                  </div>
+                </div>
               </div>
             </motion.div>
 
-            <ul className="lg:col-span-3 space-y-5">
-              {benefits.map((b, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="border-l-2 border-primary/20 hover:border-accent pl-5 py-1 transition-colors"
-                >
-                  <h3 className="font-bold text-base md:text-lg text-foreground mb-1">{b.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-                </motion.li>
-              ))}
-            </ul>
+            {/* Content */}
+            <div className="lg:col-span-7 flex flex-col">
+              <div className="mb-10 md:mb-12">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="h-px w-10 bg-accent" />
+                  <span className="text-accent font-medium tracking-[0.25em] uppercase text-[11px]">
+                    Tratamento Avançado
+                  </span>
+                </div>
+                <h2 className="text-foreground text-4xl lg:text-5xl font-serif font-bold leading-tight">
+                  Benefícios <span className="text-accent italic font-normal">exclusivos</span> para você
+                </h2>
+              </div>
+
+              <div className="space-y-8 relative">
+                <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-accent/30 to-transparent" />
+                {benefits.map((b, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08 }}
+                    className="pl-10 relative group"
+                  >
+                    <div className="absolute left-0 top-1.5 w-[22px] h-[22px] rounded-full border border-accent bg-background flex items-center justify-center transition-colors group-hover:bg-accent">
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent group-hover:bg-background" />
+                    </div>
+                    <h3 className="text-foreground text-lg md:text-xl font-serif font-bold mb-2">{b.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm lg:text-base max-w-xl">{b.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -182,29 +208,30 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Safety */}
-      <section className="py-24 bg-background relative overflow-hidden">
+      {/* Safety — floating cards */}
+      <section className="py-24 md:py-32 bg-card relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="lg:col-span-5"
+              className="lg:col-span-5 space-y-6"
             >
-              <span className="inline-block text-xs font-bold tracking-[0.2em] text-accent uppercase mb-4">
+              <span className="block text-accent font-semibold tracking-[0.2em] text-xs uppercase">
                 Compromisso
               </span>
-              <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-[1.1] mb-5">
-                Segurança e <span className="text-gradient-gold">eficácia</span>
+              <h2 className="text-foreground text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1]">
+                Segurança e <br />
+                <span className="text-accent italic font-normal">eficácia</span>
               </h2>
-              <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
+              <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-md font-light">
                 Nosso compromisso é oferecer um produto seguro e eficaz para toda a família, com qualidade comprovada e ingredientes selecionados.
               </p>
             </motion.div>
 
-            <div className="lg:col-span-7 space-y-3">
+            <div className="lg:col-span-7 space-y-4">
               {[
                 { num: "01", title: "Fórmula segura", text: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
                 { num: "02", title: "Ingredientes naturais", text: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
@@ -212,18 +239,18 @@ const Home = () => {
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="group flex items-baseline gap-6 p-5 rounded-2xl border border-border/60 hover:border-accent/40 hover:bg-card transition-all"
+                  className="group bg-background border border-border/60 p-7 md:p-8 rounded-2xl shadow-[0_4px_20px_-10px_hsl(var(--primary)/0.08)] transition-all duration-300 hover:shadow-[0_20px_40px_-15px_hsl(var(--primary)/0.15)] hover:-translate-y-1 flex gap-6 md:gap-8 items-start"
                 >
-                  <span className="text-2xl font-serif text-accent/60 group-hover:text-accent transition-colors">
+                  <span className="text-4xl font-serif text-accent/40 font-bold leading-none shrink-0">
                     {item.num}
                   </span>
-                  <div className="flex-1 border-l border-border/60 pl-6">
-                    <h3 className="font-bold text-foreground text-lg mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                  <div className="space-y-2">
+                    <h3 className="text-lg md:text-xl font-bold text-foreground font-serif">{item.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{item.text}</p>
                   </div>
                 </motion.div>
               ))}
