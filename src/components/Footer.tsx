@@ -7,24 +7,24 @@ interface FooterProps {
 
 const Footer = ({ onBuyClick }: FooterProps) => {
   return (
-    <footer className="w-full bg-primary text-primary-foreground border-t border-accent/20 overflow-hidden">
+    <footer className="w-full bg-[#0F1B3D] text-white border-t border-[#D4A574]/20 overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col lg:flex-row">
           {/* CTA / Brand Panel */}
           <div
-            className="lg:w-2/5 p-8 md:p-16 lg:p-20 border-b lg:border-b-0 lg:border-r border-accent/10"
+            className="lg:w-2/5 p-8 md:p-16 lg:p-20 border-b lg:border-b-0 lg:border-r border-[#D4A574]/10"
             style={{
               background:
-                "linear-gradient(135deg, hsl(var(--primary) / 0.85), hsl(var(--primary)))",
+                "linear-gradient(135deg, #1a2b5a, #0F1B3D)",
             }}
           >
             <div className="space-y-8">
               <Link to="/" className="block">
-                <h2 className="font-serif text-5xl md:text-6xl font-black tracking-tight text-accent italic leading-none">
+                <h2 className="font-serif text-5xl md:text-6xl font-black tracking-tight text-[#D4A574] italic leading-none">
                   PIOCEPSE
                 </h2>
               </Link>
-              <p className="text-base md:text-lg text-primary-foreground/70 leading-relaxed max-w-md font-light">
+              <p className="text-base md:text-lg text-slate-300 leading-relaxed max-w-md font-light">
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
               <div className="flex gap-4">
@@ -33,7 +33,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="p-3 rounded-full border border-accent/30 text-accent hover:border-accent hover:bg-accent/10 transition-all"
+                  className="p-3 rounded-full border border-[#D4A574]/30 text-[#D4A574] hover:border-[#D4A574] hover:bg-[#D4A574]/10 transition-all"
                 >
                   <Instagram className="w-5 h-5" />
                 </a>
@@ -42,14 +42,14 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="p-3 rounded-full border border-accent/30 text-accent hover:border-accent hover:bg-accent/10 transition-all"
+                  className="p-3 rounded-full border border-[#D4A574]/30 text-[#D4A574] hover:border-[#D4A574] hover:bg-[#D4A574]/10 transition-all"
                 >
                   <Phone className="w-5 h-5" />
                 </a>
                 <a
                   href="mailto:contato@piocepse.com.br"
                   aria-label="E-mail"
-                  className="p-3 rounded-full border border-accent/30 text-accent hover:border-accent hover:bg-accent/10 transition-all"
+                  className="p-3 rounded-full border border-[#D4A574]/30 text-[#D4A574] hover:border-[#D4A574] hover:bg-[#D4A574]/10 transition-all"
                 >
                   <Mail className="w-5 h-5" />
                 </a>
@@ -60,44 +60,44 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           {/* Navigation Links Panel */}
           <div className="lg:w-3/5 p-8 md:p-16 lg:p-20 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-8">
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Produto</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4A574] mb-8">Produto</h4>
               <ul className="space-y-4">
-                <li><Link to="/produto" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
+                <li><Link to="/produto" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
                 <li>
                   {onBuyClick ? (
-                    <button onClick={onBuyClick} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Comprar online</button>
+                    <button onClick={onBuyClick} className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px] text-left">Comprar online</button>
                   ) : (
-                    <Link to="/vendas" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Comprar online</Link>
+                    <Link to="/vendas" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Comprar online</Link>
                   )}
                 </li>
-                <li><Link to="/farmacias" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Farmácias</Link></li>
+                <li><Link to="/farmacias" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Farmácias</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Saiba mais</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4A574] mb-8">Saiba mais</h4>
               <ul className="space-y-4">
-                <li><Link to="/blog" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Blog</Link></li>
-                <li><Link to="/depoimentos" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
-                <li><Link to="/" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Início</Link></li>
+                <li><Link to="/blog" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Blog</Link></li>
+                <li><Link to="/depoimentos" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
+                <li><Link to="/" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Início</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Suporte</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4A574] mb-8">Suporte</h4>
               <ul className="space-y-4">
-                <li><Link to="/contato" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Contato</Link></li>
-                <li><Link to="/politica-de-privacidade" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Privacidade</Link></li>
-                <li><Link to="/termos-de-uso" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Termos de uso</Link></li>
+                <li><Link to="/contato" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Contato</Link></li>
+                <li><Link to="/politica-de-privacidade" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Privacidade</Link></li>
+                <li><Link to="/termos-de-uso" className="text-slate-400 hover:text-[#D4A574] transition-colors duration-200 text-[15px]">Termos de uso</Link></li>
               </ul>
             </div>
           </div>
         </div>
 
         {/* Footer Bar */}
-        <div className="border-t border-accent/10 py-8 px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-primary-foreground/50 text-sm flex items-center gap-1.5">
-            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-accent fill-accent" /> no Brasil
+        <div className="border-t border-[#D4A574]/10 py-8 px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-slate-400 text-sm flex items-center gap-1.5">
+            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-[#D4A574] fill-[#D4A574]" /> no Brasil
           </p>
-          <p className="text-primary-foreground/50 text-xs tracking-widest uppercase">
+          <p className="text-slate-400 text-xs tracking-widest uppercase">
             Todos os direitos reservados
           </p>
         </div>
