@@ -55,7 +55,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           {/* Navigation Links Panel */}
           <div className="lg:w-3/5 p-8 md:p-16 lg:p-20 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-8">
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Produto</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-8">Produto</h4>
               <ul className="space-y-4">
                 <li><Link to="/produto" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
                 <li>
@@ -69,7 +69,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Saiba mais</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-8">Saiba mais</h4>
               <ul className="space-y-4">
                 <li><Link to="/blog" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Blog</Link></li>
                 <li><Link to="/depoimentos" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
@@ -77,7 +77,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Suporte</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-8">Suporte</h4>
               <ul className="space-y-4">
                 <li><Link to="/contato" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Contato</Link></li>
                 <li><Link to="/politica-de-privacidade" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Privacidade</Link></li>
