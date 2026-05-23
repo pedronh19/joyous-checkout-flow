@@ -132,12 +132,8 @@ const Home = () => {
               className="lg:col-span-2 relative"
             >
               <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-6 md:p-10 aspect-[4/5]">
-                <img
-                  src={productHero}
-                  alt="Shampoo Piocepse - Frasco com extrato de Neem"
-                  className="w-full h-full object-contain drop-shadow-2xl"
-                />
-                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
+                <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl pointer-events-none" />
               </div>
             </motion.div>
 
