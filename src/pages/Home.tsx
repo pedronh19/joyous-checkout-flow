@@ -129,18 +129,8 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-6 relative"
             >
-              <div className="relative flex justify-center items-center h-full">
-                <div className="absolute inset-0 bg-primary/5 rounded-[60px] rotate-6 scale-105 -z-10" />
-                <div className="absolute inset-0 border border-accent/15 rounded-[60px] -rotate-3 -z-10" />
-                <div className="bg-card p-8 lg:p-12 rounded-[48px] shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.15)] relative overflow-hidden w-full h-full min-h-[400px] flex items-center justify-center">
-                  <div className="absolute inset-0 bg-gradient-to-br from-background via-transparent to-card opacity-50 pointer-events-none" />
-                  <div className="relative z-10 w-full h-full">
-                    <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
-                  </div>
-                  <div className="absolute bottom-6 right-6 z-20 bg-accent text-foreground text-[10px] font-bold tracking-widest px-3 py-1.5 rounded-full uppercase">
-                    Premium
-                  </div>
-                </div>
+              <div className="relative w-full h-full min-h-[400px] flex items-center justify-center">
+                <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
               </div>
             </motion.div>
 
