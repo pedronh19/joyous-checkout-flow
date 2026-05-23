@@ -1,5 +1,43 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, MouseEvent } from "react";
+
+const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 150, damping: 20 });
+  const sy = useSpring(y, { stiffness: 150, damping: 20 });
+  const rotateX = useTransform(sy, [-0.5, 0.5], ["12deg", "-12deg"]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], ["-12deg", "12deg"]);
+  const translateX = useTransform(sx, [-0.5, 0.5], ["-12px", "12px"]);
+  const translateY = useTransform(sy, [-0.5, 0.5], ["-12px", "12px"]);
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const handleLeave = () => { x.set(0); y.set(0); };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{ perspective: 1200 }}
+      className="w-full h-full"
+    >
+      <motion.img
+        src={src}
+        alt={alt}
+        style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
+        className="w-full h-full object-contain drop-shadow-2xl will-change-transform"
+      />
+    </div>
+  );
+};
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
 import productHero from "@/assets/product-hero.png";
 
