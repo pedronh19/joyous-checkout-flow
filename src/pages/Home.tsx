@@ -127,9 +127,9 @@ const Home = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-6 relative"
+              className="lg:col-span-6 relative h-full"
             >
-              <div className="relative w-full h-full min-h-[400px] flex items-center justify-center">
+              <div className="relative w-full h-full aspect-square lg:aspect-auto flex items-center justify-center">
                 <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
               </div>
             </motion.div>
