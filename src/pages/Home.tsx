@@ -159,8 +159,8 @@ const Home = () => {
                         <div className="w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-background shadow-sm mt-1.5" />
                       </div>
                       <div className="flex flex-col">
-                        <h3 className="text-foreground font-semibold text-lg leading-snug">{b.title}</h3>
-                        <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-1">{b.desc}</p>
+                        <h3 className="text-foreground font-semibold text-base leading-snug">{b.title}</h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed mt-1">{b.desc}</p>
                       </div>
                     </motion.li>
                   ))}
