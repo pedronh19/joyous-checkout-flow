@@ -18,14 +18,32 @@ const Footer = ({ onBuyClick }: FooterProps) => {
   };
 
   return (
-    <footer className="bg-background py-12 md:py-16 px-4">
-      <div className="container mx-auto max-w-7xl">
-        <div className="bg-primary text-primary-foreground rounded-3xl overflow-hidden shadow-2xl border border-primary-foreground/5">
-          <div className="px-8 pt-12 pb-12 md:px-16 md:pt-16">
+    <footer
+      className="relative overflow-hidden text-primary-foreground"
+      style={{ background: "var(--gradient-hero)" }}
+    >
+      {/* Animated blobs to match hero sections */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-primary/20 blur-3xl"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.3, 1], opacity: [0.08, 0.18, 0.08] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full bg-accent/15 blur-3xl"
+        />
+      </div>
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+
+      <div className="container mx-auto max-w-7xl px-4 md:px-8 relative z-10">
+        <div>
+          <div className="pt-20 md:pt-24 pb-12 md:pb-16">
             {/* Wordmark dourado */}
             <div className="mb-12 md:mb-16 border-b border-primary-foreground/10 pb-10 md:pb-12">
               <button onClick={() => handleAnchor("#inicio")} className="inline-block">
-                <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-accent/90 uppercase leading-none">
+                <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-gradient-gold uppercase leading-none">
                   Piocepse
                 </h2>
               </button>
