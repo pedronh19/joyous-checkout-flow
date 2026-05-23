@@ -1,21 +1,11 @@
 import { Heart, Mail, Phone, Instagram } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 interface FooterProps {
   onBuyClick?: () => void;
 }
 
 const Footer = ({ onBuyClick }: FooterProps) => {
-  const navigate = useNavigate();
-  const handleAnchor = (href: string) => {
-    if (href === "#checkout" && onBuyClick) {
-      onBuyClick();
-      return;
-    }
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <footer className="w-full bg-primary text-primary-foreground border-t border-accent/20 overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
@@ -29,11 +19,11 @@ const Footer = ({ onBuyClick }: FooterProps) => {
             }}
           >
             <div className="space-y-8">
-              <button onClick={() => handleAnchor("#inicio")} className="block">
+              <Link to="/" className="block">
                 <h2 className="font-serif text-5xl md:text-6xl font-black tracking-tight text-accent italic leading-none">
                   PIOCEPSE
                 </h2>
-              </button>
+              </Link>
               <p className="text-base md:text-lg text-primary-foreground/70 leading-relaxed max-w-md font-light">
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
@@ -72,25 +62,31 @@ const Footer = ({ onBuyClick }: FooterProps) => {
             <div>
               <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Produto</h4>
               <ul className="space-y-4">
-                <li><button onClick={() => handleAnchor("#inicio")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Início</button></li>
-                <li><button onClick={() => handleAnchor("#beneficios")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Benefícios</button></li>
-                <li><button onClick={() => handleAnchor("#checkout")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Comprar</button></li>
+                <li><Link to="/produto" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
+                <li>
+                  {onBuyClick ? (
+                    <button onClick={onBuyClick} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Comprar online</button>
+                  ) : (
+                    <Link to="/vendas" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Comprar online</Link>
+                  )}
+                </li>
+                <li><Link to="/farmacias" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Farmácias</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Saiba mais</h4>
               <ul className="space-y-4">
-                <li><button onClick={() => handleAnchor("#depoimentos")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Depoimentos</button></li>
-                <li><button onClick={() => handleAnchor("#faq")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">FAQ</button></li>
-                <li><button onClick={() => navigate("/")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Site institucional</button></li>
+                <li><Link to="/blog" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Blog</Link></li>
+                <li><Link to="/depoimentos" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
+                <li><Link to="/" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Início</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="text-xs font-bold uppercase tracking-widest text-accent mb-8">Suporte</h4>
               <ul className="space-y-4">
-                <li><a href="mailto:contato@piocepse.com.br" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Contato</a></li>
-                <li><button onClick={() => navigate("/politica-de-privacidade")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Privacidade</button></li>
-                <li><button onClick={() => navigate("/termos-de-uso")} className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px] text-left">Termos de uso</button></li>
+                <li><Link to="/contato" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Contato</Link></li>
+                <li><Link to="/politica-de-privacidade" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Privacidade</Link></li>
+                <li><Link to="/termos-de-uso" className="text-primary-foreground/60 hover:text-accent transition-colors duration-200 text-[15px]">Termos de uso</Link></li>
               </ul>
             </div>
           </div>
