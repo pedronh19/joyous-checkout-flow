@@ -15,7 +15,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
 
             <div className="space-y-8">
               <Link to="/" className="block">
-                <h2 className="font-serif text-5xl md:text-6xl font-black tracking-tight text-accent italic leading-none">
+                <h2 className="font-serif text-5xl md:text-6xl font-black tracking-tight text-gradient-gold italic leading-none">
                   PIOCEPSE
                 </h2>
               </Link>
