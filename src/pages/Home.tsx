@@ -137,8 +137,8 @@ const Home = () => {
 
             {/* Content */}
             <div className="flex flex-col">
-              <header className="mb-10">
-                <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
+              <header className="mb-8">
+                <h2 className="font-serif text-3xl md:text-4xl text-foreground leading-tight">
                   Benefícios <span className="italic text-accent font-normal">exclusivos</span> <br className="hidden md:block" /> para você
                 </h2>
               </header>
@@ -159,8 +159,8 @@ const Home = () => {
                         <div className="w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-background shadow-sm mt-1.5" />
                       </div>
                       <div className="flex flex-col">
-                        <h3 className="text-foreground font-semibold text-lg leading-snug">{b.title}</h3>
-                        <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-1">{b.desc}</p>
+                        <h3 className="text-foreground font-semibold text-base leading-snug">{b.title}</h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed mt-1">{b.desc}</p>
                       </div>
                     </motion.li>
                   ))}
