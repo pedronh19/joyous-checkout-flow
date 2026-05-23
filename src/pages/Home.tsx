@@ -120,46 +120,51 @@ const Home = () => {
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
             {/* Product visual */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-6 relative h-full"
+              className="relative flex justify-center items-center"
             >
-              <div className="relative w-full h-full aspect-square lg:aspect-auto flex items-center justify-center">
+              <div className="absolute w-64 h-64 bg-accent/10 rounded-full blur-3xl" />
+              <div className="relative z-10 w-full max-w-[320px] aspect-[4/5]">
                 <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
               </div>
             </motion.div>
 
             {/* Content */}
-            <div className="lg:col-span-6 flex flex-col">
-              <div className="mb-10 md:mb-12">
-                <h2 className="text-foreground text-3xl lg:text-4xl xl:text-5xl font-serif font-bold leading-tight">
-                  Benefícios <span className="text-accent italic font-normal">exclusivos</span> <br />para você
+            <div className="flex flex-col">
+              <header className="mb-10">
+                <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
+                  Benefícios <span className="italic text-accent font-normal">exclusivos</span> <br className="hidden md:block" /> para você
                 </h2>
-              </div>
+              </header>
 
-              <div className="space-y-8 relative">
-                <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-accent/30 to-transparent" />
-                {benefits.map((b, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 }}
-                    className="pl-10 relative group"
-                  >
-                    <div className="absolute left-0 top-1.5 w-[22px] h-[22px] rounded-full border border-accent bg-background flex items-center justify-center transition-colors group-hover:bg-accent">
-                      <div className="w-1.5 h-1.5 rounded-full bg-accent group-hover:bg-background" />
-                    </div>
-                    <h3 className="text-foreground text-lg md:text-xl font-serif font-bold mb-2">{b.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm lg:text-base max-w-xl">{b.desc}</p>
-                  </motion.div>
-                ))}
+              <div className="relative">
+                <div className="absolute left-[7px] top-2 bottom-2 w-px bg-accent/30" />
+                <ul className="space-y-8 relative">
+                  {benefits.map((b, i) => (
+                    <motion.li
+                      key={i}
+                      initial={{ opacity: 0, x: 20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.08 }}
+                      className="flex gap-6"
+                    >
+                      <div className="relative z-10 flex-shrink-0">
+                        <div className="w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-background shadow-sm mt-1.5" />
+                      </div>
+                      <div className="flex flex-col">
+                        <h3 className="text-foreground font-semibold text-lg leading-snug">{b.title}</h3>
+                        <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-1">{b.desc}</p>
+                      </div>
+                    </motion.li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
