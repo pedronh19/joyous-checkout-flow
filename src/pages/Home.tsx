@@ -208,29 +208,30 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Safety */}
-      <section className="py-24 bg-background relative overflow-hidden">
+      {/* Safety — floating cards */}
+      <section className="py-24 md:py-32 bg-card relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="lg:col-span-5"
+              className="lg:col-span-5 space-y-6"
             >
-              <span className="inline-block text-xs font-bold tracking-[0.2em] text-accent uppercase mb-4">
+              <span className="block text-accent font-semibold tracking-[0.2em] text-xs uppercase">
                 Compromisso
               </span>
-              <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-[1.1] mb-5">
-                Segurança e <span className="text-gradient-gold">eficácia</span>
+              <h2 className="text-foreground text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1]">
+                Segurança e <br />
+                <span className="text-accent italic font-normal">eficácia</span>
               </h2>
-              <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
+              <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-md font-light">
                 Nosso compromisso é oferecer um produto seguro e eficaz para toda a família, com qualidade comprovada e ingredientes selecionados.
               </p>
             </motion.div>
 
-            <div className="lg:col-span-7 space-y-3">
+            <div className="lg:col-span-7 space-y-4">
               {[
                 { num: "01", title: "Fórmula segura", text: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
                 { num: "02", title: "Ingredientes naturais", text: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
@@ -238,18 +239,18 @@ const Home = () => {
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="group flex items-baseline gap-6 p-5 rounded-2xl border border-border/60 hover:border-accent/40 hover:bg-card transition-all"
+                  className="group bg-background border border-border/60 p-7 md:p-8 rounded-2xl shadow-[0_4px_20px_-10px_hsl(var(--primary)/0.08)] transition-all duration-300 hover:shadow-[0_20px_40px_-15px_hsl(var(--primary)/0.15)] hover:-translate-y-1 flex gap-6 md:gap-8 items-start"
                 >
-                  <span className="text-2xl font-serif text-accent/60 group-hover:text-accent transition-colors">
+                  <span className="text-4xl font-serif text-accent/40 font-bold leading-none shrink-0">
                     {item.num}
                   </span>
-                  <div className="flex-1 border-l border-border/60 pl-6">
-                    <h3 className="font-bold text-foreground text-lg mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                  <div className="space-y-2">
+                    <h3 className="text-lg md:text-xl font-bold text-foreground font-serif">{item.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{item.text}</p>
                   </div>
                 </motion.div>
               ))}
