@@ -22,13 +22,21 @@ const Footer = ({ onBuyClick }: FooterProps) => {
               <p className="text-base md:text-lg text-slate-300 leading-relaxed max-w-md font-light">
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
-              <div className="flex gap-4">
+              <svg width="0" height="0" className="absolute">
+                <defs>
+                  <linearGradient id="footer-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(35 95% 55%)" />
+                    <stop offset="100%" stopColor="hsl(45 100% 65%)" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div className="flex gap-4 [&_svg:not(.absolute_*)]:[stroke:url(#footer-gold-grad)]">
                 <a
                   href="https://www.instagram.com/piocepse/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="p-3 rounded-full border border-accent/30 text-accent hover:border-accent hover:bg-accent/10 transition-all"
+                  className="p-3 rounded-full border border-accent/30 hover:border-accent hover:bg-accent/10 transition-all"
                 >
                   <Instagram className="w-5 h-5" />
                 </a>
@@ -37,14 +45,14 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="p-3 rounded-full border border-accent/30 text-accent hover:border-accent hover:bg-accent/10 transition-all"
+                  className="p-3 rounded-full border border-accent/30 hover:border-accent hover:bg-accent/10 transition-all"
                 >
                   <Phone className="w-5 h-5" />
                 </a>
                 <a
                   href="mailto:contato@piocepse.com.br"
                   aria-label="E-mail"
-                  className="p-3 rounded-full border border-accent/30 text-accent hover:border-accent hover:bg-accent/10 transition-all"
+                  className="p-3 rounded-full border border-accent/30 hover:border-accent hover:bg-accent/10 transition-all"
                 >
                   <Mail className="w-5 h-5" />
                 </a>
