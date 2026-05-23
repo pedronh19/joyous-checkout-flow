@@ -127,7 +127,7 @@ const Home = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-5 relative"
+              className="lg:col-span-6 relative"
             >
               <div className="relative flex justify-center items-center h-full">
                 <div className="absolute inset-0 bg-primary/5 rounded-[60px] rotate-6 scale-105 -z-10" />
