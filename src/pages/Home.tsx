@@ -142,7 +142,6 @@ const Home = () => {
                   Benefícios <span className="italic text-accent font-normal">exclusivos</span> <br className="hidden md:block" /> para você
                 </h2>
               </header>
-              </header>
 
               <div className="relative">
                 <div className="absolute left-[7px] top-2 bottom-2 w-px bg-accent/30" />
