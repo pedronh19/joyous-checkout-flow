@@ -129,8 +129,8 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="relative flex justify-center items-center"
             >
-              <div className="absolute w-[420px] h-[420px] bg-accent/10 rounded-full blur-3xl" />
-              <div className="relative z-10 w-full max-w-[520px] aspect-[4/5]">
+              <div className="absolute w-[560px] h-[560px] bg-accent/10 rounded-full blur-3xl" />
+              <div className="relative z-10 w-full max-w-[720px] aspect-[4/5]">
                 <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
               </div>
             </motion.div>
