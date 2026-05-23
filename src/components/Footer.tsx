@@ -11,7 +11,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col lg:flex-row">
           {/* CTA / Brand Panel */}
-          <div className="lg:w-2/5 p-8 md:p-16 lg:p-20 border-b lg:border-b-0 lg:border-r border-[#D4A574]/10">
+          <div className="lg:w-2/5 p-8 md:p-16 lg:p-20">
 
             <div className="space-y-8">
               <Link to="/" className="block">
