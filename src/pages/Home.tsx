@@ -137,10 +137,11 @@ const Home = () => {
 
             {/* Content */}
             <div className="flex flex-col">
-              <header className="mb-10">
-                <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
+              <header className="mb-8">
+                <h2 className="font-serif text-3xl md:text-4xl text-foreground leading-tight">
                   Benefícios <span className="italic text-accent font-normal">exclusivos</span> <br className="hidden md:block" /> para você
                 </h2>
+              </header>
               </header>
 
               <div className="relative">
