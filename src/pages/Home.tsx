@@ -120,7 +120,7 @@ const Home = () => {
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
             {/* Product visual */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -129,10 +129,10 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative flex justify-center items-center">
+              <div className="relative flex justify-center items-center h-full">
                 <div className="absolute inset-0 bg-primary/5 rounded-[60px] rotate-6 scale-105 -z-10" />
                 <div className="absolute inset-0 border border-accent/15 rounded-[60px] -rotate-3 -z-10" />
-                <div className="bg-card p-8 lg:p-12 rounded-[48px] shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.15)] relative overflow-hidden w-full aspect-[4/5] flex items-center justify-center">
+                <div className="bg-card p-8 lg:p-12 rounded-[48px] shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.15)] relative overflow-hidden w-full h-full min-h-[400px] flex items-center justify-center">
                   <div className="absolute inset-0 bg-gradient-to-br from-background via-transparent to-card opacity-50 pointer-events-none" />
                   <div className="relative z-10 w-full h-full">
                     <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
@@ -147,13 +147,7 @@ const Home = () => {
             {/* Content */}
             <div className="lg:col-span-7 flex flex-col">
               <div className="mb-10 md:mb-12">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="h-px w-10 bg-accent" />
-                  <span className="text-accent font-medium tracking-[0.25em] uppercase text-[11px]">
-                    Tratamento Avançado
-                  </span>
-                </div>
-                <h2 className="text-foreground text-4xl lg:text-5xl font-serif font-bold leading-tight">
+                <h2 className="text-foreground text-3xl lg:text-4xl xl:text-5xl font-serif font-bold leading-tight whitespace-nowrap">
                   Benefícios <span className="text-accent italic font-normal">exclusivos</span> para você
                 </h2>
               </div>
