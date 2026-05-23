@@ -42,11 +42,11 @@ import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, M
 import productHero from "@/assets/product-hero.png";
 
 const benefits = [
-  { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural da azadiractina presente no extrato de Neem, interrompendo o ciclo reprodutivo dos parasitas." },
-  { icon: Sparkles, title: "Caspa", desc: "Combate a descamação do couro cabeludo, reduzindo a caspa desde as primeiras lavagens e devolvendo a saúde capilar." },
-  { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade excessiva do couro cabeludo, promovendo uma limpeza profunda sem ressecar os fios." },
-  { icon: Shield, title: "Seborreia", desc: "Auxilia no tratamento da dermatite seborreica, aliviando a coceira e a irritação com ingredientes suaves e eficazes." },
-  { icon: Leaf, title: "Composição Natural", desc: "Formulado com extrato de Neem, livre de parabenos agressivos, seguro para toda a família incluindo crianças." },
+  { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
+  { icon: Sparkles, title: "Caspa", desc: "Reduz a descamação desde as primeiras lavagens." },
+  { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade sem ressecar os fios." },
+  { icon: Shield, title: "Seborreia", desc: "Alivia a coceira e irritação da dermatite seborreica." },
+  { icon: Leaf, title: "Composição Natural", desc: "Fórmula com Neem, segura para toda a família." },
 ];
 
 const steps = [
@@ -120,7 +120,7 @@ const Home = () => {
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
             {/* Product visual */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -129,10 +129,10 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative flex justify-center items-center">
+              <div className="relative flex justify-center items-center h-full">
                 <div className="absolute inset-0 bg-primary/5 rounded-[60px] rotate-6 scale-105 -z-10" />
                 <div className="absolute inset-0 border border-accent/15 rounded-[60px] -rotate-3 -z-10" />
-                <div className="bg-card p-8 lg:p-12 rounded-[48px] shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.15)] relative overflow-hidden w-full aspect-[4/5] flex items-center justify-center">
+                <div className="bg-card p-8 lg:p-12 rounded-[48px] shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.15)] relative overflow-hidden w-full h-full min-h-[400px] flex items-center justify-center">
                   <div className="absolute inset-0 bg-gradient-to-br from-background via-transparent to-card opacity-50 pointer-events-none" />
                   <div className="relative z-10 w-full h-full">
                     <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
@@ -147,13 +147,7 @@ const Home = () => {
             {/* Content */}
             <div className="lg:col-span-7 flex flex-col">
               <div className="mb-10 md:mb-12">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="h-px w-10 bg-accent" />
-                  <span className="text-accent font-medium tracking-[0.25em] uppercase text-[11px]">
-                    Tratamento Avançado
-                  </span>
-                </div>
-                <h2 className="text-foreground text-4xl lg:text-5xl font-serif font-bold leading-tight">
+                <h2 className="text-foreground text-3xl lg:text-4xl xl:text-5xl font-serif font-bold leading-tight whitespace-nowrap">
                   Benefícios <span className="text-accent italic font-normal">exclusivos</span> para você
                 </h2>
               </div>
