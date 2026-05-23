@@ -117,7 +117,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </div>
 
           {/* Copyright bar */}
-          <div className="bg-primary-foreground/5 border-t border-primary-foreground/5 px-8 md:px-16 py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs tracking-wide text-primary-foreground/50 uppercase font-medium">
+          <div className="border-t border-primary-foreground/10 py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs tracking-wide text-primary-foreground/50 uppercase font-medium">
             <p className="flex items-center gap-1.5">
               © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3 h-3 text-accent fill-accent" /> no Brasil
             </p>
