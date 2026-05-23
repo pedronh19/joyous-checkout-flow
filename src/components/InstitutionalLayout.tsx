@@ -17,7 +17,7 @@ const navLinks = [
 
 const InstitutionalLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navigate = useNavigate();
+  
   const location = useLocation();
 
   return (
