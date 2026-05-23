@@ -145,7 +145,7 @@ const Home = () => {
             </motion.div>
 
             {/* Content */}
-            <div className="lg:col-span-7 flex flex-col">
+            <div className="lg:col-span-6 flex flex-col">
               <div className="mb-10 md:mb-12">
                 <h2 className="text-foreground text-3xl lg:text-4xl xl:text-5xl font-serif font-bold leading-tight">
                   Benefícios <span className="text-accent italic font-normal">exclusivos</span> <br />para você
