@@ -22,18 +22,19 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   const handleLeave = () => { x.set(0); y.set(0); };
 
   return (
-    <div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      style={{ perspective: 1200 }}
-      className="w-full h-full"
-    >
+    <div className="relative w-full h-full" style={{ perspective: 1200 }}>
+      {/* Enlarged invisible hit area to expand the tilt detection radius */}
+      <div
+        ref={ref}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        className="absolute -inset-40 z-20"
+      />
       <motion.img
         src={src}
         alt={alt}
         style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
-        className="w-full h-full object-contain drop-shadow-2xl will-change-transform"
+        className="relative w-full h-full object-contain drop-shadow-2xl will-change-transform pointer-events-none"
       />
     </div>
   );
@@ -145,9 +146,9 @@ const Home = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className={`relative ${i === 1 ? "lg:translate-x-8" : ""}`}
+                  className={`relative group ${i === 1 ? "lg:translate-x-8" : ""}`}
                 >
-                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2">{b.title}</h3>
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
                 </motion.div>
               ))}
@@ -194,9 +195,9 @@ const Home = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className={`relative ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                  className={`relative group ${i === 0 ? "lg:-translate-x-8" : ""}`}
                 >
-                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2">{b.title}</h3>
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
                 </motion.div>
               ))}
