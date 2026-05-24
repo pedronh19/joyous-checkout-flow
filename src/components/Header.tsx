@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ShoppingBag, ShoppingCart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-piocepse.png";
 
 const navLinks = [
-  { label: "Início", href: "#inicio" },
+  { label: "Início", href: "/", external: true },
   { label: "Benefícios", href: "#beneficios" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -17,6 +18,7 @@ interface HeaderProps {
 const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,8 +26,13 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (href: string) => {
+  const handleClick = (href: string, external?: boolean) => {
     setMobileOpen(false);
+    if (external) {
+      navigate(href);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const el = document.querySelector(href);
     el?.scrollIntoView({ behavior: "smooth" });
   };
@@ -51,7 +58,7 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
           {navLinks.map((link) => (
             <button
               key={link.href}
-              onClick={() => handleClick(link.href)}
+              onClick={() => handleClick(link.href, link.external)}
               className={`text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 ${
                 scrolled
                   ? "text-foreground/70 hover:text-primary"
@@ -115,7 +122,7 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
               {navLinks.map((link) => (
                 <button
                   key={link.href}
-                  onClick={() => handleClick(link.href)}
+                  onClick={() => handleClick(link.href, link.external)}
                   className="text-foreground/80 hover:text-primary font-bold text-lg uppercase tracking-wide"
                 >
                   {link.label}
