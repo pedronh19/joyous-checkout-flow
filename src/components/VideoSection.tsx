@@ -47,22 +47,23 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
                   className="absolute inset-0 w-full h-full object-cover bg-black"
                 />
               ) : (
-
-
-                <div className="absolute inset-0 flex items-center justify-center">
+                <>
                   <img
-                    src={productImage}
-                    alt="Piocepse"
-                    className="w-48 opacity-40 absolute"
+                    src="/videos/comercial-piocepse-thumb.jpg"
+                    alt="Prévia do comercial Piocepse"
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 relative z-10"
-                  >
-                    <Play className="w-8 h-8 text-accent-foreground fill-accent-foreground ml-1" />
-                  </motion.div>
-                </div>
+                  <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <motion.div
+                      whileHover={{ scale: 1.1 }}
+                      className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 relative z-10"
+                    >
+                      <Play className="w-8 h-8 text-accent-foreground fill-accent-foreground ml-1" />
+                    </motion.div>
+                  </div>
+                </>
               )}
+
             </div>
 
           </motion.div>
