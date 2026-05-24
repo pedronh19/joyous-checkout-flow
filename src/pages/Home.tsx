@@ -319,7 +319,7 @@ const Home = () => {
                       loading="lazy"
                       width={1024}
                       height={1024}
-                      className="absolute inset-0 w-full h-full object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-contain object-bottom transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                 </motion.div>
