@@ -162,7 +162,7 @@ const Home = () => {
       </section>
 
       {/* Benefits — radial layout with shampoo at center */}
-      <section className="py-16 md:py-24 bg-background relative overflow-hidden">
+      <section className="pt-6 pb-16 md:pt-10 md:pb-24 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
@@ -172,7 +172,7 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16 md:mb-20"
+            className="text-center mb-10 md:mb-14"
           >
             <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
               Benefícios <span className="italic text-accent font-normal">exclusivos</span> para você
