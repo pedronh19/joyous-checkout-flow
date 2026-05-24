@@ -333,13 +333,15 @@ const Home = () => {
 
 
       {/* Safety — mirrors "Como funciona" layout */}
-      <section className="py-24 bg-background">
+      {/* Safety — mirrors "Como funciona" layout */}
+      <section className="py-16 md:py-20 bg-background" aria-label="Segurança e eficácia">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10 md:mb-14">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
-            <p className="text-muted-foreground max-w-xl mx-auto text-lg">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-4" />
+            <p className="text-muted-foreground max-w-xl mx-auto text-base md:text-lg">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
               { num: "01", title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
               { num: "02", title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
@@ -353,24 +355,23 @@ const Home = () => {
                 transition={{ delay: i * 0.15 }}
                 className="text-center"
               >
-                <span className="text-6xl font-black text-gradient-gold block mb-3">{s.num}</span>
-                <h3 className="font-semibold text-foreground mb-2 text-lg">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+                <span className="text-5xl md:text-6xl font-serif text-gradient-gold block mb-3">{s.num}</span>
+                <h3 className="font-serif text-lg md:text-xl text-foreground mb-2">{s.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-
-
       {/* Testimonials preview */}
-      <section className="py-24 bg-card">
+      <section className="py-16 md:py-20 bg-card" aria-label="Depoimentos">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">O que dizem nossos clientes</h2>
+          <div className="text-center mb-10 md:mb-14">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">O que dizem nossos <span className="italic text-accent font-normal">clientes</span></h2>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}
@@ -378,14 +379,14 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-background rounded-xl border border-border p-6 hover:shadow-xl hover:border-primary/30 transition-all"
+                className="bg-background rounded-xl border border-border p-6 hover:shadow-xl hover:border-accent/30 transition-all"
               >
-                <div className="flex gap-0.5 mb-3">
+                <div className="flex gap-0.5 mb-3" aria-label={`${t.rating} estrelas`}>
                   {Array.from({ length: t.rating }).map((_, j) => (
                     <Star key={j} className="w-4 h-4 text-accent fill-accent" />
                   ))}
                 </div>
-                <p className="text-sm text-muted-foreground mb-4 italic">"{t.text}"</p>
+                <p className="text-sm text-muted-foreground mb-4 italic leading-relaxed">"{t.text}"</p>
                 <p className="text-sm font-semibold text-foreground">{t.name}</p>
                 <p className="text-xs text-muted-foreground">{t.source}</p>
               </motion.div>
@@ -396,7 +397,7 @@ const Home = () => {
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-foreground border border-border hover:border-primary/40 hover:bg-primary/5 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-foreground border border-border hover:border-accent/40 hover:bg-accent/5 transition-all"
               >
                 Ver todos os depoimentos <ArrowRight className="w-4 h-4" />
               </motion.button>
@@ -404,6 +405,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
 
       {/* Final CTA - Pronto para resolver seu problema? (mesmo da página de produto) */}
       <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
