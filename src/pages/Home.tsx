@@ -195,9 +195,9 @@ const Home = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className={`relative ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                  className={`relative group ${i === 0 ? "lg:-translate-x-8" : ""}`}
                 >
-                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2">{b.title}</h3>
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
                 </motion.div>
               ))}
