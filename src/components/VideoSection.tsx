@@ -36,14 +36,18 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
               className="relative rounded-3xl overflow-hidden aspect-video bg-primary/20 border border-primary-foreground/10 group cursor-pointer"
             >
               {isPlaying ? (
-                <iframe
-                  src="https://www.youtube.com/embed/hDb5wWW97qU?autoplay=1&rel=0&modestbranding=1"
-                  title="Vídeo Piocepse"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 w-full h-full"
-                />
+                <>
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/hDb5wWW97qU?autoplay=1&controls=0&rel=0&modestbranding=1&showinfo=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1"
+                    title="Vídeo Piocepse"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    className="absolute inset-0 w-full h-full pointer-events-none"
+                  />
+                  {/* Overlay to block any click-through to YouTube (title, logo, etc.) */}
+                  <div className="absolute inset-0 z-10" aria-hidden="true" />
+                </>
               ) : (
+
                 <div className="absolute inset-0 flex items-center justify-center">
                   <img
                     src={productImage}
