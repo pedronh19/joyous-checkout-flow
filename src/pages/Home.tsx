@@ -183,7 +183,7 @@ const Home = () => {
               {/* Soft glow */}
               <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
 
-              {/* Shampoo */}
+              {/* Shampoo 360° */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -191,7 +191,7 @@ const Home = () => {
                 transition={{ duration: 0.7 }}
                 className="relative z-10 w-full h-full"
               >
-                <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
+                <Bottle360 />
               </motion.div>
             </div>
 
