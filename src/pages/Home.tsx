@@ -199,74 +199,36 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Safety — editorial magazine layout */}
-      <section className="py-24 md:py-32 bg-card relative overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-        <div className="container mx-auto px-4 sm:px-6 md:px-12">
-          <div className="max-w-7xl mx-auto">
-            {/* Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-col md:flex-row md:items-end justify-between border-b border-border pb-12 mb-24 gap-8"
-            >
-              <div className="max-w-2xl">
-                <p className="uppercase tracking-[0.3em] text-[10px] font-semibold text-muted-foreground mb-6">
-                  Compromisso com a saúde
-                </p>
-                <h2 className="text-5xl md:text-7xl lg:text-8xl font-serif text-foreground leading-[0.9]">
-                  Segurança e <br />
-                  <span className="italic text-accent font-normal">eficácia</span>
-                </h2>
-              </div>
-              <div className="max-w-xs">
-                <p className="text-muted-foreground text-sm leading-relaxed font-light">
-                  Nosso compromisso é oferecer um produto seguro e eficaz para toda a família, com qualidade comprovada e ingredientes selecionados.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Editorial flow */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-20 md:gap-8 lg:gap-16">
-              {[
-                { num: "01", title: "Fórmula segura", text: "Adequada para crianças e adultos, desenvolvida para não agredir o couro cabeludo sensível, garantindo cuidado integral." },
-                { num: "02", title: "Ingredientes naturais", text: "Utilizamos Extrato de Neem de alta pureza, mantendo a fórmula livre de parabenos e componentes químicos agressivos." },
-                { num: "03", title: "Aprovado por todos", text: "Testado rigorosamente e validado por milhares de famílias brasileiras que confiam no resultado real da nossa linha." },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.12 }}
-                  className={`relative group ${i === 1 ? "md:mt-24" : ""} ${i === 2 ? "md:mt-48" : ""}`}
-                >
-                  <div className="absolute -top-20 left-0 pointer-events-none">
-                    <span className="text-[10rem] font-serif font-black text-accent/10 select-none transition-colors duration-500 group-hover:text-accent/20 leading-none">
-                      {item.num}
-                    </span>
-                  </div>
-                  <div className="relative pt-12 border-t border-foreground/10 group-hover:border-accent transition-colors duration-500">
-                    <h3 className="text-2xl font-serif font-bold text-foreground mb-6 uppercase tracking-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed text-base font-light">
-                      {item.text}
-                    </p>
-                    <div className="mt-8 h-1 w-0 bg-accent group-hover:w-12 transition-all duration-500" />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Bottom accent */}
-            <div className="mt-32 flex justify-center">
-              <div className="w-px h-24 bg-gradient-to-b from-border to-transparent" />
-            </div>
+      {/* Safety — mirrors "Como funciona" layout */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-lg">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {[
+              { num: "01", title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
+              { num: "02", title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
+              { num: "03", title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
+            ].map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15 }}
+                className="text-center"
+              >
+                <span className="text-6xl font-black text-gradient-gold block mb-3">{s.num}</span>
+                <h3 className="font-semibold text-foreground mb-2 text-lg">{s.title}</h3>
+                <p className="text-sm text-muted-foreground">{s.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
+
 
 
       {/* Testimonials preview */}
