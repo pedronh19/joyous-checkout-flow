@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ShoppingBag, ShoppingCart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-piocepse.png";
 
 const navLinks = [
-  { label: "Início", href: "#inicio" },
+  { label: "Início", href: "/", external: true },
   { label: "Benefícios", href: "#beneficios" },
   { label: "FAQ", href: "#faq" },
 ];
