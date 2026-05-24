@@ -154,7 +154,7 @@ const Home = () => {
             </div>
 
             {/* Center — shampoo with SVG connectors */}
-            <div className="relative flex-shrink-0 w-96 h-[640px] flex items-center justify-center order-1 lg:order-2">
+            <div className="relative flex-shrink-0 w-[480px] h-[780px] flex items-center justify-center order-1 lg:order-2">
               {/* SVG Connecting Lines */}
               <svg
                 className="absolute inset-0 w-full h-full hidden lg:block overflow-visible pointer-events-none"
@@ -162,12 +162,12 @@ const Home = () => {
                 aria-hidden="true"
               >
                 {/* Left connections (3) */}
-                <path d="M -40 140 Q 50 140 145 255" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M 15 320 Q 80 320 160 320" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M -40 500 Q 50 500 145 385" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M -50 170 Q 60 170 180 310" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 20 390 Q 100 390 200 390" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M -50 610 Q 60 610 180 470" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
                 {/* Right connections (2) */}
-                <path d="M 425 230 Q 330 230 240 295" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M 425 410 Q 330 410 240 345" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 530 280 Q 410 280 300 360" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 530 500 Q 410 500 300 420" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
               </svg>
 
               {/* Soft glow */}
