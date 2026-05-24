@@ -48,9 +48,9 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 flex items-center justify-between h-32">
+      <div className="container mx-auto px-4 flex items-center justify-between h-24">
         <button onClick={() => document.querySelector("#inicio")?.scrollIntoView({ behavior: "smooth" })} className="cursor-pointer">
-          <img src={logo} alt="Piocepse" className="h-36 md:h-48 lg:h-64" />
+          <img src={logo} alt="Piocepse" className="h-28 md:h-36 lg:h-48" />
         </button>
 
         {/* Desktop nav */}
