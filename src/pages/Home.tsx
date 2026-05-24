@@ -41,7 +41,7 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
 };
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
 import productHero from "@/assets/product-hero.png";
-import Bottle360 from "@/components/Bottle360";
+import bottleFront from "@/assets/bottle-front.png";
 
 const benefits = [
   { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
@@ -184,7 +184,7 @@ const Home = () => {
               {/* Soft glow */}
               <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
 
-              {/* Shampoo 360° */}
+              {/* Shampoo — tilt follows mouse */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -192,7 +192,7 @@ const Home = () => {
                 transition={{ duration: 0.7 }}
                 className="relative z-10 w-full h-full"
               >
-                <Bottle360 />
+                <TiltImage src={bottleFront} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
               </motion.div>
             </div>
 
