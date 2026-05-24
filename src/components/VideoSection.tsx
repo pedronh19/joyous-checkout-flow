@@ -9,6 +9,8 @@ interface VideoSectionProps {
 }
 
 const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
       <div className="absolute inset-0 overflow-hidden">
