@@ -269,11 +269,11 @@ const Home = () => {
 
 
       {/* How it works — editorial layered canvas */}
-      <section className="py-24 md:py-28 bg-card">
+      <section className="py-12 md:py-16 bg-card">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-20 md:mb-24">
+            <div className="text-center mb-10 md:mb-12">
               <h2 className="text-4xl md:text-5xl font-serif font-semibold text-foreground tracking-tight mb-4">
                 Como funciona<span className="text-accent font-light opacity-80">?</span>
               </h2>
