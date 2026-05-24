@@ -186,7 +186,7 @@ const Home = () => {
             </div>
 
             {/* Right Side — 2 benefits */}
-            <div className="flex-1 flex flex-col gap-16 lg:gap-24 z-10 w-full order-3">
+            <div className="flex-1 flex flex-col gap-16 lg:gap-24 z-10 w-full lg:pl-16 order-3">
               {benefits.slice(3).map((b, i) => (
                 <motion.div
                   key={b.title}
