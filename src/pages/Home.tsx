@@ -332,37 +332,42 @@ const Home = () => {
 
 
 
-      {/* Safety — mirrors "Como funciona" layout */}
-      {/* Safety — mirrors "Como funciona" layout */}
-      <section className="py-16 md:py-20 bg-background" aria-label="Segurança e eficácia">
+      {/* Safety — concise feature list */}
+      <section className="py-10 md:py-14 bg-background" aria-label="Segurança e eficácia">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-10 md:mb-14">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
-            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-4" />
-            <p className="text-muted-foreground max-w-xl mx-auto text-base md:text-lg">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
+          <div className="text-center mb-8 md:mb-10">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-3">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-3" />
+            <p className="text-muted-foreground max-w-xl mx-auto text-base">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
           </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
-              { num: "01", title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
-              { num: "02", title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
-              { num: "03", title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
-            ].map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="text-center"
-              >
-                <span className="text-5xl md:text-6xl font-serif text-gradient-gold block mb-3">{s.num}</span>
-                <h3 className="font-serif text-lg md:text-xl text-foreground mb-2">{s.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-              </motion.div>
-            ))}
+              { icon: Shield, title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
+              { icon: Leaf, title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
+              { icon: CheckCircle, title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
+            ].map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12 }}
+                  className="text-center"
+                >
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent mb-3">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-serif text-lg md:text-xl text-foreground mb-1.5">{s.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
+
 
       {/* Testimonials preview */}
       <section className="py-16 md:py-20 bg-card" aria-label="Depoimentos">
