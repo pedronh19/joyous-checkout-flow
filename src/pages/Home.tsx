@@ -164,13 +164,12 @@ const Home = () => {
                 style={{ zIndex: 0 }}
                 aria-hidden="true"
               >
-                {/* Left titles (3) — end at x=0 next to the title */}
-                <path d="M 200 360 Q 100 240 0 130" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
-                <path d="M 190 390 Q 95 390 0 390" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
-                <path d="M 200 420 Q 100 540 0 650" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
-                {/* Right titles (2) — end at x=480 next to the title */}
-                <path d="M 280 360 Q 380 300 480 260" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
-                <path d="M 280 420 Q 380 480 480 520" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
+                {/* Solid lines from inside shampoo to in front of each title */}
+                <line x1="240" y1="390" x2="0" y2="100" stroke="hsl(var(--accent))" strokeWidth="1.5" opacity="0.55" />
+                <line x1="240" y1="390" x2="0" y2="330" stroke="hsl(var(--accent))" strokeWidth="1.5" opacity="0.55" />
+                <line x1="240" y1="390" x2="0" y2="560" stroke="hsl(var(--accent))" strokeWidth="1.5" opacity="0.55" />
+                <line x1="240" y1="390" x2="480" y2="190" stroke="hsl(var(--accent))" strokeWidth="1.5" opacity="0.55" />
+                <line x1="240" y1="390" x2="480" y2="490" stroke="hsl(var(--accent))" strokeWidth="1.5" opacity="0.55" />
               </svg>
 
               {/* Soft glow */}
