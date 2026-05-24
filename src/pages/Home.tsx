@@ -244,9 +244,9 @@ const Home = () => {
             </div>
 
             {/* Right Side — 2 benefits */}
-            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:pl-4 order-3">
+            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:pl-4 order-3">
               {benefits.slice(3).map((b, i) => {
-                const tops = ["lg:top-[192px]", "lg:top-[552px]"];
+                const tops = ["lg:top-[150px]", "lg:top-[440px]"];
                 return (
                   <motion.div
                     key={b.title}
