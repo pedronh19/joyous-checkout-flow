@@ -175,7 +175,7 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-10 md:mb-14"
+            className="text-center mb-6 md:mb-8"
           >
             <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
               Benefícios <span className="italic text-accent font-normal">exclusivos</span> para você
