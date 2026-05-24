@@ -24,10 +24,11 @@ const InstitutionalLayout = () => {
     <div className="min-h-screen flex flex-col bg-background">
       {/* Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="container mx-auto px-4 h-32 md:h-40 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <img src={logo} alt="Piocepse" className="h-28 md:h-36 w-auto" />
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2 shrink-0">
+            <img src={logo} alt="Piocepse" className="h-24 md:h-32 w-auto max-w-none" />
           </Link>
+
 
 
 
@@ -109,7 +110,7 @@ const InstitutionalLayout = () => {
       </header>
 
       {/* Page content */}
-      <main className="flex-1 pt-32 md:pt-40">
+      <main className="flex-1 pt-16">
         <Outlet />
       </main>
 
