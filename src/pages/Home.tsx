@@ -216,11 +216,11 @@ const Home = () => {
                   {/* Card */}
                   <div className="flex-grow md:ml-12 w-full">
                     <div className="relative p-1">
-                      <div className="bg-background rounded-2xl p-8 md:p-10 shadow-sm border border-border hover:shadow-xl hover:shadow-accent/5 transition-all duration-500">
-                        <h3 className="text-2xl font-serif font-bold text-foreground mb-4">
+                      <div className="bg-background rounded-2xl p-5 md:p-6 shadow-sm border border-border hover:shadow-xl hover:shadow-accent/5 transition-all duration-500">
+                        <h3 className="text-lg md:text-xl font-serif font-bold text-foreground mb-2">
                           {s.title}
                         </h3>
-                        <p className="text-muted-foreground leading-relaxed font-light text-base md:text-lg">
+                        <p className="text-muted-foreground leading-relaxed font-light text-sm md:text-base">
                           {s.desc}
                         </p>
                       </div>
