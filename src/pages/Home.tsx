@@ -311,15 +311,15 @@ const Home = () => {
                     </p>
                   </div>
 
-                  {/* Image — bottom (PNG, transparent) */}
-                  <div className="relative mt-auto h-64 md:h-72 flex items-end justify-center px-6 pb-2">
+                  {/* Image — bleeds to card edges */}
+                  <div className="relative mt-auto h-64 md:h-72 overflow-hidden">
                     <img
                       src={s.img}
                       alt={`Passo ${s.num}: ${s.title}`}
                       loading="lazy"
                       width={1024}
                       height={1024}
-                      className="max-h-full w-auto object-contain transition-transform duration-700 group-hover:scale-105 drop-shadow-[0_20px_30px_hsl(var(--primary)/0.15)]"
+                      className="absolute inset-0 w-full h-full object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                 </motion.div>
