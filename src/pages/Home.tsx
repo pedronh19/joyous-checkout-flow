@@ -201,21 +201,25 @@ const Home = () => {
             </div>
 
             {/* Right Side — 2 benefits */}
-            <div className="relative flex-1 flex flex-col gap-16 lg:gap-24 z-20 w-full lg:pl-16 order-3">
-              {benefits.slice(3).map((b, i) => (
-                <motion.div
-                  key={b.title}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className={`relative group ${i === 0 ? "lg:-translate-x-8" : ""}`}
-                >
-                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
-                </motion.div>
-              ))}
+            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:pl-16 order-3">
+              {benefits.slice(3).map((b, i) => {
+                const tops = ["lg:top-[214px]", "lg:top-[534px]"];
+                return (
+                  <motion.div
+                    key={b.title}
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1, duration: 0.5 }}
+                    className={`relative lg:absolute lg:left-16 lg:right-0 group ${tops[i]} ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                  >
+                    <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
+                  </motion.div>
+                );
+              })}
             </div>
+
           </div>
         </div>
       </section>
