@@ -84,6 +84,7 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   );
 };
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
+import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import productHero from "@/assets/product-hero.png";
 import bottleFront from "@/assets/bottle-front.png";
 import step1Img from "@/assets/step-1-hand.png";
@@ -113,9 +114,9 @@ const testimonials = [
 const Home = () => {
   return (
     <>
-      {/* Hero - dark navy gradient like /vendas */}
-      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "var(--gradient-hero)" }} aria-label="Apresentação Piocepse">
-        <div className="absolute inset-0 overflow-hidden">
+      {/* Hero - container scroll animation */}
+      <section className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }} aria-label="Apresentação Piocepse">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -128,9 +129,9 @@ const Home = () => {
           />
         </div>
 
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+        <ContainerScroll
+          titleComponent={
+            <div className="px-4">
               <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-5 md:mb-6">
                 Cabelos limpos, protegidos e{" "}
                 <span className="text-gradient-gold">sem complicações</span>
@@ -159,10 +160,18 @@ const Home = () => {
                   </motion.button>
                 </Link>
               </div>
-            </motion.div>
-          </div>
-        </div>
+            </div>
+          }
+        >
+          <img
+            src={productHero}
+            alt="Shampoo Piocepse"
+            className="w-full h-full object-contain mx-auto rounded-2xl"
+            draggable={false}
+          />
+        </ContainerScroll>
       </section>
+
 
 
       {/* Benefits — radial layout with shampoo at center */}
