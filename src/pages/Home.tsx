@@ -138,7 +138,7 @@ const Home = () => {
           {/* Radial Layout */}
           <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
             {/* Left Side — 3 benefits */}
-            <div className="flex-1 flex flex-col gap-12 lg:gap-16 z-10 w-full lg:text-right lg:pr-16 order-2 lg:order-1">
+            <div className="relative flex-1 flex flex-col gap-12 lg:gap-16 z-20 w-full lg:text-right lg:pr-16 order-2 lg:order-1">
               {benefits.slice(0, 3).map((b, i) => (
                 <motion.div
                   key={b.title}
@@ -187,7 +187,7 @@ const Home = () => {
             </div>
 
             {/* Right Side — 2 benefits */}
-            <div className="flex-1 flex flex-col gap-16 lg:gap-24 z-10 w-full lg:pl-16 order-3">
+            <div className="relative flex-1 flex flex-col gap-16 lg:gap-24 z-20 w-full lg:pl-16 order-3">
               {benefits.slice(3).map((b, i) => (
                 <motion.div
                   key={b.title}
