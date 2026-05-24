@@ -189,8 +189,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Vertical Stack */}
-            <div className="space-y-16 relative">
+            <div className="space-y-6 relative">
               <div className="absolute left-8 md:left-12 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent hidden md:block" />
 
               {[
@@ -229,13 +228,6 @@ const Home = () => {
                   </div>
                 </motion.div>
               ))}
-            </div>
-
-            {/* Bottom Accent */}
-            <div className="mt-20 md:mt-24 text-center">
-              <span className="px-6 py-2 bg-background border border-border text-muted-foreground text-[10px] font-bold uppercase tracking-[0.4em] rounded-full">
-                Eficácia Comprovada
-              </span>
             </div>
           </div>
         </div>
