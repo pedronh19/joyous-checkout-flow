@@ -296,23 +296,23 @@ const Home = () => {
                   className="group relative flex flex-col rounded-3xl bg-background border border-border/60 overflow-hidden hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] hover:border-accent/40 transition-all duration-500"
                 >
                   {/* Text — top */}
-                  <div className="p-8 md:p-10 pb-4">
-                    <div className="flex items-center gap-3 mb-5">
-                      <span className="font-serif text-sm font-semibold text-accent tracking-[0.2em]">
+                  <div className="p-5 md:p-6 pb-2">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="font-serif text-xs font-semibold text-accent tracking-[0.2em]">
                         PASSO {s.num}
                       </span>
                       <div className="h-px flex-1 bg-accent/30" />
                     </div>
-                    <h3 className="font-serif text-xl md:text-2xl font-semibold text-foreground mb-3 leading-tight">
+                    <h3 className="font-serif text-base md:text-lg font-semibold text-foreground mb-2 leading-tight">
                       {s.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    <p className="text-muted-foreground leading-relaxed font-light text-xs md:text-sm">
                       {s.desc}
                     </p>
                   </div>
 
                   {/* Image — bleeds to card edges */}
-                  <div className="relative mt-auto h-64 md:h-72 overflow-hidden">
+                  <div className="relative mt-auto h-44 md:h-52 overflow-hidden">
                     <img
                       src={s.img}
                       alt={`Passo ${s.num}: ${s.title}`}
