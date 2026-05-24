@@ -179,9 +179,8 @@ const Home = () => {
           <div className="max-w-4xl mx-auto">
             {/* Header */}
             <div className="text-center mb-20 md:mb-24">
-              <h2 className="text-5xl md:text-7xl font-serif font-bold text-foreground mb-8 tracking-tight">
-                Como funciona
-                <span className="text-accent font-light opacity-80 ml-1 relative inline-block -translate-y-2">?</span>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 tracking-tight">
+                Como funciona<span className="text-accent font-light opacity-80">?</span>
               </h2>
               <div className="flex items-center justify-center gap-3">
                 <div className="w-12 h-px bg-border" />
@@ -217,11 +216,11 @@ const Home = () => {
                   {/* Card */}
                   <div className="flex-grow md:ml-12 w-full">
                     <div className="relative p-1">
-                      <div className="bg-background rounded-2xl p-8 md:p-10 shadow-sm border border-border hover:shadow-xl hover:shadow-accent/5 transition-all duration-500">
-                        <h3 className="text-2xl font-serif font-bold text-foreground mb-4">
+                      <div className="bg-background rounded-2xl p-5 md:p-6 shadow-sm border border-border hover:shadow-xl hover:shadow-accent/5 transition-all duration-500">
+                        <h3 className="text-lg md:text-xl font-serif font-bold text-foreground mb-2">
                           {s.title}
                         </h3>
-                        <p className="text-muted-foreground leading-relaxed font-light text-base md:text-lg">
+                        <p className="text-muted-foreground leading-relaxed font-light text-sm md:text-base">
                           {s.desc}
                         </p>
                       </div>
