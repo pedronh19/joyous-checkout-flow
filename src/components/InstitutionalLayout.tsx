@@ -110,7 +110,7 @@ const InstitutionalLayout = () => {
       </header>
 
       {/* Page content */}
-      <main className="flex-1 pt-32 md:pt-40">
+      <main className="flex-1 pt-16">
         <Outlet />
       </main>
 
