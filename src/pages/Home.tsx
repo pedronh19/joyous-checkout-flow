@@ -203,8 +203,8 @@ const Home = () => {
                 >
                   {/* Visual — only the round number */}
                   <div className="w-full md:w-1/2 flex justify-center">
-                    <div className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-background flex items-center justify-center shadow-xl border border-border transition-transform duration-500 group-hover:-translate-y-2">
-                      <span className="text-accent font-serif text-6xl md:text-7xl font-bold">{s.num}</span>
+                    <div className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-background flex items-center justify-center shadow-xl border border-border transition-transform duration-500 group-hover:-translate-y-2">
+                      <span className="text-accent font-serif text-4xl md:text-5xl font-bold">{s.num}</span>
                     </div>
                   </div>
 
