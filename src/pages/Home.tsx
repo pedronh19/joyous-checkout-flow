@@ -178,7 +178,7 @@ const Home = () => {
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-20 md:mb-24">
+            <div className="text-center mb-8 md:mb-10">
               <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 tracking-tight">
                 Como funciona<span className="text-accent font-light opacity-80">?</span>
               </h2>
