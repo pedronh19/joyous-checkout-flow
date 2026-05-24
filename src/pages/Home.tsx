@@ -337,34 +337,28 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-8 md:mb-10">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-3">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
-            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-3" />
-            <p className="text-muted-foreground max-w-xl mx-auto text-base">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
-              { icon: Shield, title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
-              { icon: Leaf, title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
-              { icon: CheckCircle, title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
-            ].map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.12 }}
-                  className="text-center"
-                >
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent mb-3">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="font-serif text-lg md:text-xl text-foreground mb-1.5">{s.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-                </motion.div>
-              );
-            })}
+              { title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
+              { title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
+              { title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
+            ].map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.12 }}
+                className="text-center"
+              >
+                <h3 className="font-serif text-lg md:text-xl text-foreground mb-1.5">{s.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+              </motion.div>
+            ))}
           </div>
+
         </div>
       </section>
 
