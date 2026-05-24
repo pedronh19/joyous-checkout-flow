@@ -156,19 +156,21 @@ const Home = () => {
 
             {/* Center — shampoo with SVG connectors */}
             <div className="relative flex-shrink-0 w-[480px] h-[780px] flex items-center justify-center order-1 lg:order-2">
-              {/* SVG Connecting Lines */}
+              {/* SVG Connecting Lines — point to each title */}
               <svg
                 className="absolute inset-0 w-full h-full hidden lg:block overflow-visible pointer-events-none"
+                viewBox="0 0 480 780"
+                preserveAspectRatio="none"
                 style={{ zIndex: 0 }}
                 aria-hidden="true"
               >
-                {/* Left connections (3) */}
-                <path d="M -50 170 Q 60 170 180 310" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M 20 390 Q 100 390 200 390" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M -50 610 Q 60 610 180 470" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                {/* Right connections (2) */}
-                <path d="M 530 280 Q 410 280 300 360" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M 530 500 Q 410 500 300 420" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                {/* Left titles (3) — end at x=0 next to the title */}
+                <path d="M 200 360 Q 100 240 0 130" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
+                <path d="M 190 390 Q 95 390 0 390" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
+                <path d="M 200 420 Q 100 540 0 650" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
+                {/* Right titles (2) — end at x=480 next to the title */}
+                <path d="M 280 360 Q 380 300 480 260" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
+                <path d="M 280 420 Q 380 480 480 520" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="4 4" />
               </svg>
 
               {/* Soft glow */}
