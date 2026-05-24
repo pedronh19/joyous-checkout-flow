@@ -270,19 +270,19 @@ const Home = () => {
 
 
       {/* How it works — editorial layered canvas */}
-      <section className="py-12 md:py-16 bg-card">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-5xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-10 md:mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-semibold text-foreground tracking-tight mb-4">
-                Como funciona<span className="text-accent font-light opacity-80">?</span>
+            <div className="text-center mb-10 md:mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground tracking-tight mb-4">
+                Como <span className="italic text-accent font-normal">funciona</span>?
               </h2>
-              <div className="h-px w-20 bg-accent/60 mx-auto" />
+              <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
             </div>
 
             {/* Steps — 3 cards: text on top, image on bottom */}
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-8">
               {[
                 { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
                 { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
@@ -302,17 +302,17 @@ const Home = () => {
                   </span>
 
                   {/* Text — top */}
-                  <div className="px-4 md:px-5 pt-6 md:pt-7 pb-1">
-                    <h3 className="font-serif text-sm md:text-base font-semibold text-foreground mb-1.5 leading-tight">
+                  <div className="px-5 md:px-6 pt-7 md:pt-8 pb-2">
+                    <h3 className="font-serif text-lg md:text-xl text-foreground mb-2 leading-tight">
                       {s.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed font-light text-xs">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       {s.desc}
                     </p>
                   </div>
 
                   {/* Image — bleeds to card edges */}
-                  <div className="relative mt-auto h-36 md:h-40 overflow-hidden rounded-b-2xl">
+                  <div className="relative mt-auto h-40 md:h-44 overflow-hidden rounded-b-2xl">
                     <img
                       src={s.img}
                       alt={`Passo ${s.num}: ${s.title}`}
@@ -328,6 +328,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
 
 
 
