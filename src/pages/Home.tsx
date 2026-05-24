@@ -173,52 +173,70 @@ const Home = () => {
         </div>
       </section>
 
-      {/* How it works — zigzag editorial */}
-      <section className="py-16 md:py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
+      {/* How it works — vertical editorial cards */}
+      <section className="py-20 md:py-24 bg-card">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-14 md:mb-16">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground mb-5">Como funciona</h2>
-              <div className="w-24 h-1 bg-accent mx-auto mb-5" />
-              <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto font-light">
-                Simples, prático e eficaz. Siga três passos para resultados visíveis e cabelos revitalizados.
-              </p>
+            <div className="text-center mb-20 md:mb-24">
+              <h2 className="text-5xl md:text-7xl font-serif font-bold text-foreground mb-8 tracking-tight">
+                Como funciona
+                <span className="text-accent font-light opacity-80 ml-1 relative inline-block -translate-y-2">?</span>
+              </h2>
+              <div className="flex items-center justify-center gap-3">
+                <div className="w-12 h-px bg-border" />
+                <div className="w-2 h-2 rounded-full bg-accent" />
+                <div className="w-12 h-px bg-border" />
+              </div>
             </div>
 
-            {/* Zigzag Steps */}
-            <div className="space-y-14 md:space-y-20">
+            {/* Vertical Stack */}
+            <div className="space-y-16 relative">
+              <div className="absolute left-8 md:left-12 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent hidden md:block" />
+
               {[
-                { num: "1", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente. Garanta que o produto cubra toda a extensão dos fios e couro cabeludo para uma limpeza profunda.", reverse: false },
-                { num: "2", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula exclusiva penetre profundamente. Este tempo é essencial para que os ativos naturais realizem o tratamento completo de forma eficaz.", reverse: true },
-                { num: "3", title: "Enxágue completamente", desc: "Enxágue bem com água morna e repita o processo se necessário. Sinta o frescor imediato e utilize regularmente para manter resultados impecáveis e duradouros.", reverse: false },
+                { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz." },
+                { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios." },
+                { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados para o dia a dia." },
               ].map((s, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className={`flex flex-col ${s.reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-4 md:gap-6 lg:gap-8 group`}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="group relative flex flex-col md:flex-row items-start md:items-center"
                 >
-                  {/* Visual — only the round number */}
-                  <div className="flex-shrink-0 flex justify-center">
-                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-background flex items-center justify-center shadow-xl border border-border transition-transform duration-500 group-hover:-translate-y-2">
-                      <span className="text-accent font-serif text-2xl md:text-3xl font-bold">{s.num}</span>
-                    </div>
+                  {/* Number Badge */}
+                  <div className="flex-shrink-0 w-16 md:w-24 h-16 md:h-24 flex items-center justify-center z-10 bg-card rounded-full md:border md:border-border transition-colors group-hover:border-accent mb-6 md:mb-0">
+                    <span className="text-4xl md:text-5xl font-serif font-bold text-muted-foreground/40 group-hover:text-accent transition-colors duration-500">
+                      {s.num}
+                    </span>
                   </div>
 
-                  {/* Content */}
-                  <div className={`flex-1 ${s.reverse ? "md:text-right" : ""}`}>
-                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-serif text-foreground mb-4 leading-tight">
-                      {s.title}
-                    </h3>
-                    <p className="text-muted-foreground text-base md:text-lg leading-relaxed font-light">
-                      {s.desc}
-                    </p>
+                  {/* Card */}
+                  <div className="flex-grow md:ml-12 w-full">
+                    <div className="relative p-1">
+                      <div className="bg-background rounded-2xl p-8 md:p-10 shadow-sm border border-border hover:shadow-xl hover:shadow-accent/5 transition-all duration-500">
+                        <h3 className="text-2xl font-serif font-bold text-foreground mb-4">
+                          {s.title}
+                        </h3>
+                        <p className="text-muted-foreground leading-relaxed font-light text-base md:text-lg">
+                          {s.desc}
+                        </p>
+                      </div>
+                      <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-12 bg-accent rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500" />
+                    </div>
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            {/* Bottom Accent */}
+            <div className="mt-20 md:mt-24 text-center">
+              <span className="px-6 py-2 bg-background border border-border text-muted-foreground text-[10px] font-bold uppercase tracking-[0.4em] rounded-full">
+                Eficácia Comprovada
+              </span>
             </div>
           </div>
         </div>
