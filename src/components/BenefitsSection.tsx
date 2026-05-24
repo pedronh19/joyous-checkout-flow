@@ -86,7 +86,7 @@ const benefits = [
 
 const BenefitsSection = () => {
   return (
-    <section id="beneficios" className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
+    <section id="beneficios" className="pt-16 pb-10 md:pt-24 md:pb-14 bg-background relative overflow-hidden">
       <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
       <div className="container mx-auto px-4 relative z-10">
