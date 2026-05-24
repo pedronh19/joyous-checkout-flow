@@ -138,21 +138,25 @@ const Home = () => {
           {/* Radial Layout */}
           <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
             {/* Left Side — 3 benefits */}
-            <div className="relative flex-1 flex flex-col gap-12 lg:gap-16 z-20 w-full lg:text-right lg:pr-16 order-2 lg:order-1">
-              {benefits.slice(0, 3).map((b, i) => (
-                <motion.div
-                  key={b.title}
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className={`relative group ${i === 1 ? "lg:translate-x-8" : ""}`}
-                >
-                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
-                </motion.div>
-              ))}
+            <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:text-right lg:pr-16 order-2 lg:order-1">
+              {benefits.slice(0, 3).map((b, i) => {
+                const tops = ["lg:top-[84px]", "lg:top-[374px]", "lg:top-[664px]"];
+                return (
+                  <motion.div
+                    key={b.title}
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1, duration: 0.5 }}
+                    className={`relative lg:absolute lg:right-16 lg:left-0 group ${tops[i]} ${i === 1 ? "lg:translate-x-8" : ""}`}
+                  >
+                    <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
+                  </motion.div>
+                );
+              })}
             </div>
+
 
             {/* Center — shampoo with SVG connectors */}
             <div className="relative flex-shrink-0 w-[480px] h-[780px] flex items-center justify-center order-1 lg:order-2">
