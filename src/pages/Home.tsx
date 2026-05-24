@@ -114,7 +114,7 @@ const Home = () => {
   return (
     <>
       {/* Hero - dark navy gradient like /vendas */}
-      <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "var(--gradient-hero)" }} aria-label="Apresentação Piocepse">
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
@@ -131,31 +131,31 @@ const Home = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-5 md:mb-6">
                 Cabelos limpos, protegidos e{" "}
                 <span className="text-gradient-gold">sem complicações</span>
               </h1>
-              <p className="text-lg md:text-xl text-primary-foreground/60 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+              <p className="text-base sm:text-lg md:text-xl text-primary-foreground/70 mb-8 md:mb-10 max-w-2xl mx-auto font-light leading-relaxed">
                 O Shampoo Piocepse oferece limpeza profunda auxiliando na eliminação de piolhos e lêndeas, com uma fórmula segura e eficaz à base de Extrato de Neem.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/produto">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                <Link to="/vendas" className="w-full sm:w-auto">
                   <motion.button
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
-                  >
-                    Saiba mais <ArrowRight className="w-4 h-4" />
-                  </motion.button>
-                </Link>
-                <Link to="/vendas">
-                  <motion.button
-                    whileHover={{ scale: 1.03, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/40 transition-all uppercase tracking-wide text-foreground"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/40 transition-all uppercase tracking-wide text-foreground"
                     style={{ background: "var(--gradient-gold)" }}
                   >
                     Comprar online
+                  </motion.button>
+                </Link>
+                <Link to="/produto" className="w-full sm:w-auto">
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+                  >
+                    Saiba mais <ArrowRight className="w-4 h-4" />
                   </motion.button>
                 </Link>
               </div>
@@ -163,6 +163,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
 
       {/* Benefits — radial layout with shampoo at center */}
       <section className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
@@ -269,19 +270,19 @@ const Home = () => {
 
 
       {/* How it works — editorial layered canvas */}
-      <section className="py-12 md:py-16 bg-card">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-5xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-10 md:mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-semibold text-foreground tracking-tight mb-4">
-                Como funciona<span className="text-accent font-light opacity-80">?</span>
+            <div className="text-center mb-10 md:mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground tracking-tight mb-4">
+                Como <span className="italic text-accent font-normal">funciona</span>?
               </h2>
-              <div className="h-px w-20 bg-accent/60 mx-auto" />
+              <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
             </div>
 
             {/* Steps — 3 cards: text on top, image on bottom */}
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-8">
               {[
                 { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
                 { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
@@ -301,17 +302,17 @@ const Home = () => {
                   </span>
 
                   {/* Text — top */}
-                  <div className="px-4 md:px-5 pt-6 md:pt-7 pb-1">
-                    <h3 className="font-serif text-sm md:text-base font-semibold text-foreground mb-1.5 leading-tight">
+                  <div className="px-5 md:px-6 pt-7 md:pt-8 pb-2">
+                    <h3 className="font-serif text-lg md:text-xl text-foreground mb-2 leading-tight">
                       {s.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed font-light text-xs">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       {s.desc}
                     </p>
                   </div>
 
                   {/* Image — bleeds to card edges */}
-                  <div className="relative mt-auto h-36 md:h-40 overflow-hidden rounded-b-2xl">
+                  <div className="relative mt-auto h-40 md:h-44 overflow-hidden rounded-b-2xl">
                     <img
                       src={s.img}
                       alt={`Passo ${s.num}: ${s.title}`}
@@ -330,14 +331,17 @@ const Home = () => {
 
 
 
+
       {/* Safety — mirrors "Como funciona" layout */}
-      <section className="py-24 bg-background">
+      {/* Safety — mirrors "Como funciona" layout */}
+      <section className="py-16 md:py-20 bg-background" aria-label="Segurança e eficácia">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10 md:mb-14">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
-            <p className="text-muted-foreground max-w-xl mx-auto text-lg">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-4" />
+            <p className="text-muted-foreground max-w-xl mx-auto text-base md:text-lg">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
               { num: "01", title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
               { num: "02", title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
@@ -351,24 +355,23 @@ const Home = () => {
                 transition={{ delay: i * 0.15 }}
                 className="text-center"
               >
-                <span className="text-6xl font-black text-gradient-gold block mb-3">{s.num}</span>
-                <h3 className="font-semibold text-foreground mb-2 text-lg">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+                <span className="text-5xl md:text-6xl font-serif text-gradient-gold block mb-3">{s.num}</span>
+                <h3 className="font-serif text-lg md:text-xl text-foreground mb-2">{s.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-
-
       {/* Testimonials preview */}
-      <section className="py-24 bg-card">
+      <section className="py-16 md:py-20 bg-card" aria-label="Depoimentos">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">O que dizem nossos clientes</h2>
+          <div className="text-center mb-10 md:mb-14">
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-4">O que dizem nossos <span className="italic text-accent font-normal">clientes</span></h2>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}
@@ -376,14 +379,14 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-background rounded-xl border border-border p-6 hover:shadow-xl hover:border-primary/30 transition-all"
+                className="bg-background rounded-xl border border-border p-6 hover:shadow-xl hover:border-accent/30 transition-all"
               >
-                <div className="flex gap-0.5 mb-3">
+                <div className="flex gap-0.5 mb-3" aria-label={`${t.rating} estrelas`}>
                   {Array.from({ length: t.rating }).map((_, j) => (
                     <Star key={j} className="w-4 h-4 text-accent fill-accent" />
                   ))}
                 </div>
-                <p className="text-sm text-muted-foreground mb-4 italic">"{t.text}"</p>
+                <p className="text-sm text-muted-foreground mb-4 italic leading-relaxed">"{t.text}"</p>
                 <p className="text-sm font-semibold text-foreground">{t.name}</p>
                 <p className="text-xs text-muted-foreground">{t.source}</p>
               </motion.div>
@@ -394,7 +397,7 @@ const Home = () => {
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-foreground border border-border hover:border-primary/40 hover:bg-primary/5 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-foreground border border-border hover:border-accent/40 hover:bg-accent/5 transition-all"
               >
                 Ver todos os depoimentos <ArrowRight className="w-4 h-4" />
               </motion.button>
@@ -403,8 +406,9 @@ const Home = () => {
         </div>
       </section>
 
+
       {/* Final CTA - Pronto para resolver seu problema? (mesmo da página de produto) */}
-      <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+      <section className="py-20 md:py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }} aria-label="Comprar Piocepse">
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 8, repeat: Infinity }}
