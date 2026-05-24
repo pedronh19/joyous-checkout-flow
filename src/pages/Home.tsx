@@ -84,6 +84,7 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   );
 };
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
+import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import productHero from "@/assets/product-hero.png";
 import bottleFront from "@/assets/bottle-front.png";
 import step1Img from "@/assets/step-1-hand.png";
