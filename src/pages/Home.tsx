@@ -138,7 +138,7 @@ const Home = () => {
           {/* Radial Layout */}
           <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
             {/* Left Side — 3 benefits */}
-            <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:text-right lg:pr-16 order-2 lg:order-1">
+            <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:text-right lg:pr-4 order-2 lg:order-1">
               {benefits.slice(0, 3).map((b, i) => {
                 const tops = ["lg:top-[84px]", "lg:top-[374px]", "lg:top-[664px]"];
                 return (
@@ -148,7 +148,7 @@ const Home = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1, duration: 0.5 }}
-                    className={`relative lg:absolute lg:right-16 lg:left-0 group ${tops[i]} ${i === 1 ? "lg:translate-x-8" : ""}`}
+                    className={`relative lg:absolute lg:right-4 lg:left-0 group ${tops[i]} ${i === 1 ? "lg:translate-x-8" : ""}`}
                   >
                     <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
@@ -201,7 +201,7 @@ const Home = () => {
             </div>
 
             {/* Right Side — 2 benefits */}
-            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:pl-16 order-3">
+            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:pl-4 order-3">
               {benefits.slice(3).map((b, i) => {
                 const tops = ["lg:top-[214px]", "lg:top-[534px]"];
                 return (
@@ -211,7 +211,7 @@ const Home = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1, duration: 0.5 }}
-                    className={`relative lg:absolute lg:left-16 lg:right-0 group ${tops[i]} ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                    className={`relative lg:absolute lg:left-4 lg:right-0 group ${tops[i]} ${i === 0 ? "lg:-translate-x-8" : ""}`}
                   >
                     <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
