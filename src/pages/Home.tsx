@@ -265,61 +265,69 @@ const Home = () => {
       </section>
 
 
-      {/* How it works — vertical editorial cards */}
-      <section className="py-20 md:py-24 bg-card">
+      {/* How it works — editorial layered canvas */}
+      <section className="py-24 md:py-28 bg-card">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-8 md:mb-10">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 tracking-tight">
+            <div className="text-center mb-20 md:mb-24">
+              <h2 className="text-4xl md:text-5xl font-serif font-semibold text-foreground tracking-tight mb-4">
                 Como funciona<span className="text-accent font-light opacity-80">?</span>
               </h2>
-              <div className="flex items-center justify-center gap-3">
-                <div className="w-12 h-px bg-border" />
-                <div className="w-2 h-2 rounded-full bg-accent" />
-                <div className="w-12 h-px bg-border" />
-              </div>
+              <div className="h-px w-20 bg-accent/60 mx-auto" />
             </div>
 
-            <div className="space-y-6 relative">
-              <div className="absolute left-8 md:left-12 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent hidden md:block" />
+            {/* Steps with center spine */}
+            <div className="relative space-y-24 md:space-y-32">
+              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent hidden md:block" />
 
               {[
                 { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz." },
                 { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios." },
                 { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados para o dia a dia." },
-              ].map((s, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="group relative flex flex-col md:flex-row items-start md:items-center"
-                >
-                  {/* Number Badge */}
-                  <div className="flex-shrink-0 w-16 md:w-24 h-16 md:h-24 flex items-center justify-center z-10 bg-card rounded-full md:border md:border-border transition-colors group-hover:border-accent mb-6 md:mb-0">
-                    <span className="text-4xl md:text-5xl font-serif font-bold text-muted-foreground/40 group-hover:text-accent transition-colors duration-500">
-                      {s.num}
-                    </span>
-                  </div>
-
-                  {/* Card */}
-                  <div className="flex-grow md:ml-12 w-full">
-                    <div className="relative p-1">
-                      <div className="bg-background rounded-2xl p-5 md:p-6 shadow-sm border border-border hover:shadow-xl hover:shadow-accent/5 transition-all duration-500">
-                        <h3 className="text-lg md:text-xl font-serif font-bold text-foreground mb-2">
+              ].map((s, i) => {
+                const isLeft = i % 2 === 0;
+                return (
+                  <motion.div
+                    key={s.num}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.08 }}
+                    className={`relative flex flex-col md:flex-row items-center gap-10 md:gap-12 ${isLeft ? "" : "md:flex-row-reverse"}`}
+                  >
+                    {/* Text block */}
+                    <div className={`md:w-1/2 ${isLeft ? "md:pr-12 md:text-right" : "md:pl-12 md:text-left"}`}>
+                      <div className="relative inline-block max-w-xl">
+                        <span
+                          aria-hidden
+                          className={`absolute -top-16 md:-top-20 ${isLeft ? "md:-right-6" : "md:-left-6"} text-[8rem] md:text-[10rem] font-serif font-bold text-primary/5 select-none leading-none pointer-events-none`}
+                        >
+                          {s.num}
+                        </span>
+                        <h3 className="relative z-10 font-serif text-2xl md:text-3xl font-semibold text-foreground mb-4">
                           {s.title}
                         </h3>
-                        <p className="text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                        <p className="relative z-10 text-muted-foreground leading-relaxed font-light text-base md:text-lg">
                           {s.desc}
                         </p>
                       </div>
-                      <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-12 bg-accent rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500" />
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+
+                    {/* Center node */}
+                    <div className="relative z-10 flex-shrink-0">
+                      <div
+                        className={`w-16 h-16 rounded-full flex items-center justify-center shadow-xl border-4 border-card ring-1 ring-accent/40 ${i === 1 ? "bg-accent" : "bg-primary"}`}
+                      >
+                        <div className={`w-2 h-2 rounded-full ${i === 1 ? "bg-card" : "bg-accent"}`} />
+                      </div>
+                    </div>
+
+                    {/* Spacer for symmetry on desktop */}
+                    <div className="md:w-1/2 hidden md:block" />
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
