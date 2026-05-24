@@ -24,10 +24,11 @@ const InstitutionalLayout = () => {
     <div className="min-h-screen flex flex-col bg-background">
       {/* Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="container mx-auto px-4 h-24 md:h-28 flex items-center justify-between">
+        <div className="container mx-auto px-4 h-32 md:h-40 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <img src={logo} alt="Piocepse" className="h-20 md:h-24 w-auto" />
+            <img src={logo} alt="Piocepse" className="h-28 md:h-36 w-auto" />
           </Link>
+
 
 
           {/* Desktop nav */}
