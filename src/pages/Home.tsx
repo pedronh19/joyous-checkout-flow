@@ -114,7 +114,7 @@ const Home = () => {
   return (
     <>
       {/* Hero - dark navy gradient like /vendas */}
-      <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "var(--gradient-hero)" }} aria-label="Apresentação Piocepse">
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
@@ -131,31 +131,31 @@ const Home = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-5 md:mb-6">
                 Cabelos limpos, protegidos e{" "}
                 <span className="text-gradient-gold">sem complicações</span>
               </h1>
-              <p className="text-lg md:text-xl text-primary-foreground/60 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+              <p className="text-base sm:text-lg md:text-xl text-primary-foreground/70 mb-8 md:mb-10 max-w-2xl mx-auto font-light leading-relaxed">
                 O Shampoo Piocepse oferece limpeza profunda auxiliando na eliminação de piolhos e lêndeas, com uma fórmula segura e eficaz à base de Extrato de Neem.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/produto">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                <Link to="/vendas" className="w-full sm:w-auto">
                   <motion.button
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
-                  >
-                    Saiba mais <ArrowRight className="w-4 h-4" />
-                  </motion.button>
-                </Link>
-                <Link to="/vendas">
-                  <motion.button
-                    whileHover={{ scale: 1.03, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/40 transition-all uppercase tracking-wide text-foreground"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/40 transition-all uppercase tracking-wide text-foreground"
                     style={{ background: "var(--gradient-gold)" }}
                   >
                     Comprar online
+                  </motion.button>
+                </Link>
+                <Link to="/produto" className="w-full sm:w-auto">
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+                  >
+                    Saiba mais <ArrowRight className="w-4 h-4" />
                   </motion.button>
                 </Link>
               </div>
@@ -163,6 +163,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
 
       {/* Benefits — radial layout with shampoo at center */}
       <section className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
