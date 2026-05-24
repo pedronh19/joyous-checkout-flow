@@ -311,7 +311,7 @@ const Home = () => {
                   </div>
 
                   {/* Image — bleeds to card edges */}
-                  <div className="relative mt-auto h-36 md:h-40 overflow-hidden">
+                  <div className="relative mt-auto h-36 md:h-40 overflow-hidden rounded-b-2xl">
                     <img
                       src={s.img}
                       alt={`Passo ${s.num}: ${s.title}`}
