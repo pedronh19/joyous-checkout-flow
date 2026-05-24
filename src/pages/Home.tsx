@@ -408,7 +408,7 @@ const Home = () => {
 
 
       {/* Final CTA - Pronto para resolver seu problema? (mesmo da página de produto) */}
-      <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+      <section className="py-20 md:py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }} aria-label="Comprar Piocepse">
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 8, repeat: Infinity }}
