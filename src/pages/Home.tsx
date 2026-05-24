@@ -156,6 +156,20 @@ const Home = () => {
 
             {/* Center — shampoo with SVG connectors */}
             <div className="relative flex-shrink-0 w-[480px] h-[780px] flex items-center justify-center order-1 lg:order-2">
+              {/* Subtle connector lines from shampoo center to each title */}
+              <svg
+                className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
+                viewBox="0 0 480 780"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <line x1="240" y1="390" x2="0" y2="100" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
+                <line x1="240" y1="390" x2="0" y2="390" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
+                <line x1="240" y1="390" x2="0" y2="680" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
+                <line x1="240" y1="390" x2="480" y2="230" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
+                <line x1="240" y1="390" x2="480" y2="550" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
+              </svg>
+
 
               {/* Soft glow */}
               <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
