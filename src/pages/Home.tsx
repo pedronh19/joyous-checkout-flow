@@ -163,11 +163,21 @@ const Home = () => {
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <line x1="240" y1="390" x2="0" y2="100" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
-                <line x1="240" y1="390" x2="0" y2="390" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
-                <line x1="240" y1="390" x2="0" y2="680" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
-                <line x1="240" y1="390" x2="480" y2="230" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
-                <line x1="240" y1="390" x2="480" y2="550" stroke="hsl(var(--accent))" strokeWidth="0.6" opacity="0.18" />
+                <g stroke="hsl(var(--accent))" strokeWidth="0.8" opacity="0.25" fill="none" strokeLinecap="round">
+                  <path d="M 240 390 Q 80 320, 0 100" />
+                  <path d="M 240 390 Q 90 390, 0 390" />
+                  <path d="M 240 390 Q 80 460, 0 680" />
+                  <path d="M 240 390 Q 400 340, 480 230" />
+                  <path d="M 240 390 Q 400 460, 480 550" />
+                </g>
+                <g fill="hsl(var(--accent))" opacity="0.5">
+                  <circle cx="0" cy="100" r="2" />
+                  <circle cx="0" cy="390" r="2" />
+                  <circle cx="0" cy="680" r="2" />
+                  <circle cx="480" cy="230" r="2" />
+                  <circle cx="480" cy="550" r="2" />
+                </g>
+
               </svg>
 
 
