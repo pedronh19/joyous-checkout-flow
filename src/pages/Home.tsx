@@ -211,16 +211,16 @@ const Home = () => {
               {/* Subtle connector lines from shampoo center to each title */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
-                viewBox="0 0 480 780"
+                viewBox="0 0 400 620"
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
                 <g stroke="hsl(var(--accent))" strokeWidth="0.8" opacity="0.25" fill="none" strokeLinecap="round">
-                  <path d="M 240 390 Q 80 320, 0 100" />
-                  <path d="M 240 390 Q 90 390, 0 390" />
-                  <path d="M 240 390 Q 80 460, 0 680" />
-                  <path d="M 240 390 Q 400 340, 480 230" />
-                  <path d="M 240 390 Q 400 460, 480 550" />
+                  <path d="M 200 310 Q 70 250, 0 70" />
+                  <path d="M 200 310 Q 75 310, 0 310" />
+                  <path d="M 200 310 Q 70 370, 0 550" />
+                  <path d="M 200 310 Q 330 270, 400 180" />
+                  <path d="M 200 310 Q 330 370, 400 440" />
                 </g>
 
 
