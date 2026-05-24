@@ -174,24 +174,24 @@ const Home = () => {
       </section>
 
       {/* How it works — zigzag editorial */}
-      <section className="py-24 md:py-32 bg-card">
+      <section className="py-16 md:py-20 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-20 md:mb-24">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground mb-6">Como funciona</h2>
-              <div className="w-24 h-1 bg-accent mx-auto mb-6" />
+            <div className="text-center mb-14 md:mb-16">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground mb-5">Como funciona</h2>
+              <div className="w-24 h-1 bg-accent mx-auto mb-5" />
               <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto font-light">
                 Simples, prático e eficaz. Siga três passos para resultados visíveis e cabelos revitalizados.
               </p>
             </div>
 
             {/* Zigzag Steps */}
-            <div className="space-y-24 md:space-y-32">
+            <div className="space-y-14 md:space-y-20">
               {[
-                { num: "01", chip: "O Início", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente. Garanta que o produto cubra toda a extensão dos fios e couro cabeludo para uma limpeza profunda.", reverse: false, corner: "tl" },
-                { num: "02", chip: "Ação", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula exclusiva penetre profundamente. Este tempo é essencial para que os ativos naturais realizem o tratamento completo de forma eficaz.", reverse: true, corner: "tr" },
-                { num: "03", chip: "Finalização", title: "Enxágue completamente", desc: "Enxágue bem com água morna e repita o processo se necessário. Sinta o frescor imediato e utilize regularmente para manter resultados impecáveis e duradouros.", reverse: false, corner: "bl" },
+                { num: "1", chip: "O Início", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente. Garanta que o produto cubra toda a extensão dos fios e couro cabeludo para uma limpeza profunda.", reverse: false },
+                { num: "2", chip: "Ação", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula exclusiva penetre profundamente. Este tempo é essencial para que os ativos naturais realizem o tratamento completo de forma eficaz.", reverse: true },
+                { num: "3", chip: "Finalização", title: "Enxágue completamente", desc: "Enxágue bem com água morna e repita o processo se necessário. Sinta o frescor imediato e utilize regularmente para manter resultados impecáveis e duradouros.", reverse: false },
               ].map((s, i) => (
                 <motion.div
                   key={i}
@@ -199,34 +199,21 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
-                  className={`flex flex-col ${s.reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-10 md:gap-16 lg:gap-24 group`}
+                  className={`flex flex-col ${s.reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-8 md:gap-14 lg:gap-20 group`}
                 >
-                  {/* Visual */}
-                  <div className="w-full md:w-1/2 relative">
-                    <div className="aspect-[4/3] bg-background rounded-2xl overflow-hidden relative border border-border shadow-sm transition-transform duration-500 group-hover:-translate-y-2">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-card flex items-center justify-center shadow-xl">
-                          <span className="text-accent font-serif text-4xl md:text-5xl font-bold">{s.num}</span>
-                        </div>
-                      </div>
-                      <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-primary/5 to-transparent" />
+                  {/* Visual — only the round number */}
+                  <div className="w-full md:w-1/2 flex justify-center">
+                    <div className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-background flex items-center justify-center shadow-xl border border-border transition-transform duration-500 group-hover:-translate-y-2">
+                      <span className="text-accent font-serif text-6xl md:text-7xl font-bold">{s.num}</span>
                     </div>
-                    {/* Decorative corner accent */}
-                    <div
-                      className={`absolute w-24 h-24 border-accent/30 -z-10 ${
-                        s.corner === "tl" ? "-top-4 -left-4 border-t-2 border-l-2 rounded-tl-2xl" :
-                        s.corner === "tr" ? "-top-4 -right-4 border-t-2 border-r-2 rounded-tr-2xl" :
-                        "-bottom-4 -left-4 border-b-2 border-l-2 rounded-bl-2xl"
-                      }`}
-                    />
                   </div>
 
                   {/* Content */}
                   <div className={`w-full md:w-1/2 ${s.reverse ? "md:text-right" : ""}`}>
-                    <div className="inline-block px-4 py-1 rounded-full bg-accent/10 text-accent font-semibold text-xs tracking-widest uppercase mb-6">
+                    <div className="inline-block px-4 py-1 rounded-full bg-accent/10 text-accent font-semibold text-xs tracking-widest uppercase mb-5">
                       {s.chip}
                     </div>
-                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif text-foreground mb-6 leading-tight">
+                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-serif text-foreground mb-4 leading-tight">
                       {s.title}
                     </h3>
                     <p className="text-muted-foreground text-base md:text-lg leading-relaxed font-light">
@@ -239,6 +226,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
 
 
       {/* Safety — mirrors "Como funciona" layout */}
