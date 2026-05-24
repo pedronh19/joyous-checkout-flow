@@ -207,7 +207,7 @@ const Home = () => {
 
 
             {/* Center — shampoo with SVG connectors */}
-            <div className="relative flex-shrink-0 w-[480px] h-[780px] flex items-center justify-center order-1 lg:order-2">
+            <div className="relative flex-shrink-0 w-[400px] h-[620px] flex items-center justify-center order-1 lg:order-2">
               {/* Subtle connector lines from shampoo center to each title */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
