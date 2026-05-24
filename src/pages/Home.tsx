@@ -8,10 +8,22 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 150, damping: 20 });
   const sy = useSpring(y, { stiffness: 150, damping: 20 });
-  const rotateX = useTransform(sy, [-0.5, 0.5], ["12deg", "-12deg"]);
-  const rotateY = useTransform(sx, [-0.5, 0.5], ["-12deg", "12deg"]);
-  const translateX = useTransform(sx, [-0.5, 0.5], ["-12px", "12px"]);
-  const translateY = useTransform(sy, [-0.5, 0.5], ["-12px", "12px"]);
+
+  // Stronger tilt for a sculpted, dimensional feel
+  const rotateX = useTransform(sy, [-0.5, 0.5], ["18deg", "-18deg"]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], ["-22deg", "22deg"]);
+  const translateX = useTransform(sx, [-0.5, 0.5], ["-10px", "10px"]);
+  const translateY = useTransform(sy, [-0.5, 0.5], ["-10px", "10px"]);
+
+  // Shadow shifts opposite to the tilt → grounded 3D object
+  const shadowX = useTransform(sx, [-0.5, 0.5], ["40px", "-40px"]);
+  const shadowY = useTransform(sy, [-0.5, 0.5], ["40px", "-40px"]);
+  const shadowScale = useTransform(sy, [-0.5, 0.5], [0.85, 1.05]);
+  const shadowOpacity = useTransform(sy, [-0.5, 0.5], [0.25, 0.55]);
+
+  // Specular highlight that tracks the cursor
+  const lightX = useTransform(sx, [-0.5, 0.5], ["20%", "80%"]);
+  const lightY = useTransform(sy, [-0.5, 0.5], ["20%", "80%"]);
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -22,20 +34,52 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   const handleLeave = () => { x.set(0); y.set(0); };
 
   return (
-    <div className="relative w-full h-full" style={{ perspective: 1200 }}>
-      {/* Enlarged invisible hit area — sits below titles so it doesn't block their hover */}
+    <div className="relative w-full h-full" style={{ perspective: 1400 }}>
+      {/* Enlarged invisible hit area */}
       <div
         ref={ref}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         className="absolute -inset-y-64 -inset-x-72 z-0"
       />
-      <motion.img
-        src={src}
-        alt={alt}
-        style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
-        className="relative z-10 w-full h-full object-contain drop-shadow-2xl will-change-transform pointer-events-none"
+
+      {/* Dynamic floor shadow — gives the object weight */}
+      <motion.div
+        aria-hidden
+        className="absolute left-1/2 bottom-[4%] -translate-x-1/2 w-[60%] h-10 rounded-[50%] blur-2xl pointer-events-none z-0"
+        style={{
+          x: shadowX,
+          y: shadowY,
+          scale: shadowScale,
+          opacity: shadowOpacity,
+          background: "radial-gradient(ellipse at center, hsl(var(--primary) / 0.9), transparent 70%)",
+        }}
       />
+
+      {/* The product with 3D transform + specular sheen */}
+      <motion.div
+        style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
+        className="relative z-10 w-full h-full will-change-transform pointer-events-none"
+      >
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-full object-contain drop-shadow-2xl"
+          style={{ filter: "drop-shadow(0 30px 40px hsl(var(--primary) / 0.35))" }}
+        />
+        {/* Specular highlight overlay — moves with the cursor */}
+        <motion.div
+          aria-hidden
+          className="absolute inset-0 pointer-events-none mix-blend-overlay"
+          style={{
+            background: useTransform(
+              [lightX, lightY] as never,
+              ([lx, ly]: [string, string]) =>
+                `radial-gradient(circle at ${lx} ${ly}, hsl(0 0% 100% / 0.45), transparent 45%)`
+            ),
+          }}
+        />
+      </motion.div>
     </div>
   );
 };
