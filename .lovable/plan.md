@@ -1,28 +1,14 @@
-## Objetivo
-Trocar as 5 linhas retas atuais (que estão poluindo o layout) por **curvas Bézier suaves**, finas e discretas, que saiam do centro do shampoo e terminem exatamente ao lado de cada título dos benefícios.
+## O que fazer
 
-## Mudanças em `src/pages/Home.tsx`
-
-No bloco SVG dentro de "Center — shampoo with SVG connectors" (linhas ~158-172):
-
-- Remover os 5 `<line>` retos.
-- Substituir por 5 `<path>` com curvas Bézier quadráticas (`Q`), partindo do centro do shampoo (240, 390) até pontos próximos a cada título:
-  - Esquerda topo → curva para (0, 100)
-  - Esquerda meio → curva para (0, 390)
-  - Esquerda base → curva para (0, 680)
-  - Direita topo → curva para (480, 230)
-  - Direita base → curva para (480, 550)
-- Estilo de cada curva:
-  - `stroke="hsl(var(--accent))"`
-  - `strokeWidth="0.8"`
-  - `opacity="0.25"`
-  - `fill="none"`
-  - `strokeLinecap="round"`
-- Adicionar um pequeno ponto dourado (`<circle r="2">`) na extremidade de cada curva, junto ao título, para dar acabamento elegante.
+Adicionar nos 3 cards da seção "Como funciona?" (em `src/pages/Home.tsx`, ~linhas 290-320) um badge dourado flutuante "PASSO 01/02/03" posicionado no topo-esquerdo do card, sobreposto à borda.
 
 ## Detalhes técnicos
-- Pontos de controle das Bézier escolhidos para criar curvatura natural (control point puxado para fora horizontalmente), evitando ângulos retos.
-- SVG mantém `viewBox="0 0 480 780"` e `preserveAspectRatio="none"` para acompanhar o container.
-- Continua oculto em mobile (`hidden lg:block`) e sem capturar mouse (`pointer-events-none`).
 
-Nenhum outro arquivo é tocado.
+- Inserir dentro do `motion.div` do card, antes do bloco de texto, um `<span>` com:
+  - Posição: `absolute top-0 left-6 -translate-y-1/2 z-10`
+  - Visual: `bg-accent text-accent-foreground px-3 py-1 rounded-full shadow-lg`
+  - Tipografia: `text-[10px] font-bold tracking-[0.2em] uppercase`
+  - Conteúdo: `Passo {s.num}`
+- Ajustar o padding superior do bloco de texto de `p-4 md:p-5 pb-1` para `pt-6 md:pt-7` (para o badge não colidir com o título).
+- Usar tokens semânticos (`bg-accent`, `text-accent-foreground`) — sem cores hardcoded.
+- Manter todo o resto da estrutura intacta (imagem, animações, hover).
