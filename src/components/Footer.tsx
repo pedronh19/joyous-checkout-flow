@@ -97,10 +97,10 @@ const Footer = ({ onBuyClick }: FooterProps) => {
 
         {/* Footer Bar */}
         <div className="border-t border-accent/10 py-8 px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-slate-400 text-sm flex items-center gap-1.5">
-            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-accent fill-accent" /> no Brasil
+          <p className="text-slate-300 text-sm flex items-center gap-1.5">
+            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-[#F0D78C] fill-[#F0D78C]" /> no Brasil
           </p>
-          <p className="text-slate-400 text-xs tracking-widest uppercase">
+          <p className="text-slate-300 text-xs tracking-widest uppercase">
             Todos os direitos reservados
           </p>
         </div>
