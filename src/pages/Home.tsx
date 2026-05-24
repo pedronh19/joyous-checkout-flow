@@ -41,6 +41,7 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
 };
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
 import productHero from "@/assets/product-hero.png";
+import Bottle360 from "@/components/Bottle360";
 
 const benefits = [
   { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
