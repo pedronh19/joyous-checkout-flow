@@ -337,8 +337,10 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-8 md:mb-10">
             <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-3">Segurança e <span className="italic text-accent font-normal">eficácia</span></h2>
-            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-3" />
+            <p className="text-muted-foreground max-w-2xl mx-auto text-sm whitespace-nowrap overflow-hidden text-ellipsis px-4">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
           </div>
+
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
               { title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
