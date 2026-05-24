@@ -165,7 +165,7 @@ const Home = () => {
       </section>
 
       {/* Benefits — radial layout with shampoo at center */}
-      <section className="pt-6 pb-16 md:pt-10 md:pb-24 bg-background relative overflow-hidden">
+      <section className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
@@ -175,7 +175,7 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-10 md:mb-14"
+            className="text-center mb-6 md:mb-8"
           >
             <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
               Benefícios <span className="italic text-accent font-normal">exclusivos</span> para você
@@ -186,9 +186,9 @@ const Home = () => {
           {/* Radial Layout */}
           <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
             {/* Left Side — 3 benefits */}
-            <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:text-right lg:pr-4 order-2 lg:order-1">
+            <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:text-right lg:pr-4 order-2 lg:order-1">
               {benefits.slice(0, 3).map((b, i) => {
-                const tops = ["lg:top-[62px]", "lg:top-[352px]", "lg:top-[682px]"];
+                const tops = ["lg:top-[40px]", "lg:top-[280px]", "lg:top-[540px]"];
                 return (
                   <motion.div
                     key={b.title}
@@ -207,20 +207,20 @@ const Home = () => {
 
 
             {/* Center — shampoo with SVG connectors */}
-            <div className="relative flex-shrink-0 w-[480px] h-[780px] flex items-center justify-center order-1 lg:order-2">
+            <div className="relative flex-shrink-0 w-[400px] h-[620px] flex items-center justify-center order-1 lg:order-2">
               {/* Subtle connector lines from shampoo center to each title */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
-                viewBox="0 0 480 780"
+                viewBox="0 0 400 620"
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
                 <g stroke="hsl(var(--accent))" strokeWidth="0.8" opacity="0.25" fill="none" strokeLinecap="round">
-                  <path d="M 240 390 Q 80 320, 0 100" />
-                  <path d="M 240 390 Q 90 390, 0 390" />
-                  <path d="M 240 390 Q 80 460, 0 680" />
-                  <path d="M 240 390 Q 400 340, 480 230" />
-                  <path d="M 240 390 Q 400 460, 480 550" />
+                  <path d="M 200 310 Q 70 250, 0 70" />
+                  <path d="M 200 310 Q 75 310, 0 310" />
+                  <path d="M 200 310 Q 70 370, 0 550" />
+                  <path d="M 200 310 Q 330 270, 400 180" />
+                  <path d="M 200 310 Q 330 370, 400 440" />
                 </g>
 
 
@@ -244,9 +244,9 @@ const Home = () => {
             </div>
 
             {/* Right Side — 2 benefits */}
-            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[780px] z-20 w-full lg:pl-4 order-3">
+            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:pl-4 order-3">
               {benefits.slice(3).map((b, i) => {
-                const tops = ["lg:top-[192px]", "lg:top-[552px]"];
+                const tops = ["lg:top-[150px]", "lg:top-[440px]"];
                 return (
                   <motion.div
                     key={b.title}
