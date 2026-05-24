@@ -281,13 +281,13 @@ const Home = () => {
             </div>
 
             {/* Steps with center spine */}
-            <div className="relative space-y-24 md:space-y-32">
+            <div className="relative space-y-20 md:space-y-28">
               <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent hidden md:block" />
 
               {[
-                { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz." },
-                { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios." },
-                { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados para o dia a dia." },
+                { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
+                { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
+                { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados para o dia a dia.", img: step3Img },
               ].map((s, i) => {
                 const isLeft = i % 2 === 0;
                 return (
@@ -317,17 +317,29 @@ const Home = () => {
                       </div>
                     </div>
 
-                    {/* Center node */}
+                    {/* Center node — refined gold marker */}
                     <div className="relative z-10 flex-shrink-0">
-                      <div
-                        className={`w-16 h-16 rounded-full flex items-center justify-center shadow-xl border-4 border-card ring-1 ring-accent/40 ${i === 1 ? "bg-accent" : "bg-primary"}`}
-                      >
-                        <div className={`w-2 h-2 rounded-full ${i === 1 ? "bg-card" : "bg-accent"}`} />
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-card border border-accent/40 shadow-[0_4px_20px_-4px_hsl(var(--accent)/0.4)] ring-4 ring-card">
+                        <span className="font-serif text-sm font-semibold text-accent tracking-wider">
+                          {s.num}
+                        </span>
                       </div>
                     </div>
 
-                    {/* Spacer for symmetry on desktop */}
-                    <div className="md:w-1/2 hidden md:block" />
+                    {/* Step image */}
+                    <div className="md:w-1/2 w-full">
+                      <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.25)] aspect-[4/3] group">
+                        <img
+                          src={s.img}
+                          alt={`Passo ${s.num}: ${s.title}`}
+                          loading="lazy"
+                          width={1024}
+                          height={1024}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent pointer-events-none" />
+                      </div>
+                    </div>
                   </motion.div>
                 );
               })}
