@@ -63,8 +63,8 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           {/* Navigation Links Panel */}
           <div className="lg:w-3/5 p-8 md:p-12 lg:px-16 lg:py-20 flex flex-col sm:flex-row sm:justify-start gap-6 sm:gap-6">
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-8">Produto</h4>
-              <ul className="space-y-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4">Produto</h4>
+              <ul className="space-y-2">
                 <li><Link to="/produto" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
                 <li>
                   {onBuyClick ? (
@@ -77,16 +77,16 @@ const Footer = ({ onBuyClick }: FooterProps) => {
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-8">Saiba mais</h4>
-              <ul className="space-y-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4">Saiba mais</h4>
+              <ul className="space-y-2">
                 <li><Link to="/blog" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Blog</Link></li>
                 <li><Link to="/depoimentos" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
                 <li><Link to="/" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Início</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-8">Suporte</h4>
-              <ul className="space-y-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4">Suporte</h4>
+              <ul className="space-y-2">
                 <li><Link to="/contato" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Contato</Link></li>
                 <li><Link to="/politica-de-privacidade" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Privacidade</Link></li>
                 <li><Link to="/termos-de-uso" className="text-slate-400 hover:text-accent transition-colors duration-200 text-[15px]">Termos de uso</Link></li>
