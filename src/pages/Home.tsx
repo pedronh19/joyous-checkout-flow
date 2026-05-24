@@ -174,13 +174,8 @@ const Home = () => {
                   <path d="M 240 390 Q 400 340, 480 230" />
                   <path d="M 240 390 Q 400 460, 480 550" />
                 </g>
-                <g fill="hsl(var(--accent))" opacity="0.5">
-                  <circle cx="0" cy="100" r="2" />
-                  <circle cx="0" cy="390" r="2" />
-                  <circle cx="0" cy="680" r="2" />
-                  <circle cx="480" cy="230" r="2" />
-                  <circle cx="480" cy="550" r="2" />
-                </g>
+
+
 
               </svg>
 
