@@ -162,12 +162,12 @@ const Home = () => {
                 aria-hidden="true"
               >
                 {/* Left connections (3) */}
-                <path d="M -120 80 Q 20 80 110 200" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M -60 250 Q 60 250 120 250" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M -120 420 Q 20 420 110 300" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M -30 110 Q 40 110 110 200" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 10 250 Q 60 250 120 250" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M -30 390 Q 40 390 110 300" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
                 {/* Right connections (2) */}
-                <path d="M 410 160 Q 260 160 180 230" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
-                <path d="M 410 340 Q 260 340 180 270" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 320 180 Q 250 180 180 230" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 320 320 Q 250 320 180 270" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
               </svg>
 
               {/* Soft glow */}
