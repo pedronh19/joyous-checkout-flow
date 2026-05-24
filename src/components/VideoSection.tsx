@@ -31,24 +31,35 @@ const VideoSection = ({ onBuyClick }: VideoSectionProps) => {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden aspect-video bg-primary/20 border border-primary-foreground/10 group cursor-pointer">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <img
-                  src={productImage}
-                  alt="Piocepse"
-                  className="w-48 opacity-40 absolute"
+            <div
+              onClick={() => !isPlaying && setIsPlaying(true)}
+              className="relative rounded-3xl overflow-hidden aspect-video bg-primary/20 border border-primary-foreground/10 group cursor-pointer"
+            >
+              {isPlaying ? (
+                <iframe
+                  src="https://www.youtube.com/embed/hDb5wWW97qU?autoplay=1&rel=0&modestbranding=1"
+                  title="Vídeo Piocepse"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
                 />
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 relative z-10"
-                >
-                  <Play className="w-8 h-8 text-accent-foreground fill-accent-foreground ml-1" />
-                </motion.div>
-              </div>
-              <div className="absolute bottom-4 left-4 text-primary-foreground/50 text-sm font-medium">
-                Vídeo em breve
-              </div>
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <img
+                    src={productImage}
+                    alt="Piocepse"
+                    className="w-48 opacity-40 absolute"
+                  />
+                  <motion.div
+                    whileHover={{ scale: 1.1 }}
+                    className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 relative z-10"
+                  >
+                    <Play className="w-8 h-8 text-accent-foreground fill-accent-foreground ml-1" />
+                  </motion.div>
+                </div>
+              )}
             </div>
+
           </motion.div>
 
           {/* Content */}
