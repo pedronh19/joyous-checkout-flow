@@ -23,18 +23,18 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
 
   return (
     <div className="relative w-full h-full" style={{ perspective: 1200 }}>
-      {/* Enlarged invisible hit area to expand the tilt detection radius */}
+      {/* Enlarged invisible hit area — sits below titles so it doesn't block their hover */}
       <div
         ref={ref}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
-        className="absolute -inset-40 z-20"
+        className="absolute -inset-y-64 -inset-x-72 z-0"
       />
       <motion.img
         src={src}
         alt={alt}
         style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
-        className="relative w-full h-full object-contain drop-shadow-2xl will-change-transform pointer-events-none"
+        className="relative z-10 w-full h-full object-contain drop-shadow-2xl will-change-transform pointer-events-none"
       />
     </div>
   );
