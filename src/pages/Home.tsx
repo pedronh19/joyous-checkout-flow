@@ -145,8 +145,8 @@ const Home = () => {
               </header>
 
               <div className="relative">
-                <div className="absolute left-[9px] top-2 bottom-2 w-px bg-accent/30" />
-                <ul className="space-y-10 relative">
+                <div className="absolute left-[7px] top-2 bottom-2 w-px bg-accent/30" />
+                <ul className="space-y-7 relative">
                   {benefits.map((b, i) => (
                     <motion.li
                       key={i}
@@ -154,14 +154,14 @@ const Home = () => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.08 }}
-                      className="flex gap-6"
+                      className="flex gap-5"
                     >
                       <div className="relative z-10 flex-shrink-0">
-                        <div className="w-[18px] h-[18px] rounded-full bg-accent ring-4 ring-background shadow-sm mt-1.5" />
+                        <div className="w-[14px] h-[14px] rounded-full bg-accent ring-4 ring-background shadow-sm mt-1.5" />
                       </div>
                       <div className="flex flex-col">
-                        <h3 className="text-foreground font-semibold text-lg md:text-xl leading-snug">{b.title}</h3>
-                        <p className="text-muted-foreground text-base leading-relaxed mt-1.5">{b.desc}</p>
+                        <h3 className="text-foreground font-semibold text-base md:text-lg leading-snug">{b.title}</h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed mt-1">{b.desc}</p>
                       </div>
 
                     </motion.li>
