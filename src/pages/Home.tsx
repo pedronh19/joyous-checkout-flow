@@ -189,9 +189,9 @@ const Home = () => {
             {/* Zigzag Steps */}
             <div className="space-y-14 md:space-y-20">
               {[
-                { num: "1", chip: "O Início", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente. Garanta que o produto cubra toda a extensão dos fios e couro cabeludo para uma limpeza profunda.", reverse: false },
-                { num: "2", chip: "Ação", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula exclusiva penetre profundamente. Este tempo é essencial para que os ativos naturais realizem o tratamento completo de forma eficaz.", reverse: true },
-                { num: "3", chip: "Finalização", title: "Enxágue completamente", desc: "Enxágue bem com água morna e repita o processo se necessário. Sinta o frescor imediato e utilize regularmente para manter resultados impecáveis e duradouros.", reverse: false },
+                { num: "1", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente. Garanta que o produto cubra toda a extensão dos fios e couro cabeludo para uma limpeza profunda.", reverse: false },
+                { num: "2", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula exclusiva penetre profundamente. Este tempo é essencial para que os ativos naturais realizem o tratamento completo de forma eficaz.", reverse: true },
+                { num: "3", title: "Enxágue completamente", desc: "Enxágue bem com água morna e repita o processo se necessário. Sinta o frescor imediato e utilize regularmente para manter resultados impecáveis e duradouros.", reverse: false },
               ].map((s, i) => (
                 <motion.div
                   key={i}
@@ -199,20 +199,17 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
-                  className={`flex flex-col ${s.reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-8 md:gap-14 lg:gap-20 group`}
+                  className={`flex flex-col ${s.reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-4 md:gap-6 lg:gap-8 group`}
                 >
                   {/* Visual — only the round number */}
-                  <div className="w-full md:w-1/2 flex justify-center">
+                  <div className="flex-shrink-0 flex justify-center">
                     <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-background flex items-center justify-center shadow-xl border border-border transition-transform duration-500 group-hover:-translate-y-2">
                       <span className="text-accent font-serif text-2xl md:text-3xl font-bold">{s.num}</span>
                     </div>
                   </div>
 
                   {/* Content */}
-                  <div className={`w-full md:w-1/2 ${s.reverse ? "md:text-right" : ""}`}>
-                    <div className="inline-block px-4 py-1 rounded-full bg-accent/10 text-accent font-semibold text-xs tracking-widest uppercase mb-5">
-                      {s.chip}
-                    </div>
+                  <div className={`flex-1 ${s.reverse ? "md:text-right" : ""}`}>
                     <h3 className="text-2xl md:text-3xl lg:text-4xl font-serif text-foreground mb-4 leading-tight">
                       {s.title}
                     </h3>
