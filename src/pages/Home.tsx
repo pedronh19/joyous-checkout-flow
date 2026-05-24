@@ -293,10 +293,15 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className="group relative flex flex-col rounded-2xl bg-background border border-border/60 overflow-hidden hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] hover:border-accent/40 transition-all duration-500"
+                  className="group relative flex flex-col rounded-2xl bg-background border border-border/60 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] hover:border-accent/40 transition-all duration-500"
                 >
+                  {/* Floating gold step badge */}
+                  <span className="absolute top-0 left-6 -translate-y-1/2 z-10 bg-accent text-accent-foreground px-3 py-1 rounded-full shadow-lg text-[10px] font-bold tracking-[0.2em] uppercase font-sans">
+                    Passo {s.num}
+                  </span>
+
                   {/* Text — top */}
-                  <div className="p-4 md:p-5 pb-1">
+                  <div className="px-4 md:px-5 pt-6 md:pt-7 pb-1">
                     <h3 className="font-serif text-sm md:text-base font-semibold text-foreground mb-1.5 leading-tight">
                       {s.title}
                     </h3>
@@ -306,7 +311,7 @@ const Home = () => {
                   </div>
 
                   {/* Image — bleeds to card edges */}
-                  <div className="relative mt-auto h-36 md:h-40 overflow-hidden">
+                  <div className="relative mt-auto h-36 md:h-40 overflow-hidden rounded-b-2xl">
                     <img
                       src={s.img}
                       alt={`Passo ${s.num}: ${s.title}`}
