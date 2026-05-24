@@ -199,52 +199,70 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Safety — floating cards */}
+      {/* Safety — editorial magazine layout */}
       <section className="py-24 md:py-32 bg-card relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            {/* Header */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="lg:col-span-5 space-y-6"
+              className="flex flex-col md:flex-row md:items-end justify-between border-b border-border pb-12 mb-24 gap-8"
             >
-              <span className="block text-accent font-semibold tracking-[0.2em] text-xs uppercase">
-                Compromisso
-              </span>
-              <h2 className="text-foreground text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1]">
-                Segurança e <br />
-                <span className="text-accent italic font-normal">eficácia</span>
-              </h2>
-              <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-md font-light">
-                Nosso compromisso é oferecer um produto seguro e eficaz para toda a família, com qualidade comprovada e ingredientes selecionados.
-              </p>
+              <div className="max-w-2xl">
+                <p className="uppercase tracking-[0.3em] text-[10px] font-semibold text-muted-foreground mb-6">
+                  Compromisso com a saúde
+                </p>
+                <h2 className="text-5xl md:text-7xl lg:text-8xl font-serif text-foreground leading-[0.9]">
+                  Segurança e <br />
+                  <span className="italic text-accent font-normal">eficácia</span>
+                </h2>
+              </div>
+              <div className="max-w-xs">
+                <p className="text-muted-foreground text-sm leading-relaxed font-light">
+                  Nosso compromisso é oferecer um produto seguro e eficaz para toda a família, com qualidade comprovada e ingredientes selecionados.
+                </p>
+              </div>
             </motion.div>
 
-            <div className="lg:col-span-7 space-y-4">
+            {/* Editorial flow */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-20 md:gap-8 lg:gap-16">
               {[
-                { num: "01", title: "Fórmula segura", text: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
-                { num: "02", title: "Ingredientes naturais", text: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
-                { num: "03", title: "Aprovado pelos consumidores", text: "Testado e validado por milhares de famílias brasileiras." },
+                { num: "01", title: "Fórmula segura", text: "Adequada para crianças e adultos, desenvolvida para não agredir o couro cabeludo sensível, garantindo cuidado integral." },
+                { num: "02", title: "Ingredientes naturais", text: "Utilizamos Extrato de Neem de alta pureza, mantendo a fórmula livre de parabenos e componentes químicos agressivos." },
+                { num: "03", title: "Aprovado por todos", text: "Testado rigorosamente e validado por milhares de famílias brasileiras que confiam no resultado real da nossa linha." },
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="group bg-background border border-border/60 p-7 md:p-8 rounded-2xl shadow-[0_4px_20px_-10px_hsl(var(--primary)/0.08)] transition-all duration-300 hover:shadow-[0_20px_40px_-15px_hsl(var(--primary)/0.15)] hover:-translate-y-1 flex gap-6 md:gap-8 items-start"
+                  transition={{ delay: i * 0.12 }}
+                  className={`relative group ${i === 1 ? "md:mt-24" : ""} ${i === 2 ? "md:mt-48" : ""}`}
                 >
-                  <span className="text-4xl font-serif text-accent/40 font-bold leading-none shrink-0">
-                    {item.num}
-                  </span>
-                  <div className="space-y-2">
-                    <h3 className="text-lg md:text-xl font-bold text-foreground font-serif">{item.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{item.text}</p>
+                  <div className="absolute -top-20 left-0 pointer-events-none">
+                    <span className="text-[10rem] font-serif font-black text-accent/10 select-none transition-colors duration-500 group-hover:text-accent/20 leading-none">
+                      {item.num}
+                    </span>
+                  </div>
+                  <div className="relative pt-12 border-t border-foreground/10 group-hover:border-accent transition-colors duration-500">
+                    <h3 className="text-2xl font-serif font-bold text-foreground mb-6 uppercase tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed text-base font-light">
+                      {item.text}
+                    </p>
+                    <div className="mt-8 h-1 w-0 bg-accent group-hover:w-12 transition-all duration-500" />
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            {/* Bottom accent */}
+            <div className="mt-32 flex justify-center">
+              <div className="w-px h-24 bg-gradient-to-b from-border to-transparent" />
             </div>
           </div>
         </div>
