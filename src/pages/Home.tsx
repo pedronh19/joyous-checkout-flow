@@ -341,25 +341,34 @@ const Home = () => {
             <p className="text-muted-foreground max-w-2xl mx-auto text-sm whitespace-nowrap overflow-hidden text-ellipsis px-4">Nosso compromisso é oferecer um produto seguro e eficaz para toda a família.</p>
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
             {[
-              { title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
-              { title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
-              { title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
-            ].map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
-                className="text-center"
-              >
-                <h3 className="font-serif text-lg md:text-xl text-foreground mb-1.5">{s.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-              </motion.div>
-            ))}
+              { icon: Shield, title: "Fórmula segura", desc: "Adequada para crianças e adultos, sem agredir o couro cabeludo." },
+              { icon: Leaf, title: "Ingredientes naturais", desc: "Extrato de Neem de alta qualidade, livre de parabenos agressivos." },
+              { icon: CheckCircle, title: "Aprovado pelos consumidores", desc: "Testado e validado por milhares de famílias brasileiras." },
+            ].map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12 }}
+                  className="bg-card p-8 rounded-xl shadow-sm border-t-4 border-accent transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="mb-6 flex justify-center">
+                    <div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center">
+                      <Icon className="w-8 h-8 text-accent" strokeWidth={1.5} />
+                    </div>
+                  </div>
+                  <h3 className="font-serif text-xl text-foreground text-center mb-3">{s.title}</h3>
+                  <p className="text-sm text-muted-foreground text-center leading-relaxed">{s.desc}</p>
+                </motion.div>
+              );
+            })}
           </div>
+
 
         </div>
       </section>
