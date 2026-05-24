@@ -189,8 +189,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Vertical Stack */}
-            <div className="space-y-16 relative">
+            <div className="space-y-6 relative">
               <div className="absolute left-8 md:left-12 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent hidden md:block" />
 
               {[
