@@ -1,107 +1,176 @@
-import { motion } from "framer-motion";
-import { Bug, Snowflake, Droplets, ShieldAlert, FlaskConical } from "lucide-react";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, MouseEvent } from "react";
+import { Shield, Sparkles, Leaf, Bug, Droplets } from "lucide-react";
+import bottleFront from "@/assets/bottle-front.png";
+
+const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 150, damping: 20 });
+  const sy = useSpring(y, { stiffness: 150, damping: 20 });
+
+  const rotateX = useTransform(sy, [-0.5, 0.5], ["18deg", "-18deg"]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], ["-22deg", "22deg"]);
+  const translateX = useTransform(sx, [-0.5, 0.5], ["-10px", "10px"]);
+  const translateY = useTransform(sy, [-0.5, 0.5], ["-10px", "10px"]);
+
+  const shadowX = useTransform(sx, [-0.5, 0.5], ["40px", "-40px"]);
+  const shadowY = useTransform(sy, [-0.5, 0.5], ["40px", "-40px"]);
+  const shadowScale = useTransform(sy, [-0.5, 0.5], [0.85, 1.05]);
+  const shadowOpacity = useTransform(sy, [-0.5, 0.5], [0.25, 0.55]);
+
+  const lightX = useTransform(sx, [-0.5, 0.5], ["20%", "80%"]);
+  const lightY = useTransform(sy, [-0.5, 0.5], ["20%", "80%"]);
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const handleLeave = () => { x.set(0); y.set(0); };
+
+  return (
+    <div className="relative w-full h-full" style={{ perspective: 1400 }}>
+      <div
+        ref={ref}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        className="absolute -inset-y-64 -inset-x-72 z-0"
+      />
+      <motion.div
+        aria-hidden
+        className="absolute left-1/2 bottom-[4%] -translate-x-1/2 w-[60%] h-10 rounded-[50%] blur-2xl pointer-events-none z-0"
+        style={{
+          x: shadowX,
+          y: shadowY,
+          scale: shadowScale,
+          opacity: shadowOpacity,
+          background: "radial-gradient(ellipse at center, hsl(var(--primary) / 0.9), transparent 70%)",
+        }}
+      />
+      <motion.div
+        style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
+        className="relative z-10 w-full h-full will-change-transform pointer-events-none"
+      >
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-full object-contain drop-shadow-2xl"
+          style={{ filter: "drop-shadow(0 30px 40px hsl(var(--primary) / 0.35))" }}
+        />
+        <motion.div
+          aria-hidden
+          className="absolute inset-0 pointer-events-none mix-blend-overlay"
+          style={{
+            background: useTransform(
+              [lightX, lightY] as never,
+              ([lx, ly]: [string, string]) =>
+                `radial-gradient(circle at ${lx} ${ly}, hsl(0 0% 100% / 0.45), transparent 45%)`
+            ),
+          }}
+        />
+      </motion.div>
+    </div>
+  );
+};
 
 const benefits = [
-  {
-    icon: Bug,
-    title: "Piolho & Lêndeas",
-    description: "Ação pediculicida que elimina piolhos e lêndeas desde a primeira aplicação. A fórmula age diretamente no couro cabeludo, quebrando o ciclo de infestação de forma eficaz e segura.",
-  },
-  {
-    icon: Snowflake,
-    title: "Caspa",
-    description: "Combate a descamação e a coceira causadas pela caspa. Seus ativos antifúngicos regulam a renovação celular do couro cabeludo, proporcionando alívio duradouro e couro limpo.",
-  },
-  {
-    icon: Droplets,
-    title: "Cabelo Oleoso",
-    description: "Controla a oleosidade excessiva sem ressecar os fios. A limpeza profunda remove o excesso de sebo, mantendo os cabelos leves, soltos e com aspecto saudável por mais tempo.",
-  },
-  {
-    icon: ShieldAlert,
-    title: "Seborreia",
-    description: "Trata a dermatite seborreica com ação anti-inflamatória e antifúngica. Reduz a vermelhidão, irritação e as crostas no couro cabeludo, restaurando o equilíbrio natural da pele.",
-  },
-  {
-    icon: FlaskConical,
-    title: "Composição",
-    description: "Formulado com extrato de Neem e ativos naturais de alta performance. Livre de parabenos e ingredientes agressivos, garante um tratamento potente e ao mesmo tempo gentil com os fios.",
-  },
+  { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
+  { icon: Sparkles, title: "Caspa", desc: "Reduz a descamação desde as primeiras lavagens." },
+  { icon: Droplets, title: "Cabelo Oleoso", desc: "Controla a oleosidade sem ressecar os fios." },
+  { icon: Shield, title: "Seborreia", desc: "Alivia a coceira e irritação da dermatite seborreica." },
+  { icon: Leaf, title: "Composição Natural", desc: "Fórmula com Neem, segura para toda a família." },
 ];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
-const itemVariants = {
-  hidden: { y: 30, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 0.5, ease: "easeOut" as const },
-  },
-};
 
 const BenefitsSection = () => {
   return (
-    <section id="beneficios" className="py-24 bg-background relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+    <section id="beneficios" className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
       <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
-
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-6 md:mb-8"
         >
-          {/* section label removed */}
-          <h2 className="text-3xl md:text-5xl font-serif mt-3 text-foreground">
-            Por Que Escolher o Piocepse?
+          <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
+            Benefícios <span className="italic text-accent font-normal">exclusivos</span> para você
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
-            Fórmula desenvolvida com ingredientes naturais para cuidar dos seus cabelos com eficiência e carinho.
-          </p>
+          <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
         </motion.div>
 
-        <motion.div
-          className="flex flex-wrap justify-center gap-5 max-w-6xl mx-auto"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-        >
-          {benefits.map((benefit) => (
-            <motion.div
-              key={benefit.title}
-              variants={itemVariants}
-              className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)] xl:w-[220px]"
+        <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
+          <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:text-right lg:pr-4 order-2 lg:order-1">
+            {benefits.slice(0, 3).map((b, i) => {
+              const tops = ["lg:top-[40px]", "lg:top-[280px]", "lg:top-[540px]"];
+              return (
+                <motion.div
+                  key={b.title}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  className={`relative lg:absolute lg:right-4 lg:left-0 group ${tops[i]} ${i === 1 ? "lg:translate-x-8" : ""}`}
+                >
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="relative flex-shrink-0 w-[400px] h-[620px] flex items-center justify-center order-1 lg:order-2">
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
+              viewBox="0 0 400 620"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              <GlowCard
-                glowColor="blue"
-                customSize
-                className="w-full h-full !aspect-auto"
-              >
-                <div className="flex flex-col items-center text-center p-5 relative z-10 h-full">
-                  <benefit.icon className="w-7 h-7 text-primary mb-3" />
-                  <h3 className="font-bold text-base mb-2 text-foreground">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
-              </GlowCard>
+              <g stroke="hsl(var(--accent))" strokeWidth="0.8" opacity="0.25" fill="none" strokeLinecap="round">
+                <path d="M 200 310 Q 70 250, 0 70" />
+                <path d="M 200 310 Q 75 310, 0 310" />
+                <path d="M 200 310 Q 70 370, 0 550" />
+                <path d="M 200 310 Q 330 270, 400 180" />
+                <path d="M 200 310 Q 330 370, 400 440" />
+              </g>
+            </svg>
+
+            <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="relative z-10 w-full h-full"
+            >
+              <TiltImage src={bottleFront} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
             </motion.div>
-          ))}
-        </motion.div>
+          </div>
+
+          <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:pl-4 order-3">
+            {benefits.slice(3).map((b, i) => {
+              const tops = ["lg:top-[150px]", "lg:top-[440px]"];
+              return (
+                <motion.div
+                  key={b.title}
+                  initial={{ opacity: 0, x: 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  className={`relative lg:absolute lg:left-4 lg:right-0 group ${tops[i]} ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                >
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
