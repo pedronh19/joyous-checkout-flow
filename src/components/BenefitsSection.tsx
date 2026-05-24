@@ -72,22 +72,26 @@ const BenefitsSection = () => {
         </motion.div>
 
         <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center"
+          className="flex flex-wrap justify-center gap-5 max-w-6xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
           {benefits.map((benefit) => (
-            <motion.div key={benefit.title} variants={itemVariants} className="h-full">
+            <motion.div
+              key={benefit.title}
+              variants={itemVariants}
+              className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)] xl:w-[220px]"
+            >
               <GlowCard
                 glowColor="blue"
                 customSize
                 className="w-full h-full !aspect-auto"
               >
-                <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
-                  <benefit.icon className="w-8 h-8 text-primary mb-5" />
-                  <h3 className="font-bold text-lg mb-3 text-foreground">
+                <div className="flex flex-col items-center text-center p-5 relative z-10 h-full">
+                  <benefit.icon className="w-7 h-7 text-primary mb-3" />
+                  <h3 className="font-bold text-base mb-2 text-foreground">
                     {benefit.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
