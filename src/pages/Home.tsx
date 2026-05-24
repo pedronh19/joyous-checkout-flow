@@ -86,9 +86,9 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
 import productHero from "@/assets/product-hero.png";
 import bottleFront from "@/assets/bottle-front.png";
-import step1Img from "@/assets/step-1-apply.jpg";
-import step2Img from "@/assets/step-2-wait.jpg";
-import step3Img from "@/assets/step-3-rinse.jpg";
+import step1Img from "@/assets/step-1-hand.png";
+import step2Img from "@/assets/step-2-child.png";
+import step3Img from "@/assets/step-3-woman.png";
 
 const benefits = [
   { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
@@ -280,69 +280,50 @@ const Home = () => {
               <div className="h-px w-20 bg-accent/60 mx-auto" />
             </div>
 
-            {/* Steps with center spine */}
-            <div className="relative space-y-20 md:space-y-28">
-              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent hidden md:block" />
-
+            {/* Steps — 3 cards: text on top, image on bottom */}
+            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
               {[
                 { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
                 { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
-                { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados para o dia a dia.", img: step3Img },
-              ].map((s, i) => {
-                const isLeft = i % 2 === 0;
-                return (
-                  <motion.div
-                    key={s.num}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: i * 0.08 }}
-                    className={`relative flex flex-col md:flex-row items-center gap-10 md:gap-12 ${isLeft ? "" : "md:flex-row-reverse"}`}
-                  >
-                    {/* Text block */}
-                    <div className={`md:w-1/2 ${isLeft ? "md:pr-12 md:text-right" : "md:pl-12 md:text-left"}`}>
-                      <div className="relative inline-block max-w-xl">
-                        <span
-                          aria-hidden
-                          className={`absolute -top-16 md:-top-20 ${isLeft ? "md:-right-6" : "md:-left-6"} text-[8rem] md:text-[10rem] font-serif font-bold text-primary/5 select-none leading-none pointer-events-none`}
-                        >
-                          {s.num}
-                        </span>
-                        <h3 className="relative z-10 font-serif text-2xl md:text-3xl font-semibold text-foreground mb-4">
-                          {s.title}
-                        </h3>
-                        <p className="relative z-10 text-muted-foreground leading-relaxed font-light text-base md:text-lg">
-                          {s.desc}
-                        </p>
-                      </div>
+                { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados.", img: step3Img },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.num}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  className="group relative flex flex-col rounded-3xl bg-background border border-border/60 overflow-hidden hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] hover:border-accent/40 transition-all duration-500"
+                >
+                  {/* Text — top */}
+                  <div className="p-8 md:p-10 pb-4">
+                    <div className="flex items-center gap-3 mb-5">
+                      <span className="font-serif text-sm font-semibold text-accent tracking-[0.2em]">
+                        PASSO {s.num}
+                      </span>
+                      <div className="h-px flex-1 bg-accent/30" />
                     </div>
+                    <h3 className="font-serif text-xl md:text-2xl font-semibold text-foreground mb-3 leading-tight">
+                      {s.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                      {s.desc}
+                    </p>
+                  </div>
 
-                    {/* Center node — refined gold marker */}
-                    <div className="relative z-10 flex-shrink-0">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-card border border-accent/40 shadow-[0_4px_20px_-4px_hsl(var(--accent)/0.4)] ring-4 ring-card">
-                        <span className="font-serif text-sm font-semibold text-accent tracking-wider">
-                          {s.num}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Step image */}
-                    <div className="md:w-1/2 w-full">
-                      <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.25)] aspect-[4/3] group">
-                        <img
-                          src={s.img}
-                          alt={`Passo ${s.num}: ${s.title}`}
-                          loading="lazy"
-                          width={1024}
-                          height={1024}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent pointer-events-none" />
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                  {/* Image — bottom (PNG, transparent) */}
+                  <div className="relative mt-auto h-64 md:h-72 flex items-end justify-center px-6 pb-2">
+                    <img
+                      src={s.img}
+                      alt={`Passo ${s.num}: ${s.title}`}
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                      className="max-h-full w-auto object-contain transition-transform duration-700 group-hover:scale-105 drop-shadow-[0_20px_30px_hsl(var(--primary)/0.15)]"
+                    />
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
