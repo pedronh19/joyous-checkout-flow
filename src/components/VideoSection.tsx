@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, ArrowRight } from "lucide-react";
 import productImage from "@/assets/product-hero.png";
+
 
 interface VideoSectionProps {
   onBuyClick?: () => void;
