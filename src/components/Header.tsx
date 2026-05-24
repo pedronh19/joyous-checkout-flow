@@ -58,7 +58,7 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
           {navLinks.map((link) => (
             <button
               key={link.href}
-              onClick={() => handleClick(link.href)}
+              onClick={() => handleClick(link.href, link.external)}
               className={`text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 ${
                 scrolled
                   ? "text-foreground/70 hover:text-primary"
