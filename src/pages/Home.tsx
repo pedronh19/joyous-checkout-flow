@@ -115,63 +115,96 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Benefits — editorial timeline with gold accents */}
-      <section className="py-12 md:py-16 bg-background relative overflow-hidden">
+      {/* Benefits — radial layout with shampoo at center */}
+      <section className="py-16 md:py-24 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            {/* Product visual */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="relative flex justify-center items-center"
-            >
-              <div className="absolute w-[900px] h-[900px] bg-accent/10 rounded-full blur-3xl" />
-              <div className="relative z-10 w-full max-w-[1400px] aspect-[4/5] scale-110 lg:scale-125 origin-center">
+          {/* Section Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16 md:mb-20"
+          >
+            <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
+              Benefícios <span className="italic text-accent font-normal">exclusivos</span> para você
+            </h2>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
+          </motion.div>
+
+          {/* Radial Layout */}
+          <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
+            {/* Left Side — 3 benefits */}
+            <div className="flex-1 flex flex-col gap-12 lg:gap-16 z-10 w-full lg:text-right order-2 lg:order-1">
+              {benefits.slice(0, 3).map((b, i) => (
+                <motion.div
+                  key={b.title}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  className={`relative ${i === 1 ? "lg:translate-x-8" : ""}`}
+                >
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2">{b.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Center — shampoo with SVG connectors */}
+            <div className="relative flex-shrink-0 w-72 h-[500px] flex items-center justify-center order-1 lg:order-2">
+              {/* SVG Connecting Lines */}
+              <svg
+                className="absolute inset-0 w-full h-full hidden lg:block overflow-visible pointer-events-none"
+                style={{ zIndex: 0 }}
+                aria-hidden="true"
+              >
+                {/* Left connections (3) */}
+                <path d="M -120 80 Q 20 80 110 200" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M -60 250 Q 60 250 120 250" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M -120 420 Q 20 420 110 300" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                {/* Right connections (2) */}
+                <path d="M 410 160 Q 260 160 180 230" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+                <path d="M 410 340 Q 260 340 180 270" stroke="hsl(var(--accent))" strokeWidth="1" fill="none" opacity="0.35" strokeDasharray="4 4" />
+              </svg>
+
+              {/* Soft glow */}
+              <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
+
+              {/* Shampoo */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+                className="relative z-10 w-full h-full"
+              >
                 <TiltImage src={productHero} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
 
-
-            {/* Content */}
-            <div className="flex flex-col">
-              <header className="mb-10">
-                <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
-                  Benefícios <span className="italic text-accent font-normal">exclusivos</span> <br className="hidden md:block" /> para você
-                </h2>
-              </header>
-
-              <div className="relative">
-                <div className="absolute left-[7px] top-2 bottom-2 w-px bg-accent/30" />
-                <ul className="space-y-7 relative">
-                  {benefits.map((b, i) => (
-                    <motion.li
-                      key={i}
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.08 }}
-                      className="flex gap-5"
-                    >
-                      <div className="relative z-10 flex-shrink-0">
-                        <div className="w-[14px] h-[14px] rounded-full bg-accent ring-4 ring-background shadow-sm mt-1.5" />
-                      </div>
-                      <div className="flex flex-col">
-                        <h3 className="text-foreground font-semibold text-base md:text-lg leading-snug">{b.title}</h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mt-1">{b.desc}</p>
-                      </div>
-
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
+            {/* Right Side — 2 benefits */}
+            <div className="flex-1 flex flex-col gap-16 lg:gap-24 z-10 w-full order-3">
+              {benefits.slice(3).map((b, i) => (
+                <motion.div
+                  key={b.title}
+                  initial={{ opacity: 0, x: 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  className={`relative ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                >
+                  <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2">{b.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
       </section>
+
 
       {/* How it works — vertical editorial cards */}
       <section className="py-20 md:py-24 bg-card">
