@@ -22,18 +22,19 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   const handleLeave = () => { x.set(0); y.set(0); };
 
   return (
-    <div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      style={{ perspective: 1200 }}
-      className="w-full h-full"
-    >
+    <div className="relative w-full h-full" style={{ perspective: 1200 }}>
+      {/* Enlarged invisible hit area to expand the tilt detection radius */}
+      <div
+        ref={ref}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        className="absolute -inset-40 z-20"
+      />
       <motion.img
         src={src}
         alt={alt}
         style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
-        className="w-full h-full object-contain drop-shadow-2xl will-change-transform"
+        className="relative w-full h-full object-contain drop-shadow-2xl will-change-transform pointer-events-none"
       />
     </div>
   );
