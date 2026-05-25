@@ -1,5 +1,6 @@
 import { Heart, Mail, Phone, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import logo from "@/assets/logo-piocepse.png";
 
 interface FooterProps {
   onBuyClick?: () => void;
@@ -15,9 +16,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
 
             <div className="space-y-8">
               <Link to="/" className="block">
-                <h2 className="font-serif text-5xl md:text-6xl font-black tracking-tight text-gradient-gold italic leading-none">
-                  PIOCEPSE
-                </h2>
+                <img src={logo} alt="Piocepse" className="h-16 md:h-20 w-auto" />
               </Link>
               <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-md font-light">
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
