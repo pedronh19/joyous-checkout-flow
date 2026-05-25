@@ -1,5 +1,6 @@
 import { Heart, Mail, Phone, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import logo from "@/assets/logo-piocepse.png";
 
 interface FooterProps {
   onBuyClick?: () => void;
