@@ -63,33 +63,33 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           {/* Navigation Links Panel */}
           <div className="lg:w-3/5 p-8 md:p-12 lg:px-16 lg:py-20 flex flex-col sm:flex-row sm:justify-start gap-8 sm:gap-16">
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#F5F0E0] mb-4">Produto</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#FFFFFF] mb-4">Produto</h4>
               <ul className="space-y-2">
-                <li><Link to="/produto" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
+                <li><Link to="/produto" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Sobre o produto</Link></li>
                 <li>
                   {onBuyClick ? (
-                    <button onClick={onBuyClick} className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px] text-left">Comprar online</button>
+                    <button onClick={onBuyClick} className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px] text-left">Comprar online</button>
                   ) : (
-                    <Link to="/vendas" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Comprar online</Link>
+                    <Link to="/vendas" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Comprar online</Link>
                   )}
                 </li>
-                <li><Link to="/farmacias" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Farmácias</Link></li>
+                <li><Link to="/farmacias" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Farmácias</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#F5F0E0] mb-4">Saiba mais</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#FFFFFF] mb-4">Saiba mais</h4>
               <ul className="space-y-2">
-                <li><Link to="/blog" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Blog</Link></li>
-                <li><Link to="/depoimentos" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
-                <li><Link to="/" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Início</Link></li>
+                <li><Link to="/blog" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Blog</Link></li>
+                <li><Link to="/depoimentos" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Depoimentos</Link></li>
+                <li><Link to="/" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Início</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#F5F0E0] mb-4">Suporte</h4>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#FFFFFF] mb-4">Suporte</h4>
               <ul className="space-y-2">
-                <li><Link to="/contato" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Contato</Link></li>
-                <li><Link to="/politica-de-privacidade" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Privacidade</Link></li>
-                <li><Link to="/termos-de-uso" className="text-[#E5C879] hover:text-[#FFD700] transition-colors duration-200 text-[15px]">Termos de uso</Link></li>
+                <li><Link to="/contato" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Contato</Link></li>
+                <li><Link to="/politica-de-privacidade" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Privacidade</Link></li>
+                <li><Link to="/termos-de-uso" className="text-[#CBD5E1] hover:text-[#FFFFFF] transition-colors duration-200 text-[15px]">Termos de uso</Link></li>
               </ul>
             </div>
           </div>
@@ -97,10 +97,10 @@ const Footer = ({ onBuyClick }: FooterProps) => {
 
         {/* Footer Bar */}
         <div className="border-t border-accent/10 py-8 px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[#F5F0E0] text-sm flex items-center gap-1.5">
-            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-[#FFD700] fill-[#FFD700]" /> no Brasil
+          <p className="text-[#FFFFFF] text-sm flex items-center gap-1.5">
+            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5 text-[#FFFFFF] fill-[#FFFFFF]" /> no Brasil
           </p>
-          <p className="text-[#F5F0E0] text-xs tracking-widest uppercase">
+          <p className="text-[#FFFFFF] text-xs tracking-widest uppercase">
             Todos os direitos reservados
           </p>
         </div>
