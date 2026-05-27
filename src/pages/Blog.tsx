@@ -1,16 +1,16 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
 import blogCover from "@/assets/blog-cover.png";
 import blogCoverPiocepse from "@/assets/blog-cover-piocepse.png";
+import blogCoverVender from "@/assets/blog-cover-vender.png";
 
 const articles = [
   {
     title: "Quero vender Piocepse",
     summary:
       "Guia completo para farmácias, distribuidores e revendedores interessados em comercializar o Shampoo Piocepse. Conheça as condições, margens e o suporte oferecido para parceiros comerciais.",
-    cover: blogCover,
+    cover: blogCoverVender,
     file: "/blogs/quero-vender-piocepse.pdf",
   },
   {
@@ -30,9 +30,6 @@ const articles = [
 ];
 
 const Blog = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const active = openIndex !== null ? articles[openIndex] : null;
-
   return (
     <>
       <section className="relative overflow-hidden py-24" style={{ background: "var(--gradient-hero)" }}>
@@ -74,10 +71,11 @@ const Blog = () => {
                 transition={{ delay: i * 0.08 }}
                 className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow group flex flex-col"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(i)}
-                  className="relative h-44 w-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary"
+                <a
+                  href={a.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative h-44 w-full overflow-hidden block focus:outline-none focus:ring-2 focus:ring-primary"
                   aria-label={`Ler ${a.title}`}
                 >
                   <img
@@ -85,15 +83,16 @@ const Blog = () => {
                     alt={a.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </button>
+                </a>
                 <div className="p-6 flex flex-col flex-1">
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(i)}
+                  <a
+                    href={a.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-left font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"
                   >
                     {a.title}
-                  </button>
+                  </a>
                   <p className="text-sm text-muted-foreground mb-4 flex-1">{a.summary}</p>
                   <div className="flex items-center gap-4">
                     <a
@@ -110,36 +109,9 @@ const Blog = () => {
           </div>
         </div>
       </section>
-
-      <Dialog open={openIndex !== null} onOpenChange={(o) => !o && setOpenIndex(null)}>
-        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 flex flex-col">
-          <DialogHeader className="px-6 pt-6 pb-3 border-b">
-            <DialogTitle className="pr-8">{active?.title}</DialogTitle>
-          </DialogHeader>
-          <div className="flex-1 overflow-hidden bg-muted">
-            {active && (
-              <iframe
-                src={`${active.file}#view=FitH`}
-                title={active.title}
-                className="w-full h-full"
-              />
-            )}
-          </div>
-          <div className="px-6 py-3 border-t flex justify-end">
-            {active && (
-              <a
-                href={active.file}
-                download
-                className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
-              >
-                <Download className="w-3.5 h-3.5" /> Baixar PDF
-              </a>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
     </>
   );
 };
+
 
 export default Blog;
