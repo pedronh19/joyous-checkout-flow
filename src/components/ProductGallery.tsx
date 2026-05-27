@@ -1,13 +1,21 @@
-import gallery1 from "@/assets/product-gallery-1.jpg";
-import gallery2 from "@/assets/product-gallery-2.jpg";
-import gallery3 from "@/assets/product-gallery-3.jpg";
-import gallery4 from "@/assets/product-gallery-4.jpg";
+import gallery1 from "@/assets/product-gallery-new-1.png";
+import gallery2 from "@/assets/product-gallery-new-2.png";
+import gallery3 from "@/assets/product-gallery-new-3.png";
+import gallery4 from "@/assets/product-gallery-new-4.png";
+import gallery5 from "@/assets/product-gallery-new-5.png";
+import gallery6 from "@/assets/product-gallery-new-6.png";
+import gallery7 from "@/assets/product-gallery-new-7.png";
+import gallery8 from "@/assets/product-gallery-new-8.png";
 
 const images = [
-  { src: gallery1, alt: "Shampoo Piocepse - Frasco premium com extrato de Neem" },
-  { src: gallery2, alt: "Shampoo Piocepse em uso - Espuma rica e cremosa" },
-  { src: gallery3, alt: "Shampoo Piocepse - Ingredientes naturais com Neem" },
-  { src: gallery4, alt: "Shampoo Piocepse - Composição com toalha e pente" },
+  { src: gallery1, alt: "Aplicação do Shampoo Piocepse com espuma durante a lavagem" },
+  { src: gallery2, alt: "Frasco do Shampoo Piocepse apoiado sobre folhas de neem" },
+  { src: gallery3, alt: "Frasco do Shampoo Piocepse em destaque sobre superfície clara" },
+  { src: gallery4, alt: "Shampoo Piocepse sendo segurado com gotas e espuma" },
+  { src: gallery5, alt: "Shampoo Piocepse em cenário natural com folhas e água" },
+  { src: gallery6, alt: "Frasco do Shampoo Piocepse em fundo claro de estúdio" },
+  { src: gallery7, alt: "Shampoo Piocepse inclinado com gotas de água sobre fundo neutro" },
+  { src: gallery8, alt: "Shampoo Piocepse suspenso em composição minimalista" },
 ];
 
 const tripled = [...images, ...images, ...images];
