@@ -1,29 +1,30 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Download, Eye } from "lucide-react";
+import { Download } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import blogCover from "@/assets/blog-cover.png";
+import blogCoverPiocepse from "@/assets/blog-cover-piocepse.png";
 
 const articles = [
   {
     title: "Quero vender Piocepse",
     summary:
       "Guia completo para farmácias, distribuidores e revendedores interessados em comercializar o Shampoo Piocepse. Conheça as condições, margens e o suporte oferecido para parceiros comerciais.",
-    category: "Parcerias",
+    cover: blogCover,
     file: "/blogs/quero-vender-piocepse.pdf",
   },
   {
     title: "Por que escolher Piocepse",
     summary:
       "Entenda os diferenciais do Shampoo Piocepse: fórmula com extrato de Neem, ação eficaz contra piolhos, caspa e seborreia, e o cuidado completo com o couro cabeludo da sua família.",
-    category: "Diferenciais",
+    cover: blogCoverPiocepse,
     file: "/blogs/por-que-escolher-piocepse.pdf",
   },
   {
     title: "Modo de uso do shampoo Piocepse",
     summary:
       "Passo a passo detalhado para aplicar corretamente o Shampoo Piocepse e potencializar seus resultados. Aprenda a frequência ideal e os cuidados durante o tratamento.",
-    category: "Modo de uso",
+    cover: blogCover,
     file: "/blogs/modo-de-uso-piocepse.pdf",
   },
 ];
@@ -80,13 +81,10 @@ const Blog = () => {
                   aria-label={`Ler ${a.title}`}
                 >
                   <img
-                    src={blogCover}
+                    src={a.cover}
                     alt={a.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 left-3 text-xs font-semibold text-primary bg-background/90 backdrop-blur px-3 py-1 rounded-full">
-                    {a.category}
-                  </span>
                 </button>
                 <div className="p-6 flex flex-col flex-1">
                   <button
@@ -98,17 +96,10 @@ const Blog = () => {
                   </button>
                   <p className="text-sm text-muted-foreground mb-4 flex-1">{a.summary}</p>
                   <div className="flex items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => setOpenIndex(i)}
-                      className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
-                    >
-                      <Eye className="w-3.5 h-3.5" /> Ler online
-                    </button>
                     <a
                       href={a.file}
                       download
-                      className="text-sm font-medium text-muted-foreground inline-flex items-center gap-1.5 hover:text-primary hover:underline"
+                      className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
                     >
                       <Download className="w-3.5 h-3.5" /> Baixar PDF
                     </a>
