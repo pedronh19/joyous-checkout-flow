@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Download, Eye } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import blogCover from "@/assets/blog-cover.png";
 
 const articles = [
   {
@@ -26,6 +29,9 @@ const articles = [
 ];
 
 const Blog = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const active = openIndex !== null ? articles[openIndex] : null;
+
   return (
     <>
       <section className="relative overflow-hidden py-24" style={{ background: "var(--gradient-hero)" }}>
@@ -48,7 +54,7 @@ const Blog = () => {
                 <span className="text-gradient-gold">Blog</span>
               </h1>
               <p className="text-lg text-primary-foreground/60 font-light">
-                Materiais oficiais Piocepse disponíveis para download em PDF.
+                Materiais oficiais Piocepse. Clique para ler ou baixe em PDF.
               </p>
             </motion.div>
           </div>
@@ -67,29 +73,80 @@ const Blog = () => {
                 transition={{ delay: i * 0.08 }}
                 className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow group flex flex-col"
               >
-                <div className="h-40 bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
-                  <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(i)}
+                  className="relative h-44 w-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary"
+                  aria-label={`Ler ${a.title}`}
+                >
+                  <img
+                    src={blogCover}
+                    alt={a.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3 left-3 text-xs font-semibold text-primary bg-background/90 backdrop-blur px-3 py-1 rounded-full">
                     {a.category}
                   </span>
-                </div>
+                </button>
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                    {a.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4 flex-1">{a.summary}</p>
-                  <a
-                    href={a.file}
-                    download
-                    className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(i)}
+                    className="text-left font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"
                   >
-                    <Download className="w-3.5 h-3.5" /> Baixar PDF
-                  </a>
+                    {a.title}
+                  </button>
+                  <p className="text-sm text-muted-foreground mb-4 flex-1">{a.summary}</p>
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(i)}
+                      className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
+                    >
+                      <Eye className="w-3.5 h-3.5" /> Ler online
+                    </button>
+                    <a
+                      href={a.file}
+                      download
+                      className="text-sm font-medium text-muted-foreground inline-flex items-center gap-1.5 hover:text-primary hover:underline"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Baixar PDF
+                    </a>
+                  </div>
                 </div>
               </motion.article>
             ))}
           </div>
         </div>
       </section>
+
+      <Dialog open={openIndex !== null} onOpenChange={(o) => !o && setOpenIndex(null)}>
+        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 flex flex-col">
+          <DialogHeader className="px-6 pt-6 pb-3 border-b">
+            <DialogTitle className="pr-8">{active?.title}</DialogTitle>
+          </DialogHeader>
+          <div className="flex-1 overflow-hidden bg-muted">
+            {active && (
+              <iframe
+                src={`${active.file}#view=FitH`}
+                title={active.title}
+                className="w-full h-full"
+              />
+            )}
+          </div>
+          <div className="px-6 py-3 border-t flex justify-end">
+            {active && (
+              <a
+                href={active.file}
+                download
+                className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
+              >
+                <Download className="w-3.5 h-3.5" /> Baixar PDF
+              </a>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 };
