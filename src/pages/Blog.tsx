@@ -4,13 +4,14 @@ import { Download } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import blogCover from "@/assets/blog-cover.png";
 import blogCoverPiocepse from "@/assets/blog-cover-piocepse.png";
+import blogCoverVender from "@/assets/blog-cover-vender.png";
 
 const articles = [
   {
     title: "Quero vender Piocepse",
     summary:
       "Guia completo para farmácias, distribuidores e revendedores interessados em comercializar o Shampoo Piocepse. Conheça as condições, margens e o suporte oferecido para parceiros comerciais.",
-    cover: blogCover,
+    cover: blogCoverVender,
     file: "/blogs/quero-vender-piocepse.pdf",
   },
   {
