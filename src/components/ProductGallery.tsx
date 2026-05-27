@@ -10,11 +10,11 @@ import gallery8 from "@/assets/product-gallery-new-8.png";
 const images = [
   { src: gallery1, alt: "Aplicação do Shampoo Piocepse com espuma durante a lavagem" },
   { src: gallery2, alt: "Frasco do Shampoo Piocepse apoiado sobre folhas de neem" },
+  { src: gallery7, alt: "Shampoo Piocepse inclinado com gotas de água sobre fundo neutro" },
   { src: gallery3, alt: "Frasco do Shampoo Piocepse em destaque sobre superfície clara" },
   { src: gallery4, alt: "Shampoo Piocepse sendo segurado com gotas e espuma" },
   { src: gallery5, alt: "Shampoo Piocepse em cenário natural com folhas e água" },
   { src: gallery6, alt: "Frasco do Shampoo Piocepse em fundo claro de estúdio" },
-  { src: gallery7, alt: "Shampoo Piocepse inclinado com gotas de água sobre fundo neutro" },
   { src: gallery8, alt: "Shampoo Piocepse suspenso em composição minimalista" },
 ];
 
