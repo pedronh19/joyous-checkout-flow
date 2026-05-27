@@ -1,42 +1,27 @@
 import { motion } from "framer-motion";
-import { Calendar, ArrowRight } from "lucide-react";
+import { Download } from "lucide-react";
 
 const articles = [
   {
-    title: "Como identificar piolhos e lêndeas no cabelo",
-    summary: "Aprenda a reconhecer os sinais de infestação por piolhos e saiba como agir rapidamente para resolver o problema.",
-    date: "10 Abr 2026",
-    category: "Prevenção",
+    title: "Quero vender Piocepse",
+    summary:
+      "Guia completo para farmácias, distribuidores e revendedores interessados em comercializar o Shampoo Piocepse. Conheça as condições, margens e o suporte oferecido para parceiros comerciais.",
+    category: "Parcerias",
+    file: "/blogs/quero-vender-piocepse.pdf",
   },
   {
-    title: "Extrato de Neem: o poder da natureza contra piolhos",
-    summary: "Descubra como o Neem tem sido utilizado há séculos como inseticida natural e por que ele é tão eficaz no combate a piolhos.",
-    date: "05 Abr 2026",
-    category: "Ingredientes",
+    title: "Por que escolher Piocepse",
+    summary:
+      "Entenda os diferenciais do Shampoo Piocepse: fórmula com extrato de Neem, ação eficaz contra piolhos, caspa e seborreia, e o cuidado completo com o couro cabeludo da sua família.",
+    category: "Diferenciais",
+    file: "/blogs/por-que-escolher-piocepse.pdf",
   },
   {
-    title: "5 mitos sobre piolhos que você precisa parar de acreditar",
-    summary: "Separamos os fatos da ficção quando o assunto é piolho. Confira as verdades por trás dos mitos mais comuns.",
-    date: "28 Mar 2026",
-    category: "Educação",
-  },
-  {
-    title: "Cuidados capilares para crianças em idade escolar",
-    summary: "Dicas práticas para manter os cabelos das crianças limpos, saudáveis e protegidos durante o período escolar.",
-    date: "20 Mar 2026",
-    category: "Cuidados",
-  },
-  {
-    title: "Caspa vs. Lêndeas: como diferenciar",
-    summary: "Muitas pessoas confundem caspa com lêndeas. Aprenda a distinguir cada uma e escolher o tratamento correto.",
-    date: "12 Mar 2026",
-    category: "Saúde",
-  },
-  {
-    title: "Por que o shampoo comum não elimina piolhos",
-    summary: "Entenda por que shampoos convencionais são ineficazes contra piolhos e lêndeas e qual é a alternativa ideal.",
-    date: "05 Mar 2026",
-    category: "Tratamento",
+    title: "Modo de uso do shampoo Piocepse",
+    summary:
+      "Passo a passo detalhado para aplicar corretamente o Shampoo Piocepse e potencializar seus resultados. Aprenda a frequência ideal e os cuidados durante o tratamento.",
+    category: "Modo de uso",
+    file: "/blogs/modo-de-uso-piocepse.pdf",
   },
 ];
 
@@ -63,7 +48,7 @@ const Blog = () => {
                 <span className="text-gradient-gold">Blog</span>
               </h1>
               <p className="text-lg text-primary-foreground/60 font-light">
-                Artigos informativos sobre piolhos, cuidados capilares e prevenção.
+                Materiais oficiais Piocepse disponíveis para download em PDF.
               </p>
             </motion.div>
           </div>
@@ -80,24 +65,25 @@ const Blog = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow group"
+                className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow group flex flex-col"
               >
                 <div className="h-40 bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
                   <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
                     {a.category}
                   </span>
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-2 text-muted-foreground text-xs mb-3">
-                    <Calendar className="w-3.5 h-3.5" /> {a.date}
-                  </div>
+                <div className="p-6 flex flex-col flex-1">
                   <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {a.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground mb-4">{a.summary}</p>
-                  <span className="text-sm font-medium text-primary inline-flex items-center gap-1 cursor-pointer">
-                    Ler mais <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  <p className="text-sm text-muted-foreground mb-4 flex-1">{a.summary}</p>
+                  <a
+                    href={a.file}
+                    download
+                    className="text-sm font-medium text-primary inline-flex items-center gap-1.5 hover:underline"
+                  >
+                    <Download className="w-3.5 h-3.5" /> Baixar PDF
+                  </a>
                 </div>
               </motion.article>
             ))}
