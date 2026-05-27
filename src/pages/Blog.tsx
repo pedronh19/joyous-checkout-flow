@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
 import blogCover from "@/assets/blog-cover.png";
 import blogCoverPiocepse from "@/assets/blog-cover-piocepse.png";
 import blogCoverVender from "@/assets/blog-cover-vender.png";
