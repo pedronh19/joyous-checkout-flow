@@ -16,14 +16,14 @@ const articles = [
   {
     title: "Por que escolher Piocepse",
     summary:
-      "Entenda os diferenciais do Shampoo Piocepse: fórmula com extrato de Neem, ação eficaz contra piolhos, caspa e seborreia, e o cuidado completo com o couro cabeludo da sua família.",
+      "Entenda os diferenciais do Shampoo Piocepse: fórmula com componentes naturais, ação eficaz contra piolhos, caspa e seborreia, cabelo oleoso e o cuidado completo com o couro cabeludo da sua família.",
     cover: blogCoverPiocepse,
     file: "/blogs/por-que-escolher-piocepse.pdf",
   },
   {
     title: "Modo de uso do shampoo Piocepse",
     summary:
-      "Passo a passo detalhado para aplicar corretamente o Shampoo Piocepse e potencializar seus resultados. Aprenda a frequência ideal e os cuidados durante o tratamento.",
+      "Passo a passo detalhado para aplicar corretamente o Shampoo Piocepse e potencializar seus resultados. Aprenda sobre os cuidados durante o tratamento.",
     cover: blogCover,
     file: "/blogs/modo-de-uso-piocepse.pdf",
   },
