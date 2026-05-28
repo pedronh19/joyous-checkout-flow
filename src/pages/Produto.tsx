@@ -73,51 +73,52 @@ const Produto = () => {
       <ProductGallery />
 
       {/* 4. Como usar? */}
-      <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute top-1/4 -left-20 w-96 h-96 rounded-full bg-primary/15 blur-3xl"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 12, repeat: Infinity, delay: 3 }}
-          className="absolute bottom-1/4 -right-20 w-96 h-96 rounded-full bg-accent/15 blur-3xl"
-        />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-14">
-            <span className="inline-block glass-card text-primary-foreground/90 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-              Modo de uso
-            </span>
-            <h2 className="text-3xl md:text-5xl font-serif text-primary-foreground">
-              Como <span className="text-gradient-gold">usar?</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {howItWorks.map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="relative glass-card rounded-2xl overflow-hidden border border-primary-foreground/10 flex flex-col"
-              >
-                <div className="p-7 pb-5">
-                  <div className="text-5xl font-serif text-gradient-gold mb-4">{s.step}</div>
-                  <h3 className="text-lg font-bold text-primary-foreground mb-3">{s.title}</h3>
-                  <p className="text-sm text-primary-foreground/60 leading-relaxed">{s.desc}</p>
-                </div>
-                <div className="mt-auto aspect-[4/3] overflow-hidden">
-                  <img
-                    src={s.image}
-                    alt={s.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </motion.div>
-            ))}
+      <section className="py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-10 md:mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground tracking-tight mb-4">
+                Como <span className="italic text-accent font-normal">funciona</span>?
+              </h2>
+              <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
+            </div>
+
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-8">
+              {howItWorks.map((s, i) => (
+                <motion.div
+                  key={s.num}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  className="group relative flex flex-col rounded-2xl bg-background border border-border/60 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] hover:border-accent/40 transition-all duration-500"
+                >
+                  <span className="absolute top-0 left-6 -translate-y-1/2 z-10 bg-accent text-accent-foreground px-3 py-1 rounded-full shadow-lg text-[10px] font-bold tracking-[0.2em] uppercase font-sans">
+                    Passo {s.num}
+                  </span>
+
+                  <div className="px-5 md:px-6 pt-7 md:pt-8 pb-2">
+                    <h3 className="font-serif text-lg md:text-xl text-foreground mb-2 leading-tight">
+                      {s.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm">
+                      {s.desc}
+                    </p>
+                  </div>
+
+                  <div className="relative mt-auto h-40 md:h-44 overflow-hidden rounded-b-2xl">
+                    <img
+                      src={s.img}
+                      alt={`Passo ${s.num}: ${s.title}`}
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                      className="absolute inset-0 w-full h-full object-contain object-bottom transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
