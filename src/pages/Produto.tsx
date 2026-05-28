@@ -6,9 +6,9 @@ import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
-import howtoStep1 from "@/assets/howto-step1.jpg";
-import howtoStep2 from "@/assets/howto-step2.jpg";
-import howtoStep3 from "@/assets/howto-step3.jpg";
+import step1Img from "@/assets/step-1-hand.png";
+import step2Img from "@/assets/step-2-child.png";
+import step3Img from "@/assets/step-3-woman.png";
 import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
 
 const howItWorks = [
