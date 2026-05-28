@@ -22,7 +22,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 to="/"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="block ml-2 md:ml-4 mt-4 md:mt-6 -mb-6 md:-mb-10"
-              >
+                className="block ml-2 md:ml-4 mt-2 md:mt-3 -mb-6 md:-mb-10"
                 <img src={logo} alt="Piocepse" className="h-40 md:h-52 w-auto" />
               </Link>
 
