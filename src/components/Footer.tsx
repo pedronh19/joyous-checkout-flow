@@ -17,20 +17,20 @@ const Footer = ({ onBuyClick }: FooterProps) => {
         <div className="flex flex-col lg:flex-row">
           {/* CTA / Brand Panel */}
           <div className="lg:w-2/5 px-8 md:px-16 lg:px-20 pt-8 pb-8 md:pb-12 lg:pb-16">
-            <div className="space-y-6">
+            <div className="space-y-4">
               <Link
                 to="/"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="block ml-2 md:ml-4"
-
+                className="block ml-2 md:ml-4 -mb-6 md:-mb-10"
               >
                 <img src={logo} alt="Piocepse" className="h-40 md:h-52 w-auto" />
               </Link>
 
               <p className="text-sm leading-relaxed max-w-md font-light text-black">
-
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
+
+
               <div className="flex gap-3">
                 <a
                   href="https://www.instagram.com/piocepse/"
