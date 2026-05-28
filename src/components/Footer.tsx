@@ -23,8 +23,9 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="block"
               >
-                <img src={logo} alt="Piocepse" className="h-24 md:h-28 w-auto" />
+                <img src={logo} alt="Piocepse" className="h-32 md:h-40 w-auto" />
               </Link>
+
               <p className="text-sm leading-relaxed max-w-md font-light" style={{ color: BLUE_BRIGHT }}>
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
