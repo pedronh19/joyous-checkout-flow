@@ -252,42 +252,6 @@ const Produto = () => {
         </div>
       </section>
 
-      {/* 7. Segurança e eficácia */}
-      <section className="py-24 bg-background relative overflow-hidden">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground">
-              Segurança e <span className="text-gradient-gold">eficácia</span>
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Um produto desenvolvido com rigor científico e aprovado pelos principais órgãos reguladores.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto justify-items-center">
-            {safety.map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="h-full w-full"
-              >
-                <GlowCard glowColor="blue" customSize className="w-full h-full !aspect-auto">
-                  <div className="flex flex-col items-center text-center p-6 relative z-10 h-full">
-                    <s.icon className="w-8 h-8 text-primary mb-5" />
-                    <h3 className="font-bold text-lg mb-3 text-foreground">{s.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-                  </div>
-                </GlowCard>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 8. CTA final - Pronto para resolver seu problema? */}
       <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <motion.div
