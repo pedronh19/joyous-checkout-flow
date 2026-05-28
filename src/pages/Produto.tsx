@@ -176,7 +176,21 @@ const Produto = () => {
       <ProductGallery />
 
       {/* 4. Como usar? */}
-      <section className="py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
+      <section className="relative py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
+        {/* Ondulação divisória vinda da seção anterior */}
+        <div className="absolute top-0 left-0 right-0 -translate-y-full leading-[0] pointer-events-none z-10">
+          <svg
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+            className="w-full h-[60px] md:h-[100px] block"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,50 C360,0 1080,100 1440,50 L1440,100 L0,100 Z"
+              fill="hsl(var(--card))"
+            />
+          </svg>
+        </div>
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10 md:mb-14">
