@@ -24,10 +24,11 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 className="block ml-2 md:ml-4"
 
               >
-                <img src={logo} alt="Piocepse" className="h-32 md:h-40 w-auto" />
+                <img src={logo} alt="Piocepse" className="h-40 md:h-52 w-auto" />
               </Link>
 
-              <p className="text-sm leading-relaxed max-w-md font-light" style={{ color: BLUE_BRIGHT }}>
+              <p className="text-sm leading-relaxed max-w-md font-light text-black">
+
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
               <div className="flex gap-3">
@@ -103,9 +104,10 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           <p className="text-sm flex items-center gap-1.5" style={{ color: NAVY_DEEP }}>
             © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5" style={{ color: BLUE_BRIGHT, fill: BLUE_BRIGHT }} /> no Brasil
           </p>
-          <p className="text-xs tracking-widest uppercase" style={{ color: BLUE_BRIGHT }}>
+          <p className="text-xs tracking-widest uppercase text-black">
             Todos os direitos reservados
           </p>
+
         </div>
       </div>
     </footer>
