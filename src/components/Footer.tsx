@@ -8,8 +8,9 @@ interface FooterProps {
 
 // Logo blues
 const NAVY_DEEP = "#0F1B3D";
+const NAVY_DEEP = "#0F1B3D";
 const BLUE_BRIGHT = "#0F3A8A";
-
+const BLUE_LIGHT = "#2EA7E0";
 const Footer = ({ onBuyClick }: FooterProps) => {
   return (
     <footer className="w-full bg-white border-t border-slate-200 overflow-hidden" style={{ color: NAVY_DEEP }}>
