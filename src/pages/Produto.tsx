@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Check, X, ArrowRight, MapPin, ShoppingCart, FlaskConical, Award, Baby } from "lucide-react";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import { Check, X, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
