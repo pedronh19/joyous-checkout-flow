@@ -12,9 +12,9 @@ import step3Img from "@/assets/step-3-woman.png";
 import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
 
 const howItWorks = [
-  { step: "01", title: "Aplique o shampoo", desc: "Passe o shampoo antipiolhos em toda a cabeça, massageie bem e deixe-o penetrar no couro cabeludo.", image: howtoStep1 },
-  { step: "02", title: "Deixe agir 30 minutos", desc: "Aguarde 30 minutos para o shampoo fazer sua mágica e agir contra piolhos, lêndeas, caspa e oleosidade.", image: howtoStep2 },
-  { step: "03", title: "Enxágue e seque", desc: "Lave o cabelo, seque e veja seu cabelo perfeito: livre de piolhos, lêndeas e caspa, e com brilho e frescor renovados!", image: howtoStep3 },
+  { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
+  { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
+  { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados.", img: step3Img },
 ];
 
 const comparison = [
