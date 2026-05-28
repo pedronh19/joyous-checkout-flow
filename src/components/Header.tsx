@@ -69,7 +69,7 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
             </button>
           ))}
 
-          ))}
+
           <button
             onClick={onBuyClick}
             className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-extrabold uppercase tracking-wide transition-all hover:scale-105 hover:shadow-lg"
