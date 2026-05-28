@@ -28,7 +28,8 @@ const InstitutionalLayout = () => {
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-2 shrink-0"
+            className="flex items-center gap-2 shrink-0 ml-2 md:ml-4"
+
           >
             <img src={logo} alt="Piocepse" className="h-16 md:h-20 w-auto max-w-none" />
 
