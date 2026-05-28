@@ -80,6 +80,17 @@ const InstitutionalLayout = () => {
             </button>
           </div>
         </div>
+
+        {/* Mobile menu */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="lg:hidden bg-card border-b border-border overflow-hidden"
+            >
+              <nav className="container mx-auto px-4 py-4 flex flex-col gap-3">
                 {navLinks.map((link) => (
                   <NavLink
                     key={link.to}
@@ -92,18 +103,6 @@ const InstitutionalLayout = () => {
                       setMobileOpen(false);
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className={({ isActive }) =>
-                      `text-sm font-medium py-2 transition-colors ${
-                        isActive ? "text-primary" : "text-muted-foreground"
-                      }`
-                    }
-                  >
-                    {link.label}
-                  </NavLink>
-                ))}
-
-                    end={link.to === "/"}
-                    onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       `text-sm font-medium py-2 transition-colors ${
                         isActive ? "text-primary" : "text-muted-foreground"
@@ -126,6 +125,7 @@ const InstitutionalLayout = () => {
           )}
         </AnimatePresence>
       </header>
+
 
       {/* Page content */}
       <main className="flex-1 pt-16">
