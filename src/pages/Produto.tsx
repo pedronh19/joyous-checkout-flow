@@ -69,9 +69,10 @@ const Produto = () => {
             aria-hidden="true"
           >
             <path
-              d="M0,40 C240,100 480,0 720,40 C960,80 1200,20 1440,60 L1440,100 L0,100 Z"
+              d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"
               fill="hsl(var(--background))"
             />
+
           </svg>
         </div>
       </section>
