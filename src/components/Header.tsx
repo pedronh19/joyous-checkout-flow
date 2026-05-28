@@ -49,7 +49,8 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between h-24">
-        <button onClick={() => { navigate("/"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="cursor-pointer">
+        <button onClick={() => { navigate("/"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="cursor-pointer ml-2 md:ml-4">
+
           <img src={logo} alt="Piocepse" className="h-20 md:h-24 lg:h-28" />
 
         </button>
