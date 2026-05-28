@@ -30,7 +30,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 Shampoo com Extrato de Neem para limpeza profunda, auxiliando no combate a piolhos, caspa e oleosidade.
               </p>
 
-              </p>
+
               <div className="flex gap-3">
                 <a
                   href="https://www.instagram.com/piocepse/"
