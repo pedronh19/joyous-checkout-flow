@@ -8,7 +8,7 @@ interface FooterProps {
 
 // Logo blues
 const NAVY_DEEP = "#0F1B3D";
-const BLUE_BRIGHT = "#1E5BB8";
+const BLUE_BRIGHT = "#0F3A8A";
 
 const Footer = ({ onBuyClick }: FooterProps) => {
   return (
