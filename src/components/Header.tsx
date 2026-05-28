@@ -49,8 +49,8 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between h-24">
-        <button onClick={() => document.querySelector("#inicio")?.scrollIntoView({ behavior: "smooth" })} className="cursor-pointer">
-          <img src={logo} alt="Piocepse" className="h-28 md:h-36 lg:h-48" />
+        <button onClick={() => { navigate("/"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="cursor-pointer">
+          <img src={logo} alt="Piocepse" className="h-14 md:h-16 lg:h-20" />
         </button>
 
         {/* Desktop nav */}
@@ -58,16 +58,17 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
           {navLinks.map((link) => (
             <button
               key={link.href}
-        <button onClick={() => { navigate("/"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="cursor-pointer">
-          <img src={logo} alt="Piocepse" className="h-14 md:h-16 lg:h-20" />
-        </button>
-
+              onClick={() => handleClick(link.href, link.external)}
+              className={`text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 ${
+                scrolled
                   ? "text-foreground/70 hover:text-primary"
                   : "text-primary-foreground/80 hover:text-primary-foreground"
               }`}
             >
               {link.label}
             </button>
+          ))}
+
           ))}
           <button
             onClick={onBuyClick}
