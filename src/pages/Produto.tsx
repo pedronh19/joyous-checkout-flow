@@ -28,12 +28,6 @@ const comparison = [
 const piocepseChecks: boolean[] = [true, true, true, true, true, true];
 const genericChecks: boolean[] = [false, false, true, false, false, false];
 
-const safety = [
-  { icon: Shield, title: "Dermatologicamente testado", desc: "Aprovado em testes dermatológicos rigorosos para garantir segurança em todos os tipos de pele e cabelo." },
-  { icon: Award, title: "Registrado na ANVISA", desc: "Produto regularizado e aprovado pelos órgãos competentes, atendendo às normas brasileiras de cosméticos." },
-  { icon: FlaskConical, title: "Eficácia comprovada", desc: "Estudos clínicos demonstram resultados visíveis desde as primeiras aplicações no combate aos parasitas." },
-];
-
 const Produto = () => {
   return (
     <>
