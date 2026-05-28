@@ -8,7 +8,6 @@ interface FooterProps {
 
 // Logo blues
 const NAVY_DEEP = "#0F1B3D";
-const NAVY_DEEP = "#0F1B3D";
 const BLUE_BRIGHT = "#0F3A8A";
 const BLUE_LIGHT = "#2EA7E0";
 const Footer = ({ onBuyClick }: FooterProps) => {
@@ -102,7 +101,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
 
         {/* Footer Bar */}
         <div className="border-t py-6 px-8 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderColor: "rgba(30,91,184,0.15)" }}>
-          <p className="text-sm flex items-center gap-1.5" style={{ color: NAVY_DEEP }}>
+            © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5" style={{ color: BLUE_LIGHT, fill: BLUE_LIGHT }} /> no Brasil
             © {new Date().getFullYear()} Prymarosas — Feito com <Heart className="w-3.5 h-3.5" style={{ color: BLUE_BRIGHT, fill: BLUE_BRIGHT }} /> no Brasil
           </p>
           <p className="text-xs tracking-widest uppercase text-black">
