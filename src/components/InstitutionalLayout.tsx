@@ -25,8 +25,12 @@ const InstitutionalLayout = () => {
       {/* Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 shrink-0">
-            <img src={logo} alt="Piocepse" className="h-24 md:h-32 w-auto max-w-none" />
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-2 shrink-0"
+          >
+            <img src={logo} alt="Piocepse" className="h-12 md:h-14 w-auto max-w-none" />
           </Link>
 
 
@@ -39,6 +43,12 @@ const InstitutionalLayout = () => {
                 key={link.to}
                 to={link.to}
                 end={link.to === "/"}
+                onClick={(e) => {
+                  if (location.pathname === link.to) {
+                    e.preventDefault();
+                  }
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors hover:text-accent ${
                     isActive ? "text-accent" : "text-muted-foreground"
@@ -49,6 +59,7 @@ const InstitutionalLayout = () => {
               </NavLink>
             ))}
           </nav>
+
 
           <div className="flex items-center gap-3">
             <Link
@@ -85,7 +96,13 @@ const InstitutionalLayout = () => {
                     key={link.to}
                     to={link.to}
                     end={link.to === "/"}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => {
+                      if (location.pathname === link.to) {
+                        e.preventDefault();
+                      }
+                      setMobileOpen(false);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
                     className={({ isActive }) =>
                       `text-sm font-medium py-2 transition-colors ${
                         isActive ? "text-primary" : "text-muted-foreground"
@@ -108,6 +125,7 @@ const InstitutionalLayout = () => {
           )}
         </AnimatePresence>
       </header>
+
 
       {/* Page content */}
       <main className="flex-1 pt-16">
