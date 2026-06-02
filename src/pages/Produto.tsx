@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, X, ArrowRight, MapPin, ShoppingCart } from "lucide-react";
+import { Check, X, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
@@ -168,6 +168,49 @@ const Produto = () => {
                 </motion.div>
               ))}
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção: O que é Extrato de Neem? */}
+      <section className="py-20 md:py-24 bg-card" aria-label="O que é Extrato de Neem">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-flex items-center gap-2 bg-accent/10 text-accent text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-4">
+                <Leaf className="w-3.5 h-3.5" /> Ingrediente principal
+              </span>
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
+                O que é <span className="text-gradient-gold">Extrato de Neem?</span>
+              </h2>
+              <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
+              <p className="text-muted-foreground mt-6 max-w-2xl mx-auto leading-relaxed">
+                O Neem (<em>Azadirachta indica</em>) é uma árvore originária da Índia, conhecida há séculos pela medicina ayurvédica por suas propriedades naturais de limpeza, proteção e cuidado com o couro cabeludo.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                { icon: Leaf, title: "100% Natural", desc: "Extrato vegetal puro, sem agredir o couro cabeludo nem ressecar os fios." },
+                { icon: Shield, title: "Ação protetora", desc: "Auxilia na proteção contra piolhos, lêndeas e na manutenção de um couro cabeludo saudável." },
+                { icon: Sparkles, title: "Limpeza profunda", desc: "Remove resíduos, controla a oleosidade e combate a caspa de forma equilibrada." },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="bg-background border border-border rounded-2xl p-6 hover:border-accent/40 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] transition-all duration-500"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+                    <item.icon className="w-6 h-6 text-accent" />
+                  </div>
+                  <h3 className="font-serif text-xl text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
