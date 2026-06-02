@@ -13,28 +13,28 @@ const faqs = [
     answer: "Sim! O Piocepse possui uma fórmula suave e segura, podendo ser utilizado em crianças e bebês sem preocupações, desde que não caia nos olhos.",
   },
   {
+    question: "Com que frequência posso usar o Piocepse?",
+    answer: "O Piocepse pode ser usado diariamente. Sua fórmula suave e equilibrada não resseca os fios, mantendo o cabelo brilhoso e hidratado.",
+  },
+  {
+    question: "O que é Extrato de Neem e quais seus benefícios?",
+    answer: "O Neem é uma planta conhecida por suas propriedades de limpeza profunda e proteção. Ele ajuda a remover resíduos, combater a oleosidade excessiva e manter o couro cabeludo saudável.",
+  },
+  {
     question: "Para quais tipos de cabelo o Piocepse é indicado?",
-    answer: "O Shampoo Piocepse é formulado para todos os tipos de cabelo: lisos, cacheados, crespos e ondulados. Sua fórmula versátil se adapta às necessidades de cada tipo capilar.",
+    answer: "O Shampoo Piocepse é formulado para todos os tipos de cabelo. Sua fórmula versátil se adapta às necessidades de cada tipo capilar.",
   },
   {
     question: "Posso parcelar minha compra?",
     answer: "Sim! Aceitamos pagamento em até 2x sem juros no cartão de crédito, além de Pix e boleto bancário.",
   },
   {
-    question: "Com que frequência posso usar o Piocepse?",
-    answer: "O Piocepse pode ser usado diariamente. Sua fórmula suave e equilibrada não resseca os fios, mantendo o cabelo brilhoso e hidratado.",
-  },
-  {
-    question: "Qual o prazo de entrega?",
-    answer: "O prazo de entrega varia de acordo com a sua região. Após finalizar a compra, você pode calcular o frete e ver o prazo estimado. Geralmente, as entregas ocorrem entre 3 a 12 dias úteis.",
-  },
-  {
     question: "O produto é testado em animais?",
     answer: "Não! O Piocepse é cruelty-free. Não realizamos testes em animais em nenhuma etapa do desenvolvimento do produto.",
   },
   {
-    question: "O que é Extrato de Neem e quais seus benefícios?",
-    answer: "O Neem é uma planta conhecida por suas propriedades de limpeza profunda e proteção. Ele ajuda a remover resíduos, combater a oleosidade excessiva e manter o couro cabeludo saudável.",
+    question: "Qual o prazo de entrega?",
+    answer: "O prazo de entrega varia de acordo com a sua região. Após finalizar a compra, você pode calcular o frete e ver o prazo estimado. Geralmente, as entregas ocorrem entre 3 a 12 dias úteis.",
   },
 ];
 

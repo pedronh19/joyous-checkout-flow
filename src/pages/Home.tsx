@@ -401,7 +401,7 @@ const Home = () => {
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-foreground border border-border hover:border-accent/40 hover:bg-accent/5 transition-all"
               >
-                Ver todos os depoimentos <ArrowRight className="w-4 h-4" />
+                Ver alguns depoimentos <ArrowRight className="w-4 h-4" />
               </motion.button>
             </Link>
           </div>
