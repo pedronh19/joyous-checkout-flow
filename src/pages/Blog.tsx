@@ -7,11 +7,11 @@ import blogCoverVender from "@/assets/blog-cover-vender.png";
 
 const articles = [
   {
-    title: "Quero vender Piocepse",
+    title: "Modo de uso do shampoo Piocepse",
     summary:
-      "Guia completo para farmácias, distribuidores e revendedores interessados em comercializar o Shampoo Piocepse. Conheça as condições, margens e o suporte oferecido para parceiros comerciais.",
-    cover: blogCoverVender,
-    file: "/blogs/quero-vender-piocepse.pdf",
+      "Passo a passo detalhado para aplicar corretamente o Shampoo Piocepse e potencializar seus resultados. Aprenda sobre os cuidados durante o tratamento.",
+    cover: blogCover,
+    file: "/blogs/modo-de-uso-piocepse.pdf",
   },
   {
     title: "Por que escolher Piocepse",
@@ -21,11 +21,11 @@ const articles = [
     file: "/blogs/por-que-escolher-piocepse.pdf",
   },
   {
-    title: "Modo de uso do shampoo Piocepse",
+    title: "Quero vender Piocepse",
     summary:
-      "Passo a passo detalhado para aplicar corretamente o Shampoo Piocepse e potencializar seus resultados. Aprenda sobre os cuidados durante o tratamento.",
-    cover: blogCover,
-    file: "/blogs/modo-de-uso-piocepse.pdf",
+      "Guia completo para farmácias, distribuidores e revendedores interessados em comercializar o Shampoo Piocepse. Conheça as condições, margens e o suporte oferecido para parceiros comerciais.",
+    cover: blogCoverVender,
+    file: "/blogs/quero-vender-piocepse.pdf",
   },
 ];
 
