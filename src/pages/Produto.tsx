@@ -68,7 +68,7 @@ const Produto = () => {
           >
             <path
               d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"
-              fill="hsl(var(--background))"
+              fill="hsl(var(--card))"
             />
 
           </svg>
