@@ -22,21 +22,21 @@ const tripled = [...images, ...images, ...images];
 
 const ProductGallery = () => {
   return (
-    <section className="relative pt-20 md:pt-28 pb-20 md:pb-28 bg-background overflow-visible">
+    <section className="relative pt-20 md:pt-28 pb-20 md:pb-28 bg-card overflow-visible">
       {/* Wave top */}
       <div className="absolute -top-12 md:-top-20 left-0 w-full overflow-hidden leading-none rotate-180 z-10">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20">
           <path
             d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-            fill="hsl(var(--background))"
+            fill="hsl(var(--card))"
           />
         </svg>
       </div>
 
       <div className="relative overflow-hidden">
         {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
         <div
           className="flex w-max will-change-transform"
@@ -65,7 +65,7 @@ const ProductGallery = () => {
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20">
           <path
             d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-            fill="hsl(var(--background))"
+            fill="hsl(var(--card))"
           />
         </svg>
       </div>
