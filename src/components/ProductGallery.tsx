@@ -22,7 +22,7 @@ const tripled = [...images, ...images, ...images];
 
 const ProductGallery = () => {
   return (
-    <section className="relative pt-20 md:pt-28 pb-20 md:pb-28 bg-background overflow-visible">
+    <section className="relative pt-20 md:pt-28 pb-20 md:pb-28 bg-card overflow-visible">
       {/* Wave top */}
       <div className="absolute -top-12 md:-top-20 left-0 w-full overflow-hidden leading-none rotate-180 z-10">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20">
