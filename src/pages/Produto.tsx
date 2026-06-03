@@ -88,13 +88,13 @@ const Produto = () => {
               </h2>
               <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
               <p className="text-muted-foreground mt-6 max-w-2xl mx-auto leading-relaxed">
-                O Neem (<em>Azadirachta indica</em>) é uma árvore originária da Índia, conhecida há séculos pela medicina ayurvédica por suas propriedades naturais de limpeza, proteção e cuidado com o couro cabeludo.
+                O Neem (<em>Azadirachta indica</em>) é uma árvore originária da Índia, conhecida há séculos pela medicina ayurvédica por suas propriedades naturais de limpeza, proteção e cuidado com o couro cabeludo. Importamos a matéria-prima diretamente da Índia para garantir a máxima qualidade e pureza do extrato utilizado na criação do Piocepse.
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { icon: Leaf, title: "100% Natural", desc: "Extrato vegetal puro, sem agredir o couro cabeludo nem ressecar os fios." },
+                { icon: Leaf, title: "Natural", desc: "Extrato vegetal puro, sem agredir o couro cabeludo nem ressecar os fios." },
                 { icon: Shield, title: "Ação protetora", desc: "Auxilia na proteção contra piolhos, lêndeas e na manutenção de um couro cabeludo saudável." },
                 { icon: Sparkles, title: "Limpeza profunda", desc: "Remove resíduos, controla a oleosidade e combate a caspa de forma equilibrada." },
               ].map((item, i) => (
