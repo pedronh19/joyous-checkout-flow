@@ -94,7 +94,7 @@ const Produto = () => {
 
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { icon: Leaf, title: "100% Natural", desc: "Extrato vegetal puro, sem agredir o couro cabeludo nem ressecar os fios." },
+                { icon: Leaf, title: "Natural", desc: "Extrato vegetal puro, sem agredir o couro cabeludo nem ressecar os fios." },
                 { icon: Shield, title: "Ação protetora", desc: "Auxilia na proteção contra piolhos, lêndeas e na manutenção de um couro cabeludo saudável." },
                 { icon: Sparkles, title: "Limpeza profunda", desc: "Remove resíduos, controla a oleosidade e combate a caspa de forma equilibrada." },
               ].map((item, i) => (
