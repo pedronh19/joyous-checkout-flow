@@ -15,17 +15,7 @@ const howItWorks = [
   { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados.", img: step3Img },
 ];
 
-const comparison = [
-  "Mata piolhos e lêndeas",
-  "Acaba com a caspa",
-  "Controla a oleosidade",
-  "Extrato de Neem 100% natural",
-  "Indicado para todas as idades",
-  "Resultados desde a 1ª aplicação",
-];
 
-const piocepseChecks: boolean[] = [true, true, true, true, true, true];
-const genericChecks: boolean[] = [false, false, true, false, false, false];
 
 const Produto = () => {
   return (
