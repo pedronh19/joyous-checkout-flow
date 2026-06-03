@@ -64,6 +64,9 @@ const Produto = () => {
         </div>
       </section>
 
+      {/* 3. Fotos do shampoo */}
+      <ProductGallery />
+
       {/* Seção: O que é Extrato de Neem? */}
       <section className="py-20 md:py-24 bg-card" aria-label="O que é Extrato de Neem">
         <div className="container mx-auto px-4">
@@ -106,9 +109,6 @@ const Produto = () => {
           </div>
         </div>
       </section>
-
-      {/* 3. Fotos do shampoo */}
-      <ProductGallery />
 
       {/* 4. Como usar? */}
       <section className="relative py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
