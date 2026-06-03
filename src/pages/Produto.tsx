@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, X, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
+import { Check, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
-import genericShampoo from "@/assets/generic-shampoo.png";
 import step1Img from "@/assets/step-1-hand.png";
 import step2Img from "@/assets/step-2-child.png";
 import step3Img from "@/assets/step-3-woman.png";
