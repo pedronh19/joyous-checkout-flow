@@ -47,21 +47,6 @@ const Produto = () => {
             </motion.div>
           </div>
         </div>
-        {/* Ondulação divisória para a próxima seção */}
-        <div className="absolute bottom-0 left-0 right-0 leading-[0] pointer-events-none z-10">
-          <svg
-            viewBox="0 0 1440 100"
-            preserveAspectRatio="none"
-            className="w-full h-[60px] md:h-[100px] block"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"
-              fill="hsl(var(--background))"
-            />
-
-          </svg>
-        </div>
       </section>
 
       {/* 3. Fotos do shampoo */}
