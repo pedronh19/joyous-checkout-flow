@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
+import { Check, X, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
 import gallery3 from "@/assets/product-gallery-3.jpg";
+import genericShampoo from "@/assets/generic-shampoo.png";
 import step1Img from "@/assets/step-1-hand.png";
 import step2Img from "@/assets/step-2-child.png";
 import step3Img from "@/assets/step-3-woman.png";
@@ -14,6 +15,17 @@ const howItWorks = [
   { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
   { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados.", img: step3Img },
 ];
+
+const comparison = [
+  "Mata piolhos e lêndeas",
+  "Acaba com a caspa",
+  "Controla a oleosidade",
+  "Extrato de Neem 100% natural",
+  "Indicado para todas as idades",
+  "Resultados desde a 1ª aplicação",
+];
+const piocepseChecks: boolean[] = [true, true, true, true, true, true];
+const genericChecks: boolean[] = [false, false, true, false, false, false];
 
 
 
@@ -160,6 +172,83 @@ const Produto = () => {
         </div>
       </section>
 
+
+      {/* Por que escolher o Piocepse? - Comparação */}
+      <section className="py-16 md:py-20 bg-background" aria-label="Por que escolher o Piocepse">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-10 md:mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
+                Por que escolher o <span className="text-gradient-gold">Piocepse?</span>
+              </h2>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                Compare o Piocepse com um shampoo comum e veja a diferença.
+              </p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="rounded-3xl overflow-hidden border border-border bg-card shadow-xl"
+            >
+              <div className="grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-[2fr_1fr_1fr] bg-primary/5 border-b border-border">
+                <div className="p-3 sm:p-6" />
+                <div className="flex flex-col items-center justify-end p-3 sm:p-6 border-l border-border bg-accent/5">
+                  <div className="h-20 sm:h-32 flex items-end justify-center mb-2">
+                    <img src={productHero} alt="Piocepse" loading="lazy" className="h-full w-auto object-contain drop-shadow-lg" />
+                  </div>
+                  <span className="text-[10px] sm:text-sm font-bold text-gradient-gold uppercase tracking-wider">Piocepse</span>
+                </div>
+                <div className="flex flex-col items-center justify-end p-3 sm:p-6 border-l border-border">
+                  <div className="h-20 sm:h-32 flex items-end justify-center mb-2">
+                    <img src={genericShampoo} alt="Shampoo comum" loading="lazy" className="h-full w-auto object-contain opacity-70" />
+                  </div>
+                  <span className="text-[10px] sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider text-center">Shampoo comum</span>
+                </div>
+              </div>
+
+              {comparison.map((feature, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06 }}
+                  className={`grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-[2fr_1fr_1fr] items-center ${
+                    i % 2 === 0 ? "bg-card" : "bg-primary/[0.02]"
+                  } ${i !== comparison.length - 1 ? "border-b border-border" : ""}`}
+                >
+                  <div className="p-3 sm:p-5 text-xs sm:text-base font-semibold text-foreground">{feature}</div>
+                  <div className="flex justify-center p-3 sm:p-5 border-l border-border bg-accent/5">
+                    {piocepseChecks[i] ? (
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-success/15 flex items-center justify-center">
+                        <Check className="w-5 h-5 sm:w-6 sm:h-6 text-success" strokeWidth={3} />
+                      </div>
+                    ) : (
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-destructive/10 flex items-center justify-center">
+                        <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive" strokeWidth={3} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex justify-center p-3 sm:p-5 border-l border-border">
+                    {genericChecks[i] ? (
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-success/10 flex items-center justify-center">
+                        <Check className="w-5 h-5 sm:w-6 sm:h-6 text-success/70" strokeWidth={3} />
+                      </div>
+                    ) : (
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-muted flex items-center justify-center">
+                        <X className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" strokeWidth={3} />
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       {/* Safety — Segurança e eficácia */}
       <section className="py-10 md:py-14 bg-background" aria-label="Segurança e eficácia">
