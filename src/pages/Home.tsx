@@ -111,6 +111,17 @@ const testimonials = [
   { name: "tialusilva2017", source: "Instagram", text: "Simplesmente maravilhoso, super indico. Minha irmã usou na filha dela pra piolho, eu já usei pra caspa, é excelente, deixa o cabelo muito limpo, leve, solto e com muito brilho.", rating: 5 },
 ];
 
+const comparison = [
+  "Mata piolhos e lêndeas",
+  "Acaba com a caspa",
+  "Controla a oleosidade",
+  "Extrato de Neem 100% natural",
+  "Indicado para todas as idades",
+  "Resultados desde a 1ª aplicação",
+];
+const piocepseChecks: boolean[] = [true, true, true, true, true, true];
+const genericChecks: boolean[] = [false, false, true, false, false, false];
+
 const Home = () => {
   return (
     <>
