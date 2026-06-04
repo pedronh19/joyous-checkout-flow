@@ -1,23 +1,33 @@
-The goal is to hide the WhatsApp button whenever the cart drawer is open to prevent visual overlap. I will implement a global state or a listener to manage the visibility of the `WhatsAppButton` based on the cart's status.
+I will redesign the checkout experience to match the Nike style, which typically features a minimalist, clean, and structured multi-step process. Instead of a sidebar drawer, the checkout will transition to a dedicated full-screen or focused layout with a clear separation between items, shipping, and payment.
 
-### Proposed Changes
+### Nike-style Checkout Features:
+- **Clean Typography**: Using bold headings and clear labels.
+- **Two-Column Layout**: Summary on the right, forms/actions on the left (on desktop).
+- **Progressive Disclosure**: Clearly defined steps (Cart -> Delivery -> Payment).
+- **Minimalist Branding**: Focus on the product and the action.
+- **Mobile Optimized**: Stacked layout with sticky summaries.
 
-#### 1. State Management
-- I will check if there is an existing state management for the cart. Since `CartDrawer` is likely used in `Produto.tsx` (or globally in a layout), I'll see if I can use a simpler approach like an event listener or checking for the existence of the `CartDrawer`'s open state in a common parent if available.
-- However, the most robust way to handle this without complex global state is to check for the presence of the cart's open class/attribute or use a custom hook/context if it exists.
-- Looking at `Produto.tsx`, it probably renders `CartDrawer`. I will check how `isOpen` is managed.
+### Technical Details:
+- **Refactor `CartDrawer.tsx`**:
+    - Update the visual layout to be wider or full-page on the checkout step.
+    - Implement a "Bag" view that looks like Nike's cart (bold items, clear "Guest Checkout" vs "Member" style logic - even if we only use guest).
+    - Use more white space and thinner borders.
+    - Update the "Summary" section to match Nike's aesthetic (Order Summary, Subtotal, Estimated Shipping, Total).
+- **Styling**:
+    - Use sharp edges or very slight rounding (Nike uses 0 or small radius).
+    - High contrast buttons (Black/White).
+    - Distinct sectioning for Delivery details.
 
-#### 2. Component Updates
-- **`src/components/WhatsAppButton.tsx`**: Add a check to hide itself if the cart is open. I can use `useEffect` to listen for the drawer's state or check for a specific class on the `body` (like `overflow-hidden` which `CartDrawer` might set, or a custom one I'll add).
-- **`src/components/CartDrawer.tsx`**: Add a mechanism to signal that the cart is open (e.g., adding a class to the `body`).
-
-### Technical Details
-- In `CartDrawer.tsx`, add a `useEffect` that toggles a data attribute on the `document.body` (e.g., `data-cart-open="true"`) when `isOpen` changes.
-- In `WhatsAppButton.tsx`, use a `MutationObserver` or a simple state with an interval/event to check for this attribute and hide the button accordingly.
-- Alternatively, if `CartDrawer` and `WhatsAppButton` are siblings in a layout, I can lift the state. I'll check `src/pages/Produto.tsx` and `src/App.tsx` first to see the structure.
-
-#### Refined Approach:
-1.  **`src/components/CartDrawer.tsx`**: Update the `isOpen` effect to add/remove a `data-cart-open` attribute to `document.documentElement` or `document.body`.
-2.  **`src/components/WhatsAppButton.tsx`**: Update the component to check for this attribute and conditionally render.
-
-This avoids adding new context providers if they aren't already used, keeping the fix localized.
+### Implementation Plan:
+1.  **Update `CartDrawer` Layout**: Expand the width for the checkout phase to allow for a Nike-like layout.
+2.  **Redesign Cart Step**:
+    - Bold product names.
+    - Clear price display.
+    - Simplified quantity selectors.
+3.  **Redesign Checkout Step**:
+    - Structured form layout.
+    - Sticky "Order Summary" on desktop.
+    - Clean input fields with clear labels.
+4.  **Final Touches**:
+    - Match Nike's "Checkout" vs "Bag" header styles.
+    - Ensure smooth transitions between steps.
