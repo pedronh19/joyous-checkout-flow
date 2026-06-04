@@ -71,9 +71,9 @@ const Produto = () => {
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             {/* Text content */}
-            <div className="w-full text-center">
+            <div className="w-full text-center mb-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -81,35 +81,49 @@ const Produto = () => {
                 transition={{ duration: 0.6 }}
                 className="mx-auto"
               >
-                <h2 className="text-lg sm:text-xl md:text-2xl font-serif text-foreground leading-[1.2] mb-2 md:mb-3">
-                  O poder do <span className="text-gradient-gold">Extrato de Neem</span>
+                <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-tight mb-6">
+                  O poder do <span className="text-gradient-gold italic font-normal">Extrato de Neem</span>
                 </h2>
-                <p className="text-[10px] md:text-xs text-muted-foreground mb-3 md:mb-4 leading-relaxed font-light">
+                <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
-
-                <div className="space-y-3 md:space-y-4">
-                  {[
-                    { title: "Proteção Biológica", desc: "Cria uma barreira natural no couro cabeludo contra agentes externos." },
-                    { title: "Equilíbrio Capilar", desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural." },
-                    { title: "Zero Toxicidade", desc: "Livre de inseticidas químicos, seguro para uso diário em todas as idades." },
-                  ].map((item, i) => (
-                    <motion.div
-                      key={item.title}
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: i * 0.1 }}
-                      className="flex flex-col items-center text-center group"
-                    >
-                      <div className="flex-1">
-                        <h3 className="font-serif text-sm md:text-base text-foreground mb-1 font-bold">{item.title}</h3>
-                        <p className="text-[10px] md:text-xs text-muted-foreground/90 leading-relaxed font-light">{item.desc}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
               </motion.div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+              {[
+                { 
+                  title: "Proteção Biológica", 
+                  desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas.",
+                  icon: <Shield className="w-8 h-8 text-accent" />
+                },
+                { 
+                  title: "Equilíbrio Capilar", 
+                  desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural dos fios.",
+                  icon: <Leaf className="w-8 h-8 text-accent" />
+                },
+                { 
+                  title: "Zero Toxicidade", 
+                  desc: "Livre de inseticidas químicos, sendo totalmente seguro para todas as idades.",
+                  icon: <Sparkles className="w-8 h-8 text-accent" />
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  whileHover={{ y: -5 }}
+                  className="relative group p-8 rounded-2xl bg-white/40 backdrop-blur-sm border border-accent/10 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300 flex flex-col items-center text-center"
+                >
+                  <div className="mb-6 p-4 rounded-full bg-accent/5 group-hover:bg-accent/10 transition-colors duration-300">
+                    {item.icon}
+                  </div>
+                  <h3 className="font-serif text-xl text-foreground mb-3 font-bold">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed font-light">{item.desc}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
