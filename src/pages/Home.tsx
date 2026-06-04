@@ -83,7 +83,8 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
     </div>
   );
 };
-import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart, Check, X } from "lucide-react";
+import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart, Check, X, MessageSquare } from "lucide-react";
+import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
 import productHero from "@/assets/product-hero.png";
 import genericShampoo from "@/assets/generic-shampoo.png";
 import bottleFront from "@/assets/bottle-front.png";
@@ -465,9 +466,61 @@ const Home = () => {
         </div>
       </section>
 
+      {/* 6. Indicação de uso (link para blog) - Copiado de Produto.tsx */}
+      <section className="py-16 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto">
+            <Link to="/blog" className="block group">
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="grid grid-cols-[40%_1fr] gap-0 rounded-2xl overflow-hidden border border-border bg-background shadow-md hover:shadow-xl transition-all"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={blogPreviewShampoo}
+                    alt="Criança lavando o cabelo com Shampoo Piocepse"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
+                </div>
+                <div className="p-5 md:p-6 flex flex-col justify-center">
+                  <h3 className="text-lg md:text-xl font-serif text-foreground mb-2">
+                    Aprenda mais sobre o <span className="text-gradient-gold">Piocepse</span>
+                  </h3>
+                  <p className="text-xs md:text-sm text-muted-foreground mb-3 leading-relaxed">
+                    Encontre artigos sobre por que escolher o Piocepse, dicas de uso, cuidados capilares, prevenção e informações para quem deseja revender.
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
+                    Ler artigos <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Dúvidas? Fale conosco */}
+      <section className="py-12 bg-background border-t border-border/40">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col items-center text-center">
+            <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-6">Dúvidas? <span className="italic text-accent font-normal">Fale conosco.</span></h3>
+            <Link to="/contato">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-foreground border border-accent/30 hover:bg-accent/5 transition-all"
+              >
+                <MessageSquare className="w-5 h-5 text-accent" /> Entre em contato
+              </motion.button>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Final CTA - Pronto para resolver seu problema? (mesmo da página de produto) */}
       <section className="py-20 md:py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }} aria-label="Comprar Piocepse">
+
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 8, repeat: Infinity }}
