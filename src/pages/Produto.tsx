@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Check, X, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
-import productHeroJpg from "@/assets/product-hero.jpg";
+import productHeroJpg from "@/assets/secao3-neem.jpg";
 import genericShampoo from "@/assets/generic-shampoo.png";
 import step1Img from "@/assets/step-1-hand.png";
 import step2Img from "@/assets/step-2-child.png";
@@ -109,10 +109,10 @@ const Produto = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-xl lg:max-w-none mx-auto lg:mx-0"
               >
-                <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif text-foreground leading-[1.2] mb-3 md:mb-4">
+                <h2 className="text-lg sm:text-xl md:text-2xl font-serif text-foreground leading-[1.2] mb-2 md:mb-3">
                   O poder do <span className="text-gradient-gold">Extrato de Neem</span>
                 </h2>
-                <p className="text-xs md:text-sm text-muted-foreground mb-4 md:mb-6 leading-relaxed font-light">
+                <p className="text-[10px] md:text-xs text-muted-foreground mb-3 md:mb-4 leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
 
@@ -131,8 +131,8 @@ const Produto = () => {
                       className="flex gap-3 md:gap-4 group"
                     >
                       <div className="flex-1">
-                        <h3 className="font-serif text-base md:text-lg text-foreground mb-1 font-bold">{item.title}</h3>
-                        <p className="text-xs md:text-sm text-muted-foreground/90 leading-relaxed font-light">{item.desc}</p>
+                        <h3 className="font-serif text-sm md:text-base text-foreground mb-1 font-bold">{item.title}</h3>
+                        <p className="text-[10px] md:text-xs text-muted-foreground/90 leading-relaxed font-light">{item.desc}</p>
                       </div>
                     </motion.div>
                   ))}
