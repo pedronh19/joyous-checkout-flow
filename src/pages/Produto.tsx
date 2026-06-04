@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Check, X, ArrowRight, MapPin, ShoppingCart, Leaf, Shield, Sparkles } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import productHero from "@/assets/product-hero.png";
-import productHeroJpg from "@/assets/secao3-neem.png";
+import productHeroJpg from "@/assets/secao3-neem-new.png";
 import genericShampoo from "@/assets/generic-shampoo.png";
 import step1Img from "@/assets/step-1-hand.png";
 import step2Img from "@/assets/step-2-child.png";
