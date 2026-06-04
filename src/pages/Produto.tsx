@@ -65,26 +65,26 @@ const Produto = () => {
       <ProductGallery />
 
       {/* Seção: O que é Extrato de Neem? */}
-      <section className="py-24 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
+      <section className="py-12 md:py-16 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
             {/* Left side: Image content */}
             <motion.div 
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="flex-1 relative"
+              className="flex-1 relative max-w-xl mx-auto lg:max-w-none"
             >
-              <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border border-primary/10">
+              <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border border-primary/10">
                 <img 
                   src={gallery3} 
                   alt="Extrato de Neem - Ingrediente natural" 
-                  className="w-full h-full object-cover aspect-[4/5] lg:aspect-square transition-transform duration-700 hover:scale-105"
+                  className="w-full h-full object-cover aspect-video lg:aspect-square transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
               </div>
@@ -93,9 +93,9 @@ const Produto = () => {
               <motion.div
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-10 -right-10 hidden md:flex flex-col items-center justify-center w-32 h-32 bg-primary rounded-full shadow-xl z-20 border-4 border-background"
+                className="absolute -top-6 -right-6 hidden md:flex flex-col items-center justify-center w-24 h-24 bg-primary rounded-full shadow-lg z-20 border-4 border-background"
               >
-                <Leaf className="w-10 h-10 text-primary-foreground mb-1" />
+                <Leaf className="w-8 h-8 text-primary-foreground mb-1" />
                 <span className="text-[10px] font-bold text-primary-foreground uppercase tracking-tighter">100% Natural</span>
               </motion.div>
             </motion.div>
@@ -109,14 +109,14 @@ const Produto = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-2xl lg:max-w-none mx-auto lg:mx-0"
               >
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-6 md:mb-8">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif text-foreground leading-[1.2] mb-4 md:mb-6">
                   O poder do <span className="text-gradient-gold">Extrato de Neem</span>
                 </h2>
-                <p className="text-base md:text-lg text-muted-foreground mb-8 md:mb-10 leading-relaxed font-light">
+                <p className="text-sm md:text-base text-muted-foreground mb-6 md:mb-8 leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
 
-                <div className="space-y-6 md:space-y-8">
+                <div className="space-y-4 md:space-y-6">
                   {[
                     { icon: Shield, title: "Proteção Biológica", desc: "Cria uma barreira natural no couro cabeludo contra agentes externos." },
                     { icon: Sparkles, title: "Equilíbrio Capilar", desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural." },
