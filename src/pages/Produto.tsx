@@ -65,43 +65,91 @@ const Produto = () => {
       <ProductGallery />
 
       {/* Seção: O que é Extrato de Neem? */}
-      <section className="py-20 md:py-24 bg-card" aria-label="O que é Extrato de Neem">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="inline-flex items-center gap-2 bg-accent/10 text-accent text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-4">
-                <Leaf className="w-3.5 h-3.5" /> Ingrediente principal
-              </span>
-              <h2 className="text-3xl md:text-5xl font-serif text-foreground">
-                O que é <span className="text-gradient-gold">Extrato de Neem?</span>
-              </h2>
-              <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
-              <p className="text-muted-foreground mt-6 max-w-2xl mx-auto leading-relaxed">
-                O Neem (<em>Azadirachta indica</em>) é uma árvore originária da Índia, conhecida há séculos pela medicina ayurvédica por suas propriedades naturais de limpeza, proteção e cuidado com o couro cabeludo. Importamos a matéria-prima diretamente da Índia para garantir a máxima qualidade e pureza do extrato utilizado na criação do Piocepse.
-              </p>
-            </div>
+      <section className="py-24 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-accent/5 to-transparent pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { icon: Leaf, title: "Natural", desc: "Extrato vegetal puro, sem agredir o couro cabeludo nem ressecar os fios." },
-                { icon: Shield, title: "Ação protetora", desc: "Auxilia na proteção contra piolhos, lêndeas e na manutenção de um couro cabeludo saudável." },
-                { icon: Sparkles, title: "Limpeza profunda", desc: "Remove resíduos, controla a oleosidade e combate a caspa de forma equilibrada." },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="bg-background border border-border rounded-2xl p-6 hover:border-accent/40 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] transition-all duration-500"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                    <item.icon className="w-6 h-6 text-accent" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+            {/* Left side: Image content */}
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="flex-1 relative"
+            >
+              <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
+                <img 
+                  src={gallery3} 
+                  alt="Extrato de Neem - Ingrediente natural" 
+                  className="w-full h-full object-cover aspect-[4/5] lg:aspect-square transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-8 left-8 right-8">
+                  <div className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl">
+                    <p className="text-white text-sm font-medium italic">
+                      "A pureza do Neem indiano direto para o cuidado da sua família."
+                    </p>
                   </div>
-                  <h3 className="font-serif text-xl text-foreground mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-                </motion.div>
-              ))}
+                </div>
+              </div>
+              
+              {/* Floating element */}
+              <motion.div
+                animate={{ y: [0, -15, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-10 -right-10 hidden md:flex flex-col items-center justify-center w-32 h-32 bg-accent rounded-full shadow-xl z-20 border-4 border-background"
+              >
+                <Leaf className="w-10 h-10 text-accent-foreground mb-1" />
+                <span className="text-[10px] font-bold text-accent-foreground uppercase tracking-tighter">100% Natural</span>
+              </motion.div>
+            </motion.div>
+
+            {/* Right side: Text content */}
+            <div className="flex-1">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <span className="inline-flex items-center gap-2 bg-accent/10 text-accent text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
+                  <Leaf className="w-3.5 h-3.5" /> Ingrediente milenar
+                </span>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-8">
+                  O poder do <span className="text-gradient-gold">Extrato de Neem</span>
+                </h2>
+                <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+                  O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
+                </p>
+
+                <div className="space-y-8">
+                  {[
+                    { icon: Shield, title: "Proteção Biológica", desc: "Cria uma barreira natural no couro cabeludo contra agentes externos." },
+                    { icon: Sparkles, title: "Equilíbrio Capilar", desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural." },
+                    { icon: Leaf, title: "Zero Toxicidade", desc: "Livre de inseticidas químicos, seguro para uso diário em todas as idades." },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.title}
+                      initial={{ opacity: 0, x: 20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: i * 0.1 }}
+                      className="flex gap-5 group"
+                    >
+                      <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+                        <item.icon className="w-6 h-6 text-accent group-hover:text-accent-foreground transition-colors" />
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-xl text-foreground mb-1">{item.title}</h3>
+                        <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>
