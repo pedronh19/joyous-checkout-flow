@@ -83,13 +83,10 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
     </div>
   );
 };
-import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart, Check, X, MessageSquare } from "lucide-react";
+import { Shield, Sparkles, Leaf, Bug, Droplets, Star, ArrowRight, MapPin, ShoppingCart, MessageSquare } from "lucide-react";
 import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
-import productHero from "@/assets/product-hero.png";
 import bottleFront from "@/assets/bottle-front.png";
-import step1Img from "@/assets/step-1-hand.png";
-import step2Img from "@/assets/step-2-child.png";
-import step3Img from "@/assets/step-3-woman.png";
+
 
 const benefits = [
   { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
