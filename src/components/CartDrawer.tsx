@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, Minus, Plus, Trash2, ShieldCheck, Truck, CreditCard, Lock,
@@ -51,6 +51,17 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
   if (addToCart !== lastAddToCart) {
     setLastAddToCart(!!addToCart);
   }
+
+  useEffect(() => {
+    if (isOpen) {
+      document.documentElement.setAttribute("data-cart-open", "true");
+    } else {
+      document.documentElement.removeAttribute("data-cart-open");
+    }
+    return () => {
+      document.documentElement.removeAttribute("data-cart-open");
+    };
+  }, [isOpen]);
   const [form, setForm] = useState({
     name: "", email: "", cpf: "", phone: "",
     cep: "", address: "", number: "", complement: "",
