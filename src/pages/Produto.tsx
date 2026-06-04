@@ -71,43 +71,15 @@ const Produto = () => {
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-            {/* Left side: Image content */}
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="flex-1 relative max-w-md mx-auto lg:max-w-none"
-            >
-              <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-primary/10">
-                <img 
-                  src={productHeroJpg} 
-                  alt="Extrato de Neem - Ingrediente natural" 
-                  className="w-full h-full object-cover aspect-video lg:aspect-square transition-transform duration-700 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
-              </div>
-              
-              {/* Floating element */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 hidden md:flex flex-col items-center justify-center w-20 h-20 bg-primary rounded-full shadow-lg z-20 border-4 border-background"
-              >
-                <Leaf className="w-6 h-6 text-primary-foreground mb-1" />
-                <span className="text-[8px] font-bold text-primary-foreground uppercase tracking-tighter">100% Natural</span>
-              </motion.div>
-            </motion.div>
-
-            {/* Right side: Text content */}
-            <div className="flex-1 w-full">
+          <div className="max-w-3xl mx-auto">
+            {/* Text content */}
+            <div className="w-full text-center">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="max-w-xl lg:max-w-none mx-auto lg:mx-0"
+                className="mx-auto"
               >
                 <h2 className="text-lg sm:text-xl md:text-2xl font-serif text-foreground leading-[1.2] mb-2 md:mb-3">
                   O poder do <span className="text-gradient-gold">Extrato de Neem</span>
