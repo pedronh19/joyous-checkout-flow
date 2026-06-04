@@ -219,67 +219,74 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
             {/* Content */}
             <div className="flex-1 overflow-y-auto">
               {step === "cart" ? (
-                <div className="p-6 space-y-6">
+                <div className="p-6 md:p-10 space-y-8">
                   {items.length === 0 ? (
-                    <div className="text-center py-16 space-y-4">
-                      <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground/30" />
-                      <p className="text-muted-foreground">Seu carrinho está vazio</p>
+                    <div className="text-center py-20 space-y-4">
+                      <ShoppingBag className="w-20 h-20 mx-auto text-gray-200" />
+                      <p className="text-xl text-gray-400 font-medium">Sua sacola está vazia</p>
                     </div>
                   ) : (
                     <>
                       {/* Items */}
-                      {items.map((item) => (
-                        <div key={item.id} className="flex gap-4 p-4 rounded-2xl bg-card border border-border">
-                          <div className="w-20 h-20 rounded-xl bg-secondary/50 flex items-center justify-center overflow-hidden flex-shrink-0">
-                            <img src={productImage} alt={item.name} className="w-16 h-auto" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="font-bold text-foreground text-sm">{item.name}</h3>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="text-primary font-bold">
-                                R$ {item.price.toFixed(2).replace(".", ",")}
-                              </span>
-                              <span className="text-muted-foreground line-through text-xs">
-                                R$ {item.originalPrice.toFixed(2).replace(".", ",")}
-                              </span>
+                      <div className="space-y-10">
+                        {items.map((item) => (
+                          <div key={item.id} className="flex gap-6 pb-10 border-b border-gray-100 last:border-0">
+                            <div className="w-32 h-32 md:w-40 md:h-40 bg-[#F5F5F5] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                              <img src={productImage} alt={item.name} className="w-full h-full object-cover" />
                             </div>
+                            <div className="flex-1 flex flex-col justify-between">
+                              <div className="flex justify-between items-start">
+                                <div>
+                                  <h3 className="text-lg font-medium text-black">{item.name}</h3>
+                                  <p className="text-gray-500 text-sm mt-1">Quantidade: {item.quantity}</p>
+                                </div>
+                                <div className="text-right">
+                                  <span className="text-lg font-medium text-black">
+                                    R$ {item.price.toFixed(2).replace(".", ",")}
+                                  </span>
+                                  {item.originalPrice > item.price && (
+                                    <div className="text-gray-400 line-through text-sm">
+                                      R$ {item.originalPrice.toFixed(2).replace(".", ",")}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
 
-                            <div className="flex items-center justify-between mt-3">
-                              <div className="flex items-center gap-1 bg-secondary rounded-xl">
+                              <div className="flex items-center gap-6 mt-4">
+                                <div className="flex items-center border border-gray-200">
+                                  <button
+                                    onClick={() => updateQuantity(item.id, -1)}
+                                    className="p-2 hover:bg-gray-100 transition-colors"
+                                  >
+                                    <Minus className="w-4 h-4 text-black" />
+                                  </button>
+                                  <span className="px-4 text-base font-medium text-black">
+                                    {item.quantity}
+                                  </span>
+                                  <button
+                                    onClick={() => updateQuantity(item.id, 1)}
+                                    className="p-2 hover:bg-gray-100 transition-colors"
+                                  >
+                                    <Plus className="w-4 h-4 text-black" />
+                                  </button>
+                                </div>
                                 <button
-                                  onClick={() => updateQuantity(item.id, -1)}
-                                  className="p-2 hover:bg-muted rounded-l-xl transition-colors"
+                                  onClick={() => removeItem(item.id)}
+                                  className="text-gray-400 hover:text-black underline underline-offset-4 text-sm transition-colors"
                                 >
-                                  <Minus className="w-3.5 h-3.5 text-foreground" />
-                                </button>
-                                <span className="px-4 text-sm font-bold text-foreground min-w-[2rem] text-center">
-                                  {item.quantity}
-                                </span>
-                                <button
-                                  onClick={() => updateQuantity(item.id, 1)}
-                                  className="p-2 hover:bg-muted rounded-r-xl transition-colors"
-                                >
-                                  <Plus className="w-3.5 h-3.5 text-foreground" />
+                                  Remover
                                 </button>
                               </div>
-                              <button
-                                onClick={() => removeItem(item.id)}
-                                className="p-2 text-destructive/60 hover:text-destructive transition-colors"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
 
                       {/* Savings badge */}
                       {savings > 0 && (
-                        <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-success/10 border border-success/20">
-                          <Tag className="w-4 h-4 text-success" />
-                          <span className="text-sm font-semibold text-success">
-                            Você está economizando R$ {savings.toFixed(2).replace(".", ",")}!
-                          </span>
+                        <div className="p-4 bg-green-50 text-green-700 text-sm font-medium flex items-center gap-2">
+                          <Tag className="w-4 h-4" />
+                          <span>Você está economizando R$ {savings.toFixed(2).replace(".", ",")}!</span>
                         </div>
                       )}
                     </>
