@@ -1,11 +1,12 @@
-## Mudanças no Footer (`src/components/Footer.tsx`)
+I will update the image in Section 3 of the Product page using the most recently uploaded image from the chat.
 
-Aplicar paleta **Dourado Vibrante** (fundo navy `#0F1B3D` mantido):
+### Steps
+1. Identify the newly uploaded image in `/mnt/user-uploads` (comparing with previous state).
+2. Copy the image to the project's assets directory.
+3. Update the `src/pages/Produto.tsx` file to import and use the new image in Section 3.
+4. Verify the change in the preview.
 
-- **Títulos das colunas** (Produto, Saiba mais, Suporte): `#DCE7F5` → `#F5F0E0` (creme suave)
-- **Links de navegação**: `#94A8C4` → `#E5C879` (dourado vibrante)
-- **Hover dos links**: `#E8C97A` → `#FFD700` (dourado brilhante)
-- **Copyright e "Todos os direitos reservados"**: `#94A8C4` → `#F5F0E0`
-- **Ícone Heart (coração)**: `#E8C97A` → `#FFD700` (fill e text)
-
-Nenhuma alteração estrutural — apenas substituições de cor.
+### Technical Details
+- Source: `/mnt/user-uploads/image_0_5.png` (assuming this is the new one based on the conversation flow).
+- Destination: `src/assets/secao3-neem-new.png`.
+- Component: `Produto.tsx`.
