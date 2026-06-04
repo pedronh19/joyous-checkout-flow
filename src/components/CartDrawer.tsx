@@ -471,7 +471,6 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
                   </div>
                 </div>
               )}
-              )}
             </div>
 
             {/* Footer — only in cart step */}
