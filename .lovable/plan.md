@@ -1,13 +1,15 @@
-I will remove the image from Section 3 ("O poder do Extrato de Neem") on the Product page and center the text content for a clean, balanced look.
+### Proposed Changes
+Redesign the \"O poder do Extrato de Neem\" section to be more visually engaging without a large photo, using a card-based layout with icons.
 
-### Steps
-1. Open `src/pages/Produto.tsx`.
-2. Remove the image column (the `motion.div` containing `productHeroJpg` and the floating "100% Natural" badge).
-3. Adjust the layout of the text content to be centered and have an appropriate maximum width.
-4. Update the container classes to ensure the section looks good without the side image.
+#### Visual Redesign
+- Replace the simple text list with a grid of 3 interactive cards.
+- Add meaningful icons (`Shield`, `Leaf`, `Sparkles`) to represent each benefit.
+- Use a soft glassmorphism effect (semi-transparent background with blur) for the cards.
+- Improve typography and spacing to give it a more \"premium\" and \"natural\" feel.
+- Keep the background decorative elements to maintain depth.
 
-### Technical Details
-- File: `src/pages/Produto.tsx`.
-- Remove lines 75-101.
-- Update line 74 classes to center the content.
-- Update line 110-111 to center text and limit width.
+#### Technical Details
+- Update `src/pages/Produto.tsx`.
+- Refactor the mapping of the 3 benefit items to include Lucide icons.
+- Change the layout from a centered list to a `grid-cols-1 md:grid-cols-3` layout.
+- Use Framer Motion for subtle hover effects on the cards.
