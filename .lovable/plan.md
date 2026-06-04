@@ -1,12 +1,13 @@
-I will update the image in Section 3 of the Product page using the most recently uploaded image from the chat.
+I will remove the image from Section 3 ("O poder do Extrato de Neem") on the Product page and center the text content for a clean, balanced look.
 
 ### Steps
-1. Identify the newly uploaded image in `/mnt/user-uploads` (comparing with previous state).
-2. Copy the image to the project's assets directory.
-3. Update the `src/pages/Produto.tsx` file to import and use the new image in Section 3.
-4. Verify the change in the preview.
+1. Open `src/pages/Produto.tsx`.
+2. Remove the image column (the `motion.div` containing `productHeroJpg` and the floating "100% Natural" badge).
+3. Adjust the layout of the text content to be centered and have an appropriate maximum width.
+4. Update the container classes to ensure the section looks good without the side image.
 
 ### Technical Details
-- Source: `/mnt/user-uploads/image_0_5.png` (assuming this is the new one based on the conversation flow).
-- Destination: `src/assets/secao3-neem-new.png`.
-- Component: `Produto.tsx`.
+- File: `src/pages/Produto.tsx`.
+- Remove lines 75-101.
+- Update line 74 classes to center the content.
+- Update line 110-111 to center text and limit width.
