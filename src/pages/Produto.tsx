@@ -87,13 +87,6 @@ const Produto = () => {
                   className="w-full h-full object-cover aspect-[4/5] lg:aspect-square transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-                <div className="absolute bottom-8 left-8 right-8">
-                  <div className="bg-primary/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl">
-                    <p className="text-white text-sm font-medium italic">
-                      "A pureza do Neem indiano direto para o cuidado da sua família."
-                    </p>
-                  </div>
-                </div>
               </div>
               
               {/* Floating element */}
