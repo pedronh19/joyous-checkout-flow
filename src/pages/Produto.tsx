@@ -118,9 +118,9 @@ const Produto = () => {
 
                 <div className="space-y-4 md:space-y-6">
                   {[
-                    { icon: Shield, title: "Proteção Biológica", desc: "Cria uma barreira natural no couro cabeludo contra agentes externos." },
-                    { icon: Sparkles, title: "Equilíbrio Capilar", desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural." },
-                    { icon: Leaf, title: "Zero Toxicidade", desc: "Livre de inseticidas químicos, seguro para uso diário em todas as idades." },
+                    { title: "Proteção Biológica", desc: "Cria uma barreira natural no couro cabeludo contra agentes externos." },
+                    { title: "Equilíbrio Capilar", desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural." },
+                    { title: "Zero Toxicidade", desc: "Livre de inseticidas químicos, seguro para uso diário em todas as idades." },
                   ].map((item, i) => (
                     <motion.div
                       key={item.title}
@@ -130,9 +130,6 @@ const Produto = () => {
                       transition={{ duration: 0.5, delay: i * 0.1 }}
                       className="flex gap-4 md:gap-5 group"
                     >
-                      <div className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-primary/5 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-lg group-hover:shadow-primary/20">
-                        <item.icon className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:text-primary-foreground transition-colors" />
-                      </div>
                       <div className="flex-1">
                         <h3 className="font-serif text-lg md:text-xl text-foreground mb-1 font-bold">{item.title}</h3>
                         <p className="text-sm md:text-base text-muted-foreground/90 leading-relaxed font-light">{item.desc}</p>
