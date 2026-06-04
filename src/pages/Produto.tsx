@@ -109,9 +109,6 @@ const Produto = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-2xl lg:max-w-none mx-auto lg:mx-0"
               >
-                <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-6">
-                  <Leaf className="w-3.5 h-3.5" /> Ingrediente milenar
-                </span>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-6 md:mb-8">
                   O poder do <span className="text-gradient-gold">Extrato de Neem</span>
                 </h2>
