@@ -108,24 +108,25 @@ const Produto = () => {
             </motion.div>
 
             {/* Right side: Text content */}
-            <div className="flex-1">
+            <div className="flex-1 w-full">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+                className="max-w-2xl lg:max-w-none mx-auto lg:mx-0"
               >
-                <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
+                <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-6">
                   <Leaf className="w-3.5 h-3.5" /> Ingrediente milenar
                 </span>
-                <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-8">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-6 md:mb-8">
                   O poder do <span className="text-gradient-gold">Extrato de Neem</span>
                 </h2>
-                <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+                <p className="text-base md:text-lg text-muted-foreground mb-8 md:mb-10 leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
 
-                <div className="space-y-8">
+                <div className="space-y-6 md:space-y-8">
                   {[
                     { icon: Shield, title: "Proteção Biológica", desc: "Cria uma barreira natural no couro cabeludo contra agentes externos." },
                     { icon: Sparkles, title: "Equilíbrio Capilar", desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural." },
@@ -137,14 +138,14 @@ const Produto = () => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: i * 0.1 }}
-                      className="flex gap-5 group"
+                      className="flex gap-4 md:gap-5 group"
                     >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                        <item.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
+                      <div className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-primary/5 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-lg group-hover:shadow-primary/20">
+                        <item.icon className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:text-primary-foreground transition-colors" />
                       </div>
-                      <div>
-                        <h3 className="font-serif text-xl text-foreground mb-1">{item.title}</h3>
-                        <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                      <div className="flex-1">
+                        <h3 className="font-serif text-lg md:text-xl text-foreground mb-1 font-bold">{item.title}</h3>
+                        <p className="text-sm md:text-base text-muted-foreground/90 leading-relaxed font-light">{item.desc}</p>
                       </div>
                     </motion.div>
                   ))}
