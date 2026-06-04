@@ -197,22 +197,22 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
             }`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between px-6 py-6 border-b border-gray-100 bg-white">
+              <div className="flex items-center gap-4">
                 {step === "checkout" && (
                   <button
                     onClick={() => setStep("cart")}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-black hover:opacity-60 transition-opacity"
                   >
-                    <ArrowRight className="w-5 h-5 rotate-180" />
+                    <ArrowRight className="w-6 h-6 rotate-180" />
                   </button>
                 )}
-                <h2 className="text-lg font-bold text-foreground font-sans">
-                  {step === "cart" ? "Seu Carrinho" : "Finalizar Compra"}
+                <h2 className="text-2xl font-medium text-black uppercase tracking-tight">
+                  {step === "cart" ? "Sua Sacola" : "Checkout"}
                 </h2>
               </div>
-              <button onClick={onClose} className="p-2 rounded-lg hover:bg-muted transition-colors">
-                <X className="w-5 h-5 text-muted-foreground" />
+              <button onClick={onClose} className="p-2 hover:opacity-60 transition-opacity">
+                <X className="w-6 h-6 text-black" />
               </button>
             </div>
 
