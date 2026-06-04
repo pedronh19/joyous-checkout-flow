@@ -86,7 +86,6 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
 import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart, Check, X, MessageSquare } from "lucide-react";
 import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
 import productHero from "@/assets/product-hero.png";
-import genericShampoo from "@/assets/generic-shampoo.png";
 import bottleFront from "@/assets/bottle-front.png";
 import step1Img from "@/assets/step-1-hand.png";
 import step2Img from "@/assets/step-2-child.png";
@@ -100,28 +99,12 @@ const benefits = [
   { icon: Leaf, title: "Composição Natural", desc: "Fórmula com Neem, segura para toda a família." },
 ];
 
-const steps = [
-  { num: "01", title: "Aplique nos cabelos molhados", desc: "Molhe os cabelos e aplique o Shampoo Piocepse massageando suavemente." },
-  { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde 30 minutos para que a fórmula penetre profundamente e faça efeito." },
-  { num: "03", title: "Enxágue completamente", desc: "Enxágue bem e repita se necessário. Use regularmente para melhores resultados." },
-];
-
 const testimonials = [
   { name: "brufrota", source: "Instagram", text: "O melhor shampoo! Eu tô impactada até hojeeeeee, minha filha só usou uma vez e nunca mais teve a mais de 1 ano.", rating: 5 },
   { name: "gabrielamartins892", source: "Shopee", text: "Eu super indico o piocepse. Já havia usado vários outros produtos e nada dava jeito, esse é perfeito. Com 6 dias de tratamento as lêndeas secaram e caíram todas. Um dia após o uso minha filha não coçava mais a cabeça. Parabéns aos fabricantes!", rating: 5 },
   { name: "tialusilva2017", source: "Instagram", text: "Simplesmente maravilhoso, super indico. Minha irmã usou na filha dela pra piolho, eu já usei pra caspa, é excelente, deixa o cabelo muito limpo, leve, solto e com muito brilho.", rating: 5 },
 ];
 
-const comparison = [
-  "Mata piolhos e lêndeas",
-  "Acaba com a caspa",
-  "Controla a oleosidade",
-  "Extrato de Neem 100% natural",
-  "Indicado para todas as idades",
-  "Resultados desde a 1ª aplicação",
-];
-const piocepseChecks: boolean[] = [true, true, true, true, true, true];
-const genericChecks: boolean[] = [false, false, true, false, false, false];
 
 const Home = () => {
   return (
