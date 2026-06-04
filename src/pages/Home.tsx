@@ -83,7 +83,8 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
     </div>
   );
 };
-import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart, Check, X } from "lucide-react";
+import { Shield, Sparkles, Leaf, Bug, Droplets, CheckCircle, Star, ArrowRight, MapPin, ShoppingCart, Check, X, MessageSquare } from "lucide-react";
+import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
 import productHero from "@/assets/product-hero.png";
 import genericShampoo from "@/assets/generic-shampoo.png";
 import bottleFront from "@/assets/bottle-front.png";
