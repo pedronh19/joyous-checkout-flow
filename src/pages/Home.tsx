@@ -178,6 +178,169 @@ const Home = () => {
       </section>
 
 
+      {/* Benefits — radial layout with shampoo at center */}
+      <section className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
+        <div className="container mx-auto px-4 relative z-10">
+          {/* Section Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-6 md:mb-8"
+          >
+            <h2 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
+              Benefícios <span className="italic text-accent font-normal">exclusivos</span> para você
+            </h2>
+            <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
+          </motion.div>
+
+          {/* Radial Layout */}
+          <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
+            {/* Left Side — 3 benefits */}
+            <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:text-right lg:pr-4 order-2 lg:order-1">
+              {benefits.slice(0, 3).map((b, i) => {
+                const tops = ["lg:top-[40px]", "lg:top-[280px]", "lg:top-[540px]"];
+                return (
+                  <motion.div
+                    key={b.title}
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1, duration: 0.5 }}
+                    className={`relative lg:absolute lg:right-4 lg:left-0 group ${tops[i]} ${i === 1 ? "lg:translate-x-8" : ""}`}
+                  >
+                    <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed max-w-xs lg:ml-auto">{b.desc}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+
+            {/* Center — shampoo with SVG connectors */}
+            <div className="relative flex-shrink-0 w-[400px] h-[620px] flex items-center justify-center order-1 lg:order-2">
+              {/* Subtle connector lines from shampoo center to each title */}
+              <svg
+                className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
+                viewBox="0 0 400 620"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <g stroke="hsl(var(--accent))" strokeWidth="0.8" opacity="0.25" fill="none" strokeLinecap="round">
+                  <path d="M 200 310 Q 70 250, 0 70" />
+                  <path d="M 200 310 Q 75 310, 0 310" />
+                  <path d="M 200 310 Q 70 370, 0 550" />
+                  <path d="M 200 310 Q 330 270, 400 180" />
+                  <path d="M 200 310 Q 330 370, 400 440" />
+                </g>
+
+
+
+              </svg>
+
+
+              {/* Soft glow */}
+              <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
+
+              {/* Shampoo — tilt follows mouse */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+                className="relative z-10 w-full h-full"
+              >
+                <TiltImage src={bottleFront} alt="Shampoo Piocepse - Frasco com extrato de Neem" />
+              </motion.div>
+            </div>
+
+            {/* Right Side — 2 benefits */}
+            <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:pl-4 order-3">
+              {benefits.slice(3).map((b, i) => {
+                const tops = ["lg:top-[150px]", "lg:top-[440px]"];
+                return (
+                  <motion.div
+                    key={b.title}
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1, duration: 0.5 }}
+                    className={`relative lg:absolute lg:left-4 lg:right-0 group ${tops[i]} ${i === 0 ? "lg:-translate-x-8" : ""}`}
+                  >
+                    <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-accent">{b.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{b.desc}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* How it works — editorial layered canvas */}
+      <section className="py-16 md:py-20 bg-card" aria-label="Como funciona o Piocepse">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-5xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-10 md:mb-14">
+              <h2 className="text-3xl md:text-5xl font-serif text-foreground tracking-tight mb-4">
+                Como <span className="italic text-accent font-normal">funciona</span>?
+              </h2>
+              <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full" />
+            </div>
+
+            {/* Steps — 3 cards: text on top, image on bottom */}
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-8">
+              {[
+                { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
+                { num: "02", title: "Deixe agir por 30 minutos", desc: "Aguarde o tempo necessário para que os ativos penetrem profundamente, garantindo a eliminação total e o brilho dos fios.", img: step2Img },
+                { num: "03", title: "Enxágue completamente", desc: "Remova todo o produto com água abundante. Sinta seus cabelos leves, protegidos e completamente revitalizados.", img: step3Img },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.num}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  className="group relative flex flex-col rounded-2xl bg-background border border-border/60 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.2)] hover:border-accent/40 transition-all duration-500"
+                >
+                  {/* Floating gold step badge */}
+                  <span className="absolute top-0 left-6 -translate-y-1/2 z-10 bg-accent text-accent-foreground px-3 py-1 rounded-full shadow-lg text-[10px] font-bold tracking-[0.2em] uppercase font-sans">
+                    Passo {s.num}
+                  </span>
+
+                  {/* Text — top */}
+                  <div className="px-5 md:px-6 pt-7 md:pt-8 pb-2">
+                    <h3 className="font-serif text-lg md:text-xl text-foreground mb-2 leading-tight">
+                      {s.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm">
+                      {s.desc}
+                    </p>
+                  </div>
+
+                  {/* Image — bleeds to card edges */}
+                  <div className="relative mt-auto h-40 md:h-44 overflow-hidden rounded-b-2xl">
+                    <img
+                      src={s.img}
+                      alt={`Passo ${s.num}: ${s.title}`}
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                      className="absolute inset-0 w-full h-full object-contain object-bottom transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
 
 
