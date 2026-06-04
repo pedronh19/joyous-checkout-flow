@@ -393,16 +393,20 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
                         selectedShipping={selectedShipping}
                       />
                     </div>
-                    
                     <div className="lg:hidden pb-10">
-                       <CheckoutSummaryButton 
-                          isProcessing={isProcessing} 
-                          total={total}
-                          items={items}
-                          subtotal={subtotal}
-                          shippingCost={shippingCost}
-                          selectedShipping={selectedShipping}
-                        />
+                      <div className="p-6 bg-gray-50 border-t border-gray-100">
+                        <div className="flex justify-between text-base mb-4">
+                          <span className="text-gray-500">Total</span>
+                          <span className="text-black font-bold">R$ {total.toFixed(2).replace(".", ",")}</span>
+                        </div>
+                        <button
+                          onClick={handleSubmit}
+                          disabled={isProcessing}
+                          className="w-full py-5 bg-black text-white text-base font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                          {isProcessing ? "Processando..." : "Finalizar Pedido"}
+                        </button>
+                      </div>
                     </div>
                   </form>
 
