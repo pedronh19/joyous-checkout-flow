@@ -87,13 +87,6 @@ const Produto = () => {
                   className="w-full h-full object-cover aspect-[4/5] lg:aspect-square transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-                <div className="absolute bottom-8 left-8 right-8">
-                  <div className="bg-primary/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl">
-                    <p className="text-white text-sm font-medium italic">
-                      "A pureza do Neem indiano direto para o cuidado da sua família."
-                    </p>
-                  </div>
-                </div>
               </div>
               
               {/* Floating element */}
@@ -116,9 +109,6 @@ const Produto = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-2xl lg:max-w-none mx-auto lg:mx-0"
               >
-                <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-6">
-                  <Leaf className="w-3.5 h-3.5" /> Ingrediente milenar
-                </span>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-6 md:mb-8">
                   O poder do <span className="text-gradient-gold">Extrato de Neem</span>
                 </h2>
