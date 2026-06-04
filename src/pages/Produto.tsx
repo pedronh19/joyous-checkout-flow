@@ -67,8 +67,8 @@ const Produto = () => {
       {/* Seção: O que é Extrato de Neem? */}
       <section className="py-24 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
         {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-accent/5 to-transparent pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
@@ -80,15 +80,15 @@ const Produto = () => {
               transition={{ duration: 0.8 }}
               className="flex-1 relative"
             >
-              <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
+              <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border border-primary/10">
                 <img 
                   src={gallery3} 
                   alt="Extrato de Neem - Ingrediente natural" 
                   className="w-full h-full object-cover aspect-[4/5] lg:aspect-square transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
                 <div className="absolute bottom-8 left-8 right-8">
-                  <div className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl">
+                  <div className="bg-primary/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl">
                     <p className="text-white text-sm font-medium italic">
                       "A pureza do Neem indiano direto para o cuidado da sua família."
                     </p>
@@ -100,10 +100,10 @@ const Produto = () => {
               <motion.div
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-10 -right-10 hidden md:flex flex-col items-center justify-center w-32 h-32 bg-accent rounded-full shadow-xl z-20 border-4 border-background"
+                className="absolute -top-10 -right-10 hidden md:flex flex-col items-center justify-center w-32 h-32 bg-primary rounded-full shadow-xl z-20 border-4 border-background"
               >
-                <Leaf className="w-10 h-10 text-accent-foreground mb-1" />
-                <span className="text-[10px] font-bold text-accent-foreground uppercase tracking-tighter">100% Natural</span>
+                <Leaf className="w-10 h-10 text-primary-foreground mb-1" />
+                <span className="text-[10px] font-bold text-primary-foreground uppercase tracking-tighter">100% Natural</span>
               </motion.div>
             </motion.div>
 
@@ -115,7 +115,7 @@ const Produto = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <span className="inline-flex items-center gap-2 bg-accent/10 text-accent text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
+                <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
                   <Leaf className="w-3.5 h-3.5" /> Ingrediente milenar
                 </span>
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground leading-[1.1] mb-8">
@@ -139,8 +139,8 @@ const Produto = () => {
                       transition={{ duration: 0.5, delay: i * 0.1 }}
                       className="flex gap-5 group"
                     >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
-                        <item.icon className="w-6 h-6 text-accent group-hover:text-accent-foreground transition-colors" />
+                      <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                        <item.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
                       </div>
                       <div>
                         <h3 className="font-serif text-xl text-foreground mb-1">{item.title}</h3>
