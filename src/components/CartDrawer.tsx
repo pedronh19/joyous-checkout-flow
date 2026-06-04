@@ -171,7 +171,7 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
   };
 
   const inputClass =
-    "w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all text-sm";
+    "w-full px-4 py-4 rounded-none border border-black bg-white text-black placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-black transition-all text-base";
 
   return (
     <AnimatePresence>
