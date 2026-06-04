@@ -96,11 +96,11 @@ const Produto = () => {
                   ].map((item, i) => (
                     <motion.div
                       key={item.title}
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: i * 0.1 }}
-                      className="flex gap-3 md:gap-4 group"
+                      className="flex flex-col items-center text-center group"
                     >
                       <div className="flex-1">
                         <h3 className="font-serif text-sm md:text-base text-foreground mb-1 font-bold">{item.title}</h3>
