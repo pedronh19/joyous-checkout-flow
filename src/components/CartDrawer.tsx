@@ -475,35 +475,34 @@ const CartDrawer = ({ isOpen, onClose, addToCart }: CartDrawerProps) => {
 
             {/* Footer — only in cart step */}
             {step === "cart" && items.length > 0 && (
-              <div className="border-t border-border p-6 space-y-4">
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>Subtotal</span>
-                    <span>R$ {subtotal.toFixed(2).replace(".", ",")}</span>
+              <div className="border-t border-gray-100 p-8 space-y-6 bg-white">
+                <div className="space-y-4">
+                  <div className="flex justify-between text-base">
+                    <span className="text-gray-500">Subtotal</span>
+                    <span className="text-black font-medium">R$ {subtotal.toFixed(2).replace(".", ",")}</span>
                   </div>
-                  <div className="flex justify-between font-bold text-lg text-foreground">
-                    <span>Total</span>
-                    <span className="text-primary">R$ {subtotal.toFixed(2).replace(".", ",")}</span>
+                  <div className="flex justify-between text-xl font-bold">
+                    <span className="text-black">Total</span>
+                    <span className="text-black font-extrabold tracking-tight">R$ {subtotal.toFixed(2).replace(".", ",")}</span>
                   </div>
                 </div>
 
                 <motion.button
                   onClick={() => setStep("checkout")}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 rounded-2xl text-base font-extrabold shadow-xl text-primary-foreground flex items-center justify-center gap-3 transition-all"
-                  style={{ background: "var(--gradient-gold)" }}
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  className="w-full py-6 bg-black text-white text-base font-bold uppercase tracking-widest hover:bg-gray-800 transition-all flex items-center justify-center gap-3"
                 >
-                  <span className="text-foreground uppercase tracking-wide">Ir para Checkout</span>
-                  <ArrowRight className="w-5 h-5 text-foreground" />
+                  Finalizar Compra
+                  <ArrowRight className="w-5 h-5" />
                 </motion.button>
 
-                <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Compra Segura
+                <div className="flex items-center justify-center gap-6 text-xs text-gray-400 font-medium uppercase tracking-widest">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4" /> Pagamento Seguro
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Truck className="w-3.5 h-3.5" /> Entrega Nacional
+                  <div className="flex items-center gap-2">
+                    <Truck className="w-4 h-4" /> Envio Rápido
                   </div>
                 </div>
               </div>
