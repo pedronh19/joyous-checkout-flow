@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingCart } from "lucide-react";
+import { useCart } from "@/hooks/useCart";
 import { motion, AnimatePresence } from "framer-motion";
 
 import logo from "@/assets/logo-piocepse.png";
@@ -17,7 +18,7 @@ const navLinks = [
 
 const InstitutionalLayout = ({ children }: { children?: React.ReactNode }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  
+  const { totalItems } = useCart();
   const location = useLocation();
 
   return (
@@ -70,6 +71,19 @@ const InstitutionalLayout = ({ children }: { children?: React.ReactNode }) => {
               style={{ background: "var(--gradient-gold)" }}
             >
               Comprar online
+            </Link>
+
+            <Link
+              to="/carrinho"
+              className="relative p-2 text-foreground hover:text-accent transition-colors"
+              aria-label="Carrinho"
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
+                  {totalItems}
+                </span>
+              )}
             </Link>
 
             {/* Mobile toggle */}
