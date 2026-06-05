@@ -12,15 +12,19 @@ import Farmacias from "./pages/Farmacias";
 import DepoimentosPage from "./pages/DepoimentosPage";
 import Contato from "./pages/Contato";
 import Vendas from "./pages/Vendas";
+import Cart from "./pages/Cart";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfUse from "./pages/TermsOfUse";
 import NotFound from "./pages/NotFound";
+
+import { CartProvider } from "./hooks/useCart";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
+    <CartProvider>
+      <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
@@ -38,6 +42,7 @@ const App = () => (
 
           {/* Sales page (standalone, keeps its own header/footer) */}
           <Route path="/vendas" element={<Vendas />} />
+          <Route path="/carrinho" element={<Cart />} />
 
           {/* Legal pages */}
           <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
@@ -47,8 +52,9 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+        </TooltipProvider>
+      </CartProvider>
+    </QueryClientProvider>
 );
 
 export default App;

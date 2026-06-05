@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "@/hooks/useCart";
 import Header from "@/components/Header";
 import ProductHero from "@/components/ProductHero";
 
@@ -9,25 +11,28 @@ import ProductGallery from "@/components/ProductGallery";
 import CTASection from "@/components/CTASection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
-import CartDrawer from "@/components/CartDrawer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
+const PRODUCT_SHAMPOO = {
+  id: "shampoo-piocepse",
+  name: "Shampoo Piocepse 200ml",
+  price: 29.90,
+  originalPrice: 45.00,
+  image: "",
+  quantity: 1,
+};
+
 const Index = () => {
-  const [cartOpen, setCartOpen] = useState(false);
-  const [addSignal, setAddSignal] = useState(false);
+  const navigate = useNavigate();
+  const { addItem } = useCart();
   
   const buyAndOpenCart = () => {
-    setAddSignal(true);
-    setCartOpen(true);
+    addItem(PRODUCT_SHAMPOO);
+    navigate("/carrinho");
   };
 
   const justOpenCart = () => {
-    setCartOpen(true);
-  };
-
-  const handleClose = () => {
-    setCartOpen(false);
-    setAddSignal(false);
+    navigate("/carrinho");
   };
 
   return (
@@ -42,7 +47,6 @@ const Index = () => {
       
       <FAQSection />
       <Footer onBuyClick={buyAndOpenCart} />
-      <CartDrawer isOpen={cartOpen} onClose={handleClose} addToCart={addSignal} />
       <WhatsAppButton />
     </div>
   );
