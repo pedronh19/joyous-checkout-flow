@@ -15,7 +15,7 @@ const navLinks = [
   { label: "Contato", to: "/contato" },
 ];
 
-const InstitutionalLayout = () => {
+const InstitutionalLayout = ({ children }: { children?: React.ReactNode }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   
   const location = useLocation();
@@ -131,7 +131,7 @@ const InstitutionalLayout = () => {
 
       {/* Page content */}
       <main className="flex-1 pt-16">
-        <Outlet />
+        {children || <Outlet />}
       </main>
 
       {/* Footer */}
