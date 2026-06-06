@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ShoppingBag, ShoppingCart } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import logo from "@/assets/logo-piocepse.png";
 
 const navLinks = [
@@ -20,7 +20,9 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { totalItems } = useCart();
+  const isCartPage = location.pathname === "/carrinho";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -82,38 +84,42 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
             <ShoppingBag className="w-4 h-4" />
             <span className="text-foreground">Comprar</span>
           </button>
-          <button
-            onClick={onCartOpen}
-            className={`p-2.5 rounded-full transition-all hover:scale-110 relative ${
-              scrolled
-                ? "text-foreground/70 hover:text-primary hover:bg-muted"
-                : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
-            }`}
-          >
-            <ShoppingCart className="w-5 h-5" />
-            {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
-                {totalItems}
-              </span>
-            )}
-          </button>
+          {!isCartPage && (
+            <button
+              onClick={onCartOpen}
+              className={`p-2.5 rounded-full transition-all hover:scale-110 relative ${
+                scrolled
+                  ? "text-foreground/70 hover:text-primary hover:bg-muted"
+                  : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
+              }`}
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+          )}
         </nav>
 
         {/* Mobile right side */}
         <div className="flex md:hidden items-center gap-2">
-          <button
-            onClick={onCartOpen}
-            className={`p-2 rounded-lg transition-colors relative ${
-              scrolled ? "text-foreground hover:bg-muted" : "text-primary-foreground hover:bg-primary-foreground/10"
-            }`}
-          >
-            <ShoppingCart className="w-6 h-6" />
-            {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
-                {totalItems}
-              </span>
-            )}
-          </button>
+          {!isCartPage && (
+            <button
+              onClick={onCartOpen}
+              className={`p-2 rounded-lg transition-colors relative ${
+                scrolled ? "text-foreground hover:bg-muted" : "text-primary-foreground hover:bg-primary-foreground/10"
+              }`}
+            >
+              <ShoppingCart className="w-6 h-6" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+          )}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className={`p-2 rounded-lg transition-colors ${
@@ -144,13 +150,15 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
                   {link.label}
                 </button>
               ))}
-              <button
-                onClick={() => { setMobileOpen(false); onCartOpen?.(); }}
-                className="mt-2 px-8 py-3 rounded-full font-extrabold text-foreground"
-                style={{ background: "var(--gradient-gold)" }}
-              >
-                COMPRAR AGORA
-              </button>
+              {!isCartPage && (
+                <button
+                  onClick={() => { setMobileOpen(false); onCartOpen?.(); }}
+                  className="mt-2 px-8 py-3 rounded-full font-extrabold text-foreground"
+                  style={{ background: "var(--gradient-gold)" }}
+                >
+                  COMPRAR AGORA
+                </button>
+              )}
             </div>
           </motion.div>
         )}
