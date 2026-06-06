@@ -150,13 +150,15 @@ const Header = ({ onCartOpen, onBuyClick }: HeaderProps) => {
                   {link.label}
                 </button>
               ))}
-              <button
-                onClick={() => { setMobileOpen(false); onCartOpen?.(); }}
-                className="mt-2 px-8 py-3 rounded-full font-extrabold text-foreground"
-                style={{ background: "var(--gradient-gold)" }}
-              >
-                COMPRAR AGORA
-              </button>
+              {!isCartPage && (
+                <button
+                  onClick={() => { setMobileOpen(false); onCartOpen?.(); }}
+                  className="mt-2 px-8 py-3 rounded-full font-extrabold text-foreground"
+                  style={{ background: "var(--gradient-gold)" }}
+                >
+                  COMPRAR AGORA
+                </button>
+              )}
             </div>
           </motion.div>
         )}
