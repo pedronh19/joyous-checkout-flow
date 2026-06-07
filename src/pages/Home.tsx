@@ -341,20 +341,69 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Dúvidas? Fale conosco */}
-      <section className="py-12 bg-background border-t border-border/40">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center text-center">
-            <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-6">Dúvidas? <span className="italic text-accent font-normal">Fale conosco.</span></h3>
-            <Link to="/contato">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-foreground border border-accent/30 hover:bg-accent/5 transition-all"
+      {/* Fale Conosco - New Design */}
+      <section className=\"py-20 relative overflow-hidden\">
+        <div className=\"container mx-auto px-4 relative z-10\">
+          <div className=\"max-w-5xl mx-auto\">
+            <div className=\"grid md:grid-cols-2 gap-12 items-center\">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
               >
-                <MessageSquare className="w-5 h-5 text-accent" /> Entre em contato
-              </motion.button>
-            </Link>
+                <h2 className=\"text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight\">
+                  Precisa de <span className=\"italic text-accent font-normal\">ajuda</span> com seu pedido?
+                </h2>
+                <p className=\"text-lg text-muted-foreground mb-8 leading-relaxed\">
+                  Nossa equipe está à disposição para tirar suas dúvidas sobre o produto, entrega ou revenda. 
+                  Entre em contato através do canal que preferir.
+                </p>
+                <div className=\"flex flex-col gap-4\">
+                  <div className=\"flex items-center gap-4 p-4 rounded-2xl bg-card border border-border shadow-sm\">
+                    <div className=\"w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0\">
+                      <MessageSquare className=\"w-6 h-6 text-accent\" />
+                    </div>
+                    <div>
+                      <p className=\"text-sm text-muted-foreground uppercase tracking-wider font-semibold\">E-mail</p>
+                      <p className=\"text-lg font-medium text-foreground\">contato@piocepse.com.br</p>
+                    </div>
+                  </div>
+                  <div className=\"flex items-center gap-4 p-4 rounded-2xl bg-card border border-border shadow-sm\">
+                    <div className=\"w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0\">
+                      <MapPin className=\"w-6 h-6 text-accent\" />
+                    </div>
+                    <div>
+                      <p className=\"text-sm text-muted-foreground uppercase tracking-wider font-semibold\">WhatsApp</p>
+                      <p className=\"text-lg font-medium text-foreground\">+55 24 99864-7969</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className=\"bg-card p-8 md:p-10 rounded-[2rem] border border-border shadow-xl relative\"
+              >
+                <div className=\"absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-2xl\" />
+                <h3 className=\"text-2xl font-serif text-foreground mb-6\">Envie uma mensagem rápida</h3>
+                <Link to=\"/contato\">
+                  <motion.button
+                    whileHover={{ scale: 1.02, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className=\"w-full py-5 text-lg font-bold rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2\"
+                  >
+                    Abrir formulário de contato <ArrowRight className=\"w-5 h-5\" />
+                  </motion.button>
+                </Link>
+                <p className=\"text-center mt-6 text-sm text-muted-foreground\">
+                  Tempo médio de resposta: <span className=\"font-semibold text-foreground\">menos de 2 horas</span>
+                </p>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
