@@ -305,6 +305,39 @@ const Home = () => {
         </div>
       </section>
 
+      <section className="py-20 bg-background overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <div className="bg-card border border-accent/20 rounded-[2.5rem] p-12 md:p-16 relative overflow-hidden shadow-2xl">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl" />
+              
+              <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight relative z-10">
+                Quer conhecer o <span className="italic text-accent font-normal">produto</span>?
+              </h2>
+              <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto relative z-10">
+                Descubra todos os detalhes técnicos, composição natural e como o Piocepse pode transformar a saúde do seu cabelo.
+              </p>
+              
+              <Link to="/produto" className="relative z-10 inline-block">
+                <motion.button
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="px-10 py-4 rounded-2xl text-lg font-black shadow-xl shadow-accent/20 transition-all uppercase tracking-widest text-foreground"
+                  style={{ background: "var(--gradient-gold)" }}
+                >
+                  Ver detalhes do produto
+                </motion.button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </>
   );
 };
