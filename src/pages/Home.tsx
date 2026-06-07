@@ -314,14 +314,6 @@ const Home = () => {
             className="max-w-4xl mx-auto"
           >
             <div className="flex flex-col items-center text-center">
-              <motion.span 
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-accent font-bold tracking-[0.2em] uppercase text-sm mb-6"
-              >
-                Descoberta
-              </motion.span>
               
               <h2 className="text-5xl md:text-7xl font-serif text-foreground mb-8 leading-[1.1] tracking-tight">
                 Quer conhecer o <br />
