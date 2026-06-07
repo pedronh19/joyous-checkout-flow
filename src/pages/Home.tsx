@@ -305,38 +305,53 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-background overflow-hidden">
+      <section className="py-24 bg-background relative">
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-4xl mx-auto"
           >
-            <div className="bg-card border border-accent/20 rounded-[2.5rem] p-12 md:p-16 relative overflow-hidden shadow-2xl">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl" />
+            <div className="flex flex-col items-center text-center">
+              <motion.span 
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-accent font-bold tracking-[0.2em] uppercase text-sm mb-6"
+              >
+                Descoberta
+              </motion.span>
               
-              <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight relative z-10">
-                Quer conhecer o <span className="italic text-accent font-normal">produto</span>?
+              <h2 className="text-5xl md:text-7xl font-serif text-foreground mb-8 leading-[1.1] tracking-tight">
+                Quer conhecer o <br />
+                <span className="italic text-accent font-normal">produto</span>?
               </h2>
-              <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto relative z-10">
-                Descubra todos os detalhes técnicos, composição natural e como o Piocepse pode transformar a saúde do seu cabelo.
+              
+              <div className="h-px w-24 bg-accent/20 mb-8" />
+              
+              <p className="text-xl text-muted-foreground mb-12 max-w-2xl font-light leading-relaxed">
+                Explore a ciência por trás do Piocepse e entenda por que somos a escolha número um para cuidados capilares naturais.
               </p>
               
-              <Link to="/produto" className="relative z-10 inline-block">
+              <Link to="/produto">
                 <motion.button
-                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="px-10 py-4 rounded-2xl text-lg font-black shadow-xl shadow-accent/20 transition-all uppercase tracking-widest text-foreground"
-                  style={{ background: "var(--gradient-gold)" }}
+                  className="group relative px-12 py-5 bg-foreground text-background rounded-full text-lg font-bold transition-all overflow-hidden"
                 >
-                  Ver detalhes do produto
+                  <span className="relative z-10 flex items-center gap-3">
+                    Explorar Detalhes <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                  <div className="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                 </motion.button>
               </Link>
             </div>
           </motion.div>
         </div>
+        
+        {/* Elementos sutis de fundo para o estilo minimalista */}
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
       </section>
     </>
   );
