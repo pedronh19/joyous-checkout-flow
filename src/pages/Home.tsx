@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, MouseEvent } from "react";
+import { Shield, Sparkles, Leaf, Bug, Droplets, Star, ArrowRight, MapPin, ShoppingCart, MessageSquare } from "lucide-react";
+import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
+import bottleFront from "@/assets/bottle-front.png";
 
 const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -9,19 +12,16 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
   const sx = useSpring(x, { stiffness: 150, damping: 20 });
   const sy = useSpring(y, { stiffness: 150, damping: 20 });
 
-  // Stronger tilt for a sculpted, dimensional feel
   const rotateX = useTransform(sy, [-0.5, 0.5], ["18deg", "-18deg"]);
   const rotateY = useTransform(sx, [-0.5, 0.5], ["-22deg", "22deg"]);
   const translateX = useTransform(sx, [-0.5, 0.5], ["-10px", "10px"]);
   const translateY = useTransform(sy, [-0.5, 0.5], ["-10px", "10px"]);
 
-  // Shadow shifts opposite to the tilt → grounded 3D object
   const shadowX = useTransform(sx, [-0.5, 0.5], ["40px", "-40px"]);
   const shadowY = useTransform(sy, [-0.5, 0.5], ["40px", "-40px"]);
   const shadowScale = useTransform(sy, [-0.5, 0.5], [0.85, 1.05]);
   const shadowOpacity = useTransform(sy, [-0.5, 0.5], [0.25, 0.55]);
 
-  // Specular highlight that tracks the cursor
   const lightX = useTransform(sx, [-0.5, 0.5], ["20%", "80%"]);
   const lightY = useTransform(sy, [-0.5, 0.5], ["20%", "80%"]);
 
@@ -35,15 +35,12 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
 
   return (
     <div className="relative w-full h-full" style={{ perspective: 1400 }}>
-      {/* Enlarged invisible hit area */}
       <div
         ref={ref}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         className="absolute -inset-y-64 -inset-x-72 z-0"
       />
-
-      {/* Dynamic floor shadow — gives the object weight */}
       <motion.div
         aria-hidden
         className="absolute left-1/2 bottom-[4%] -translate-x-1/2 w-[60%] h-10 rounded-[50%] blur-2xl pointer-events-none z-0"
@@ -55,8 +52,6 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
           background: "radial-gradient(ellipse at center, hsl(var(--primary) / 0.9), transparent 70%)",
         }}
       />
-
-      {/* The product with 3D transform + specular sheen */}
       <motion.div
         style={{ rotateX, rotateY, x: translateX, y: translateY, transformStyle: "preserve-3d" }}
         className="relative z-10 w-full h-full will-change-transform pointer-events-none"
@@ -67,7 +62,6 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
           className="w-full h-full object-contain drop-shadow-2xl"
           style={{ filter: "drop-shadow(0 30px 40px hsl(var(--primary) / 0.35))" }}
         />
-        {/* Specular highlight overlay — moves with the cursor */}
         <motion.div
           aria-hidden
           className="absolute inset-0 pointer-events-none mix-blend-overlay"
@@ -83,10 +77,6 @@ const TiltImage = ({ src, alt }: { src: string; alt: string }) => {
     </div>
   );
 };
-import { Shield, Sparkles, Leaf, Bug, Droplets, Star, ArrowRight, MapPin, ShoppingCart, MessageSquare } from "lucide-react";
-import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
-import bottleFront from "@/assets/bottle-front.png";
-
 
 const benefits = [
   { icon: Bug, title: "Piolho e Lêndeas", desc: "Elimina piolhos e lêndeas com a ação natural do Neem." },
@@ -102,11 +92,9 @@ const testimonials = [
   { name: "tialusilva2017", source: "Instagram", text: "Simplesmente maravilhoso, super indico. Minha irmã usou na filha dela pra piolho, eu já usei pra caspa, é excelente, deixa o cabelo muito limpo, leve, solto e com muito brilho.", rating: 5 },
 ];
 
-
 const Home = () => {
   return (
     <>
-      {/* Hero - dark navy gradient like /vendas */}
       <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "var(--gradient-hero)" }} aria-label="Apresentação Piocepse">
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
@@ -157,13 +145,10 @@ const Home = () => {
         </div>
       </section>
 
-
-      {/* Benefits — radial layout with shampoo at center */}
       <section className="pt-4 pb-10 md:pt-6 md:pb-14 bg-background relative overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          {/* Section Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -177,9 +162,7 @@ const Home = () => {
             <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mt-4" />
           </motion.div>
 
-          {/* Radial Layout */}
           <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 max-w-6xl mx-auto">
-            {/* Left Side — 3 benefits */}
             <div className="relative flex-1 flex flex-col gap-12 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:text-right lg:pr-4 order-2 lg:order-1">
               {benefits.slice(0, 3).map((b, i) => {
                 const tops = ["lg:top-[40px]", "lg:top-[280px]", "lg:top-[540px]"];
@@ -199,10 +182,7 @@ const Home = () => {
               })}
             </div>
 
-
-            {/* Center — shampoo with SVG connectors */}
             <div className="relative flex-shrink-0 w-[400px] h-[620px] flex items-center justify-center order-1 lg:order-2">
-              {/* Subtle connector lines from shampoo center to each title */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0"
                 viewBox="0 0 400 620"
@@ -216,16 +196,8 @@ const Home = () => {
                   <path d="M 200 310 Q 330 270, 400 180" />
                   <path d="M 200 310 Q 330 370, 400 440" />
                 </g>
-
-
-
               </svg>
-
-
-              {/* Soft glow */}
               <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full scale-150" />
-
-              {/* Shampoo — tilt follows mouse */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -237,7 +209,6 @@ const Home = () => {
               </motion.div>
             </div>
 
-            {/* Right Side — 2 benefits */}
             <div className="relative flex-1 flex flex-col gap-16 lg:gap-0 lg:block lg:h-[620px] z-20 w-full lg:pl-4 order-3">
               {benefits.slice(3).map((b, i) => {
                 const tops = ["lg:top-[150px]", "lg:top-[440px]"];
@@ -256,16 +227,10 @@ const Home = () => {
                 );
               })}
             </div>
-
           </div>
         </div>
       </section>
 
-
-
-
-
-      {/* Testimonials preview */}
       <section className="py-16 md:py-20 bg-card" aria-label="Depoimentos">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10 md:mb-14">
@@ -307,7 +272,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 6. Indicação de uso (link para blog) - Copiado de Produto.tsx */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
@@ -341,41 +305,40 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Fale Conosco - New Design */}
-      <section className=\"py-20 relative overflow-hidden\">
-        <div className=\"container mx-auto px-4 relative z-10\">
-          <div className=\"max-w-5xl mx-auto\">
-            <div className=\"grid md:grid-cols-2 gap-12 items-center\">
+      <section className="py-20 relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className=\"text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight\">
-                  Precisa de <span className=\"italic text-accent font-normal\">ajuda</span> com seu pedido?
+                <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight">
+                  Precisa de <span className="italic text-accent font-normal">ajuda</span> com seu pedido?
                 </h2>
-                <p className=\"text-lg text-muted-foreground mb-8 leading-relaxed\">
+                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
                   Nossa equipe está à disposição para tirar suas dúvidas sobre o produto, entrega ou revenda. 
                   Entre em contato através do canal que preferir.
                 </p>
-                <div className=\"flex flex-col gap-4\">
-                  <div className=\"flex items-center gap-4 p-4 rounded-2xl bg-card border border-border shadow-sm\">
-                    <div className=\"w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0\">
-                      <MessageSquare className=\"w-6 h-6 text-accent\" />
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                      <MessageSquare className="w-6 h-6 text-accent" />
                     </div>
                     <div>
-                      <p className=\"text-sm text-muted-foreground uppercase tracking-wider font-semibold\">E-mail</p>
-                      <p className=\"text-lg font-medium text-foreground\">contato@piocepse.com.br</p>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">E-mail</p>
+                      <p className="text-lg font-medium text-foreground">contato@piocepse.com.br</p>
                     </div>
                   </div>
-                  <div className=\"flex items-center gap-4 p-4 rounded-2xl bg-card border border-border shadow-sm\">
-                    <div className=\"w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0\">
-                      <MapPin className=\"w-6 h-6 text-accent\" />
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-6 h-6 text-accent" />
                     </div>
                     <div>
-                      <p className=\"text-sm text-muted-foreground uppercase tracking-wider font-semibold\">WhatsApp</p>
-                      <p className=\"text-lg font-medium text-foreground\">+55 24 99864-7969</p>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">WhatsApp</p>
+                      <p className="text-lg font-medium text-foreground">+55 24 99864-7969</p>
                     </div>
                   </div>
                 </div>
@@ -386,21 +349,21 @@ const Home = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className=\"bg-card p-8 md:p-10 rounded-[2rem] border border-border shadow-xl relative\"
+                className="bg-card p-8 md:p-10 rounded-[2rem] border border-border shadow-xl relative"
               >
-                <div className=\"absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-2xl\" />
-                <h3 className=\"text-2xl font-serif text-foreground mb-6\">Envie uma mensagem rápida</h3>
-                <Link to=\"/contato\">
+                <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-2xl" />
+                <h3 className="text-2xl font-serif text-foreground mb-6">Envie uma mensagem rápida</h3>
+                <Link to="/contato">
                   <motion.button
                     whileHover={{ scale: 1.02, y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className=\"w-full py-5 text-lg font-bold rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2\"
+                    className="w-full py-5 text-lg font-bold rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2"
                   >
-                    Abrir formulário de contato <ArrowRight className=\"w-5 h-5\" />
+                    Abrir formulário de contato <ArrowRight className="w-5 h-5" />
                   </motion.button>
                 </Link>
-                <p className=\"text-center mt-6 text-sm text-muted-foreground\">
-                  Tempo médio de resposta: <span className=\"font-semibold text-foreground\">menos de 2 horas</span>
+                <p className="text-center mt-6 text-sm text-muted-foreground">
+                  Tempo médio de resposta: <span className="font-semibold text-foreground">menos de 2 horas</span>
                 </p>
               </motion.div>
             </div>
@@ -408,9 +371,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Final CTA - Pronto para resolver seu problema? (mesmo da página de produto) */}
       <section className="py-20 md:py-24 relative overflow-hidden" style={{ background: "var(--gradient-hero)" }} aria-label="Comprar Piocepse">
-
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 8, repeat: Infinity }}
