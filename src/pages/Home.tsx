@@ -316,7 +316,8 @@ const Home = () => {
           >
             <div className="flex flex-col items-center text-center">
               <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight tracking-tight">
-                Quer conhecer o <span className="italic text-accent font-normal">produto</span>?
+                Quer conhecer <br />
+                o <span className="italic text-accent font-normal">produto</span>?
               </h2>
               
               <p className="text-lg text-muted-foreground mb-10 max-w-xl font-light leading-relaxed">
