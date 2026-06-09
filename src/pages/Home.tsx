@@ -305,24 +305,21 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-24 bg-background relative">
+      <section className="py-16 bg-background relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
             className="max-w-4xl mx-auto"
           >
             <div className="flex flex-col items-center text-center">
-              
-              <h2 className="text-5xl md:text-7xl font-serif text-foreground mb-8 leading-[1.1] tracking-tight">
-                Quer conhecer o <br />
-                <span className="italic text-accent font-normal">produto</span>?
+              <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-6 leading-tight tracking-tight">
+                Quer conhecer o <span className="italic text-accent font-normal">produto</span>?
               </h2>
               
-              <div className="h-px w-24 bg-accent/20 mb-8" />
-              
-              <p className="text-xl text-muted-foreground mb-12 max-w-2xl font-light leading-relaxed">
+              <p className="text-lg text-muted-foreground mb-10 max-w-xl font-light leading-relaxed">
                 Explore a ciência por trás do Piocepse e entenda por que somos a escolha número um para cuidados capilares naturais.
               </p>
               
@@ -330,7 +327,7 @@ const Home = () => {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative px-12 py-5 bg-foreground text-background rounded-full text-lg font-bold transition-all overflow-hidden"
+                  className="group relative px-10 py-4 bg-foreground text-background rounded-full text-base font-bold transition-all overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-3">
                     Explorar Detalhes <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
