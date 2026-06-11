@@ -23,6 +23,8 @@ const CartPage = () => {
   const [orderNumber, setOrderNumber] = useState<number | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"credit_card" | "pix">("credit_card");
+  const [pixData, setPixData] = useState<{ qr_code: string; qr_code_base64: string } | null>(null);
+  const [mpInstance, setMpInstance] = useState<any>(null);
   
   const [form, setForm] = useState({
     name: "", email: "", cpf: "", phone: "",
@@ -44,6 +46,28 @@ const CartPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [step]);
+
+  // Carrega o SDK do Mercado Pago com a chave pública vinda da Edge Function
+  useEffect(() => {
+    let cancelled = false;
+    const init = async () => {
+      try {
+        const { data } = await supabase.functions.invoke("get-mp-public-key");
+        const publicKey = data?.publicKey;
+        if (!publicKey || cancelled) return;
+        // @ts-expect-error MercadoPago é injetado via <script> em index.html
+        if (typeof window.MercadoPago === "undefined") return;
+        // @ts-expect-error
+        const mp = new window.MercadoPago(publicKey, { locale: "pt-BR" });
+        setMpInstance(mp);
+      } catch (e) {
+        console.error("Falha ao iniciar Mercado Pago:", e);
+      }
+    };
+    init();
+    return () => { cancelled = true; };
+  }, []);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
