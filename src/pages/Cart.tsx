@@ -94,16 +94,67 @@ const CartPage = () => {
     setStep("payment");
   };
 
-  const handleFinalize = () => {
+  const handleFinalize = async () => {
+    // Validações obrigatórias antes de cobrar
+    if (items.length === 0) return;
+    if (!selectedShipping) {
+      toast({ title: "Escolha um método de envio", variant: "destructive" });
+      setStep("identification");
+      return;
+    }
+    const requiredFields = ["name", "email", "cpf", "phone", "cep", "address", "number", "neighborhood", "city", "state"] as const;
+    const missing = requiredFields.filter((f) => !form[f]?.trim());
+    if (missing.length > 0) {
+      toast({ title: "Preencha todos os dados de identificação", variant: "destructive" });
+      setStep("identification");
+      return;
+    }
+
     setIsProcessing(true);
-    setTimeout(() => {
-      // Simulate unique order number starting from a decent base
-      const randomOrder = Math.floor(Math.random() * 50) + 124;
-      setOrderNumber(randomOrder);
-      setStep("success");
-      clearCart();
+    try {
+      const { data, error } = await supabase.functions.invoke("create-preference", {
+        body: {
+          items: items.map((i) => ({
+            id: i.id,
+            name: i.name,
+            price: i.price,
+            quantity: i.quantity,
+          })),
+          payer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            cpf: form.cpf,
+          },
+          shipping: {
+            cost: shippingCost,
+            address: {
+              zip_code: form.cep.replace(/\D/g, ""),
+              street_name: form.address,
+              street_number: form.number,
+              neighborhood: form.neighborhood,
+              city: form.city,
+              state: form.state,
+            },
+          },
+        },
+      });
+
+      if (error) throw error;
+      const checkoutUrl = data?.init_point || data?.sandbox_init_point;
+      if (!checkoutUrl) throw new Error("URL de checkout não recebida");
+
+      // Redireciona para o checkout real do Mercado Pago (Pix ou Cartão)
+      window.location.href = checkoutUrl;
+    } catch (err) {
+      console.error("Erro ao criar pagamento:", err);
+      toast({
+        title: "Não foi possível iniciar o pagamento",
+        description: "Tente novamente em instantes.",
+        variant: "destructive",
+      });
       setIsProcessing(false);
-    }, 2500);
+    }
   };
 
   const inputClass = "w-full px-5 py-4 rounded-xl border border-gray-200 bg-white text-foreground placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-base";
