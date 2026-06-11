@@ -11,6 +11,8 @@ import ShippingCalculator from "@/components/ShippingCalculator";
 import productImage from "@/assets/product-hero.png";
 import InstitutionalLayout from "@/components/InstitutionalLayout";
 import { motion, AnimatePresence } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 
 type CheckoutStep = "bag" | "identification" | "payment" | "success";
 
