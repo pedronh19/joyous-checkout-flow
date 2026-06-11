@@ -84,6 +84,11 @@ const CartPage = () => {
 
   const goToPayment = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedShipping) {
+      const el = document.getElementById("shipping-section");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     setStep("payment");
   };
 
