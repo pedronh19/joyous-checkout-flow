@@ -556,24 +556,18 @@ const CartPage = () => {
                   )}
                 </div>
 
-                <div className="mt-8 pt-8 border-t border-gray-50 grid grid-cols-3 gap-4">
+                <div className="mt-8 pt-8 border-t border-gray-50 grid grid-cols-2 gap-4">
                   <div className="flex flex-col items-center text-center gap-2">
                     <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-tight text-gray-400">Seguro</span>
-                  </div>
-                  <div className="flex flex-col items-center text-center gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
-                      <Lock className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-tight text-gray-400">Cripto</span>
+                    <span className="text-[10px] font-bold uppercase tracking-tight text-gray-400">Pagamento Seguro</span>
                   </div>
                   <div className="flex flex-col items-center text-center gap-2">
                     <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
                       <Truck className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-tight text-gray-400">Entrega</span>
+                    <span className="text-[10px] font-bold uppercase tracking-tight text-gray-400">Entrega em sua porta</span>
                   </div>
                 </div>
               </div>
