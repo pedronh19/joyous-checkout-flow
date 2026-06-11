@@ -598,13 +598,39 @@ const CartPage = () => {
                           </div>
                         </div>
                       ) : (
-                        <div className="bg-background rounded-2xl p-8 text-center space-y-4">
-                          <div className="w-48 h-48 bg-white p-4 mx-auto rounded-xl shadow-sm border border-border flex items-center justify-center">
-                            <QrCode className="w-32 h-32 text-gray-200" />
+                        pixData ? (
+                          <div className="bg-background rounded-2xl p-8 text-center space-y-4">
+                            <img
+                              src={`data:image/png;base64,${pixData.qr_code_base64}`}
+                              alt="QR Code Pix"
+                              className="w-56 h-56 mx-auto rounded-xl shadow-sm border border-border bg-white p-2"
+                            />
+                            <p className="text-sm text-muted-foreground">Escaneie o QR Code com o app do seu banco ou copie o código abaixo:</p>
+                            <div className="bg-white border border-border rounded-xl p-3 text-left break-all text-xs font-mono">
+                              {pixData.qr_code}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(pixData.qr_code);
+                                toast({ title: "Código Pix copiado!" });
+                              }}
+                              className="px-6 py-3 bg-primary text-white text-xs font-extrabold uppercase tracking-wider rounded-xl hover:opacity-90"
+                            >
+                              Copiar Código
+                            </button>
+                            <p className="text-xs text-muted-foreground pt-2">Após o pagamento, seu pedido será confirmado automaticamente.</p>
                           </div>
-                          <p className="text-sm text-muted-foreground">O código Pix será gerado após você clicar em "Finalizar Pedido".</p>
-                        </div>
+                        ) : (
+                          <div className="bg-background rounded-2xl p-8 text-center space-y-4">
+                            <div className="w-48 h-48 bg-white p-4 mx-auto rounded-xl shadow-sm border border-border flex items-center justify-center">
+                              <QrCode className="w-32 h-32 text-gray-200" />
+                            </div>
+                            <p className="text-sm text-muted-foreground">O código Pix será gerado após você clicar em "Finalizar Pedido".</p>
+                          </div>
+                        )
                       )}
+
                     </div>
 
                     <div className="bg-primary/5 rounded-[2rem] p-8 border border-primary/10">
