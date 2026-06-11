@@ -457,9 +457,9 @@ const CartPage = () => {
                                 onChange={handleCardChange}
                                 className={inputClass}
                               >
-                                {[1,2,3,4,5,6,7,8,9,10,11,12].map(n => (
+                                {[1,2,3].map(n => (
                                   <option key={n} value={n}>
-                                    {n}x de R$ {(total/n).toFixed(2).replace(".", ",")}
+                                    {n}x de R$ {(total/n).toFixed(2).replace(".", ",")} sem juros
                                   </option>
                                 ))}
                               </select>
