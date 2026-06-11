@@ -84,6 +84,11 @@ const CartPage = () => {
 
   const goToPayment = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedShipping) {
+      const el = document.getElementById("shipping-section");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     setStep("payment");
   };
 
@@ -351,15 +356,20 @@ const CartPage = () => {
                         </div>
                       </div>
 
-                      <div className="pt-10 border-t border-gray-50">
-                        <h2 className="text-2xl font-serif text-foreground mb-8">Opção de Envio</h2>
+                      <div id="shipping-section" className="pt-10 border-t border-gray-50">
+                        <h2 className="text-2xl font-serif text-foreground mb-2">Opção de Envio</h2>
+                        <p className="text-sm text-muted-foreground mb-6">Selecione um método de envio para continuar.</p>
                         <ShippingCalculator 
                           cep={form.cep}
                           onSelect={setSelectedShipping}
                           selectedShipping={selectedShipping}
                           onCepChange={(cep) => setForm(f => ({ ...f, cep }))}
                         />
+                        {!selectedShipping && (
+                          <p className="text-sm text-destructive mt-4">É necessário escolher uma opção de envio antes de prosseguir.</p>
+                        )}
                       </div>
+
                     </div>
                   </motion.form>
                 )}
