@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Download, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import blogCover from "@/assets/blog-cover.png";
 import blogCoverPiocepse from "@/assets/blog-cover-piocepse.png";
@@ -107,6 +108,24 @@ const Blog = () => {
               </motion.article>
             ))}
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-16 text-center"
+          >
+            <Link
+              to="/farmacias"
+              className="group inline-flex items-center gap-3 rounded-xl px-8 py-4 text-sm font-black text-foreground shadow-lg shadow-accent/30 hover:scale-105 transition-transform uppercase tracking-wide"
+              style={{ background: "var(--gradient-gold)" }}
+            >
+              <MapPin className="w-4 h-4" />
+              Encontre uma farmácia
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </motion.div>
         </div>
       </section>
     </>
