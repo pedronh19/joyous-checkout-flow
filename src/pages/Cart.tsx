@@ -528,7 +528,7 @@ const CartPage = () => {
                             <CardIcon className={`w-6 h-6 ${paymentMethod === "credit_card" ? "text-primary" : "text-gray-400"}`} />
                             <div className="text-left">
                               <p className="font-extrabold text-sm uppercase tracking-wider">Cartão de Crédito</p>
-                              <p className="text-xs text-muted-foreground">Em até 12x</p>
+                              <p className="text-xs text-muted-foreground">Em até 2x sem juros</p>
                             </div>
                           </div>
                           <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${paymentMethod === "credit_card" ? "border-primary" : "border-gray-200"}`}>
