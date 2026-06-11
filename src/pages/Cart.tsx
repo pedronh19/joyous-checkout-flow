@@ -23,6 +23,8 @@ const CartPage = () => {
   const [orderNumber, setOrderNumber] = useState<number | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"credit_card" | "pix">("credit_card");
+  const [pixData, setPixData] = useState<{ qr_code: string; qr_code_base64: string } | null>(null);
+  const [mpInstance, setMpInstance] = useState<any>(null);
   
   const [form, setForm] = useState({
     name: "", email: "", cpf: "", phone: "",
@@ -44,6 +46,28 @@ const CartPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [step]);
+
+  // Carrega o SDK do Mercado Pago com a chave pública vinda da Edge Function
+  useEffect(() => {
+    let cancelled = false;
+    const init = async () => {
+      try {
+        const { data } = await supabase.functions.invoke("get-mp-public-key");
+        const publicKey = data?.publicKey;
+        if (!publicKey || cancelled) return;
+        // @ts-expect-error MercadoPago é injetado via <script> em index.html
+        if (typeof window.MercadoPago === "undefined") return;
+        // @ts-expect-error
+        const mp = new window.MercadoPago(publicKey, { locale: "pt-BR" });
+        setMpInstance(mp);
+      } catch (e) {
+        console.error("Falha ao iniciar Mercado Pago:", e);
+      }
+    };
+    init();
+    return () => { cancelled = true; };
+  }, []);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -95,7 +119,6 @@ const CartPage = () => {
   };
 
   const handleFinalize = async () => {
-    // Validações obrigatórias antes de cobrar
     if (items.length === 0) return;
     if (!selectedShipping) {
       toast({ title: "Escolha um método de envio", variant: "destructive" });
@@ -110,52 +133,107 @@ const CartPage = () => {
       return;
     }
 
+    const [firstName, ...rest] = form.name.trim().split(" ");
+    const lastName = rest.join(" ") || firstName;
+    const cpfDigits = form.cpf.replace(/\D/g, "");
+
     setIsProcessing(true);
     try {
-      const { data, error } = await supabase.functions.invoke("create-preference", {
-        body: {
-          items: items.map((i) => ({
-            id: i.id,
-            name: i.name,
-            price: i.price,
-            quantity: i.quantity,
-          })),
-          payer: {
-            name: form.name,
-            email: form.email,
-            phone: form.phone,
-            cpf: form.cpf,
-          },
-          shipping: {
-            cost: shippingCost,
-            address: {
-              zip_code: form.cep.replace(/\D/g, ""),
-              street_name: form.address,
-              street_number: form.number,
-              neighborhood: form.neighborhood,
-              city: form.city,
-              state: form.state,
-            },
-          },
+      let body: Record<string, unknown> = {
+        transaction_amount: total,
+        description: `Pedido Piocepse (${items.reduce((s, i) => s + i.quantity, 0)} itens)`,
+        payer: {
+          email: form.email,
+          first_name: firstName,
+          last_name: lastName,
+          identification: { type: "CPF", number: cpfDigits },
         },
-      });
+      };
 
+      if (paymentMethod === "credit_card") {
+        if (!mpInstance) {
+          toast({ title: "Pagamento ainda inicializando", description: "Aguarde um instante e tente novamente.", variant: "destructive" });
+          setIsProcessing(false);
+          return;
+        }
+        const [expMonth, expYearRaw] = cardForm.expiry.split("/");
+        if (!expMonth || !expYearRaw) {
+          toast({ title: "Validade do cartão inválida", description: "Use o formato MM/AA.", variant: "destructive" });
+          setIsProcessing(false);
+          return;
+        }
+        const expYear = expYearRaw.length === 2 ? `20${expYearRaw}` : expYearRaw;
+
+        let tokenResp: any;
+        try {
+          tokenResp = await mpInstance.createCardToken({
+            cardNumber: cardForm.number.replace(/\s/g, ""),
+            cardholderName: cardForm.name,
+            cardExpirationMonth: expMonth.trim(),
+            cardExpirationYear: expYear.trim(),
+            securityCode: cardForm.cvc,
+            identificationType: "CPF",
+            identificationNumber: cpfDigits,
+          });
+        } catch (e: any) {
+          console.error("Erro ao tokenizar cartão:", e);
+          toast({ title: "Dados do cartão inválidos", description: "Confira número, validade e CVC.", variant: "destructive" });
+          setIsProcessing(false);
+          return;
+        }
+
+        // Detecta a bandeira para enviar payment_method_id correto
+        let paymentMethodId: string | undefined;
+        try {
+          const bin = cardForm.number.replace(/\D/g, "").slice(0, 8);
+          const pm = await mpInstance.getPaymentMethods({ bin });
+          paymentMethodId = pm?.results?.[0]?.id;
+        } catch {}
+
+        body = {
+          ...body,
+          payment_method: "credit_card",
+          token: tokenResp.id,
+          installments: Number(cardForm.installments),
+          payment_method_id: paymentMethodId,
+        };
+      } else {
+        body = { ...body, payment_method: "pix" };
+      }
+
+      const { data, error } = await supabase.functions.invoke("process-payment", { body });
       if (error) throw error;
-      const checkoutUrl = data?.init_point || data?.sandbox_init_point;
-      if (!checkoutUrl) throw new Error("URL de checkout não recebida");
+      if (data?.error) throw new Error(data.error);
 
-      // Redireciona para o checkout real do Mercado Pago (Pix ou Cartão)
-      window.location.href = checkoutUrl;
-    } catch (err) {
-      console.error("Erro ao criar pagamento:", err);
+      if (paymentMethod === "pix") {
+        if (!data?.qr_code_base64) throw new Error("QR Code Pix não recebido");
+        setPixData({ qr_code: data.qr_code, qr_code_base64: data.qr_code_base64 });
+        toast({ title: "Pix gerado!", description: "Escaneie o QR Code ou copie o código." });
+      } else {
+        if (data.status === "approved") {
+          setOrderNumber(Number(String(data.id).slice(-6)));
+          clearCart();
+          setStep("success");
+        } else {
+          toast({
+            title: "Pagamento não aprovado",
+            description: data.status_detail || "Tente outro cartão ou use Pix.",
+            variant: "destructive",
+          });
+        }
+      }
+    } catch (err: any) {
+      console.error("Erro ao processar pagamento:", err);
       toast({
-        title: "Não foi possível iniciar o pagamento",
-        description: "Tente novamente em instantes.",
+        title: "Não foi possível processar o pagamento",
+        description: err?.message || "Tente novamente em instantes.",
         variant: "destructive",
       });
+    } finally {
       setIsProcessing(false);
     }
   };
+
 
   const inputClass = "w-full px-5 py-4 rounded-xl border border-gray-200 bg-white text-foreground placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-base";
   const labelClass = "text-[11px] uppercase text-gray-400 font-bold mb-1.5 ml-1 block tracking-wider";
@@ -450,7 +528,7 @@ const CartPage = () => {
                             <CardIcon className={`w-6 h-6 ${paymentMethod === "credit_card" ? "text-primary" : "text-gray-400"}`} />
                             <div className="text-left">
                               <p className="font-extrabold text-sm uppercase tracking-wider">Cartão de Crédito</p>
-                              <p className="text-xs text-muted-foreground">Em até 12x</p>
+                              <p className="text-xs text-muted-foreground">Em até 2x sem juros</p>
                             </div>
                           </div>
                           <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${paymentMethod === "credit_card" ? "border-primary" : "border-gray-200"}`}>
@@ -520,13 +598,39 @@ const CartPage = () => {
                           </div>
                         </div>
                       ) : (
-                        <div className="bg-background rounded-2xl p-8 text-center space-y-4">
-                          <div className="w-48 h-48 bg-white p-4 mx-auto rounded-xl shadow-sm border border-border flex items-center justify-center">
-                            <QrCode className="w-32 h-32 text-gray-200" />
+                        pixData ? (
+                          <div className="bg-background rounded-2xl p-8 text-center space-y-4">
+                            <img
+                              src={`data:image/png;base64,${pixData.qr_code_base64}`}
+                              alt="QR Code Pix"
+                              className="w-56 h-56 mx-auto rounded-xl shadow-sm border border-border bg-white p-2"
+                            />
+                            <p className="text-sm text-muted-foreground">Escaneie o QR Code com o app do seu banco ou copie o código abaixo:</p>
+                            <div className="bg-white border border-border rounded-xl p-3 text-left break-all text-xs font-mono">
+                              {pixData.qr_code}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(pixData.qr_code);
+                                toast({ title: "Código Pix copiado!" });
+                              }}
+                              className="px-6 py-3 bg-primary text-white text-xs font-extrabold uppercase tracking-wider rounded-xl hover:opacity-90"
+                            >
+                              Copiar Código
+                            </button>
+                            <p className="text-xs text-muted-foreground pt-2">Após o pagamento, seu pedido será confirmado automaticamente.</p>
                           </div>
-                          <p className="text-sm text-muted-foreground">O código Pix será gerado após você clicar em "Finalizar Pedido".</p>
-                        </div>
+                        ) : (
+                          <div className="bg-background rounded-2xl p-8 text-center space-y-4">
+                            <div className="w-48 h-48 bg-white p-4 mx-auto rounded-xl shadow-sm border border-border flex items-center justify-center">
+                              <QrCode className="w-32 h-32 text-gray-200" />
+                            </div>
+                            <p className="text-sm text-muted-foreground">O código Pix será gerado após você clicar em "Finalizar Pedido".</p>
+                          </div>
+                        )
                       )}
+
                     </div>
 
                     <div className="bg-primary/5 rounded-[2rem] p-8 border border-primary/10">
