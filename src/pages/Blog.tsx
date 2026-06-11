@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Download, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import blogCover from "@/assets/blog-cover.png";
 import blogCoverPiocepse from "@/assets/blog-cover-piocepse.png";
