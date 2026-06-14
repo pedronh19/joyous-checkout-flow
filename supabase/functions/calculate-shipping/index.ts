@@ -97,6 +97,7 @@ Deno.serve(async (req) => {
     }
 
     const data = result.data
+    console.log('[calculate-shipping] raw first item:', JSON.stringify(Array.isArray(data) ? data[0] : data))
     const options = (Array.isArray(data) ? data : [])
       .filter((s: any) => !s.error && s.price && s.delivery_time)
       .map((s: any) => ({
