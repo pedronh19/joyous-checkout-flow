@@ -94,6 +94,23 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Se o CEP de destino for igual ao de origem, o Melhor Envio bloqueia
+    // (remetente == destinatário). Tratamos como entrega local/manual.
+    const destCep = body.buyer.cep.replace(/\D/g, '');
+    if (destCep === FROM.postal_code) {
+      console.log('[create-shipment] CEP destino == origem, entrega local sinalizada');
+      return new Response(
+        JSON.stringify({
+          success: true,
+          local_delivery: true,
+          message:
+            'Entrega local: pedido será entregue diretamente pela Piocepse (mesmo CEP do remetente).',
+          shipment: null,
+        }),
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      );
+    }
+
     const totalQty = body.items.reduce((s, i) => s + i.quantity, 0);
     const volumes = Array.from({ length: totalQty }, () => ({ ...VOLUME }));
 
