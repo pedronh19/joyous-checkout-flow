@@ -23,7 +23,7 @@ const CartPage = () => {
   const [orderNumber, setOrderNumber] = useState<number | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"credit_card" | "pix">("credit_card");
-  const [pixData, setPixData] = useState<{ qr_code: string; qr_code_base64: string } | null>(null);
+  const [pixData, setPixData] = useState<{ qr_code: string; qr_code_base64: string; payment_id: number | string } | null>(null);
   const [mpInstance, setMpInstance] = useState<any>(null);
   
   const [form, setForm] = useState({
@@ -67,6 +67,43 @@ const CartPage = () => {
     init();
     return () => { cancelled = true; };
   }, []);
+
+  // Polling do status do pagamento Pix
+  useEffect(() => {
+    if (!pixData?.payment_id) return;
+    let stopped = false;
+    const interval = setInterval(async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("check-payment-status", {
+          body: { payment_id: pixData.payment_id },
+        });
+        if (error || stopped) return;
+        if (data?.status === "approved") {
+          stopped = true;
+          clearInterval(interval);
+          setOrderNumber(Number(String(pixData.payment_id).slice(-6)));
+          setPixData(null);
+          clearCart();
+          setStep("success");
+        } else if (data?.status === "rejected" || data?.status === "cancelled") {
+          stopped = true;
+          clearInterval(interval);
+          toast({
+            title: "Pagamento não aprovado",
+            description: data?.status_detail || "Tente novamente.",
+            variant: "destructive",
+          });
+        }
+      } catch (e) {
+        console.error("Erro no polling do Pix:", e);
+      }
+    }, 3000);
+
+    return () => {
+      stopped = true;
+      clearInterval(interval);
+    };
+  }, [pixData?.payment_id, clearCart]);
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -213,8 +250,8 @@ const CartPage = () => {
 
       if (paymentMethod === "pix") {
         if (!data?.qr_code_base64) throw new Error("QR Code Pix não recebido");
-        setPixData({ qr_code: data.qr_code, qr_code_base64: data.qr_code_base64 });
-        toast({ title: "Pix gerado!", description: "Escaneie o QR Code ou copie o código." });
+        setPixData({ qr_code: data.qr_code, qr_code_base64: data.qr_code_base64, payment_id: data.id });
+        toast({ title: "Pix gerado!", description: "Escaneie o QR Code ou copie o código. Aguardando confirmação..." });
       } else {
         if (data.status === "approved") {
           setOrderNumber(Number(String(data.id).slice(-6)));
@@ -736,13 +773,18 @@ const CartPage = () => {
                   {step === "payment" && (
                     <button 
                       onClick={handleFinalize}
-                      disabled={isProcessing}
-                      className="w-full py-6 bg-primary text-white font-extrabold rounded-2xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 uppercase text-sm tracking-wider"
+                      disabled={isProcessing || !!pixData}
+                      className="w-full py-6 bg-primary text-white font-extrabold rounded-2xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:hover:scale-100 uppercase text-sm tracking-wider"
                     >
                       {isProcessing ? (
                         <>
                           <Loader2 className="w-5 h-5 animate-spin" />
                           Processando...
+                        </>
+                      ) : pixData ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          Aguardando pagamento Pix...
                         </>
                       ) : (
                         <>

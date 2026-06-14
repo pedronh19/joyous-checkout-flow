@@ -16,8 +16,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 const PRODUCT_SHAMPOO = {
   id: "shampoo-piocepse",
   name: "Shampoo Piocepse 200ml",
-  price: 0.01,
-  originalPrice: 0.01,
+  price: 1.0,
+  originalPrice: 1.0,
   image: "",
   quantity: 1,
 };

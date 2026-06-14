@@ -29,8 +29,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     if (!saved) return [];
     try {
       const parsed: CartItem[] = JSON.parse(saved);
-      // Force test price R$ 0,01 on existing saved cart items
-      return parsed.map((i) => ({ ...i, price: 0.01, originalPrice: 0.01 }));
+      // Test price: R$ 1,00 (mínimo aceito pelo Mercado Pago é R$ 0,50)
+      return parsed.map((i) => ({ ...i, price: 1.0, originalPrice: 1.0 }));
     } catch {
       return [];
     }
