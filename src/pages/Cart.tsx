@@ -298,6 +298,7 @@ const CartPage = () => {
         toast({ title: "Pix gerado!", description: "Escaneie o QR Code ou copie o código. Aguardando confirmação..." });
       } else {
         if (data.status === "approved") {
+          await createShipment(data.id);
           setOrderNumber(Number(String(data.id).slice(-6)));
           clearCart();
           setStep("success");
