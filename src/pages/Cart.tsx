@@ -284,19 +284,19 @@ const CartPage = () => {
   if (step === "success") {
     return (
       <InstitutionalLayout>
-        <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-20 text-center bg-background/30">
+        <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 py-6 text-center bg-background/30">
           <motion.div 
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-24 h-24 bg-success/10 rounded-full flex items-center justify-center mb-8"
+            className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mb-4"
           >
-            <CheckCircle2 className="w-12 h-12 text-success" />
+            <CheckCircle2 className="w-8 h-8 text-success" />
           </motion.div>
           <motion.h1 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-4xl md:text-5xl font-serif text-foreground mb-4"
+            className="text-2xl md:text-4xl font-serif text-foreground mb-2"
           >
             Pedido Confirmado!
           </motion.h1>
@@ -304,7 +304,7 @@ const CartPage = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="text-lg text-muted-foreground mb-10 max-w-lg"
+            className="text-sm md:text-base text-muted-foreground mb-5 max-w-lg"
           >
             Ficamos felizes com sua escolha. Você receberá um e-mail com todos os detalhes e o código de rastreamento em breve.
           </motion.p>
@@ -313,27 +313,27 @@ const CartPage = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="bg-white border border-border rounded-3xl p-8 shadow-sm mb-12 min-w-[300px]"
+            className="bg-white border border-border rounded-2xl px-6 py-4 shadow-sm mb-6 min-w-[260px]"
           >
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-bold mb-2">Código do seu pedido</p>
-            <p className="text-5xl font-extrabold text-primary tracking-tighter">#{orderNumber}</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold mb-1">Código do seu pedido</p>
+            <p className="text-3xl md:text-4xl font-extrabold text-primary tracking-tighter">#{orderNumber}</p>
           </motion.div>
 
           <motion.div 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 w-full max-w-md"
+            className="flex flex-col sm:flex-row gap-3 w-full max-w-md"
           >
             <Link 
               to="/" 
-              className="flex-1 px-8 py-5 bg-primary text-white font-extrabold rounded-2xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all uppercase text-sm tracking-wider"
+              className="flex-1 px-6 py-3.5 bg-primary text-white font-extrabold rounded-xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all uppercase text-xs tracking-wider"
             >
               Voltar para Início
             </Link>
             <Link 
               to="/vendas" 
-              className="flex-1 px-8 py-5 border border-primary text-primary font-extrabold rounded-2xl hover:bg-primary/5 transition-all uppercase text-sm tracking-wider"
+              className="flex-1 px-6 py-3.5 border border-primary text-primary font-extrabold rounded-xl hover:bg-primary/5 transition-all uppercase text-xs tracking-wider"
             >
               Ver Outros Produtos
             </Link>
