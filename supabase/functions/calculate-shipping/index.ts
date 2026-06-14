@@ -100,6 +100,7 @@ Deno.serve(async (req) => {
     const options = (Array.isArray(data) ? data : [])
       .filter((s: any) => !s.error && s.price && s.delivery_time)
       .map((s: any) => ({
+        service_id: s.id,
         name: s.name,
         company: s.company?.name || '',
         price: parseFloat(s.price) || 0,
