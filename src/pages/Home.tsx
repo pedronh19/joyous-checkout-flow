@@ -95,28 +95,30 @@ const testimonials = [
 const Home = () => {
   return (
     <>
-      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "var(--gradient-hero)" }} aria-label="Apresentação Piocepse">
+      <section className="relative overflow-hidden py-14 md:py-20 bg-background" aria-label="Apresentação Piocepse">
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.08, 0.15, 0.08] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-10 -left-32 w-[500px] h-[500px] rounded-full bg-primary/20 blur-3xl"
+            className="absolute top-10 -left-32 w-[500px] h-[500px] rounded-full blur-3xl"
+            style={{ background: "hsl(95 35% 55% / 0.25)" }}
           />
           <motion.div
-            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+            animate={{ scale: [1, 1.3, 1], opacity: [0.06, 0.12, 0.06] }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl"
+            className="absolute bottom-0 -right-32 w-[400px] h-[400px] rounded-full blur-3xl"
+            style={{ background: "hsl(75 40% 50% / 0.2)" }}
           />
         </div>
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-6 md:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif leading-[1.1] text-primary-foreground mb-5 md:mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif leading-[1.15] text-foreground mb-4 md:mb-5">
                 Cabelos limpos, protegidos e{" "}
-                <span className="text-gradient-gold">sem complicações</span>
+                <span style={{ color: "hsl(85 45% 40%)" }}>sem complicações</span>
               </h1>
-              <p className="text-base sm:text-lg md:text-xl text-primary-foreground/70 mb-8 md:mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+              <p className="text-base md:text-lg text-muted-foreground mb-7 md:mb-8 max-w-2xl mx-auto font-light leading-relaxed">
                 O Shampoo Piocepse oferece limpeza profunda auxiliando na eliminação de piolhos e lêndeas, com uma fórmula segura e eficaz à base de Extrato de Neem.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
@@ -124,8 +126,8 @@ const Home = () => {
                   <motion.button
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl shadow-accent/40 transition-all uppercase tracking-wide text-foreground"
-                    style={{ background: "var(--gradient-gold)" }}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-black shadow-2xl transition-all uppercase tracking-wide text-white"
+                    style={{ background: "linear-gradient(135deg, hsl(85 50% 38%), hsl(75 55% 45%))", boxShadow: "0 20px 40px -10px hsl(85 50% 38% / 0.4)" }}
                   >
                     Comprar online
                   </motion.button>
@@ -134,7 +136,7 @@ const Home = () => {
                   <motion.button
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-primary-foreground border border-primary-foreground/20 hover:bg-primary-foreground/10 transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-foreground border border-border hover:border-foreground/40 hover:bg-foreground/5 transition-all"
                   >
                     Saiba mais <ArrowRight className="w-4 h-4" />
                   </motion.button>
