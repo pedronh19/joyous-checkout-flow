@@ -60,7 +60,10 @@ const ShippingCalculator = ({
         setError(data.error);
         setOptions([]);
       } else if (data?.options?.length > 0) {
-        setOptions(data.options);
+        const sorted = [...data.options].sort(
+          (a: ShippingOption, b: ShippingOption) => a.price - b.price
+        );
+        setOptions(sorted);
       } else {
         setError("Nenhuma opção de frete disponível para este CEP.");
         setOptions([]);
@@ -110,7 +113,11 @@ const ShippingCalculator = ({
 
       {calculated && options.length > 0 && (
         <div className="space-y-2">
-          {options.map((opt) => (
+          {options.map((opt) => {
+            const isPickup = /package|ponto|agênc|agenc|retira/i.test(
+              `${opt.name} ${opt.company || ""}`
+            );
+            return (
             <label
               key={opt.name}
               className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors ${
@@ -127,15 +134,22 @@ const ShippingCalculator = ({
                   onChange={() => onSelect(opt)}
                   className="accent-primary"
                 />
-                <div>
-                  <span className="font-medium text-foreground">{opt.name}</span>
-                  {opt.company && (
-                    <span className="text-xs text-muted-foreground ml-1">
-                      ({opt.company})
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-medium text-foreground">{opt.name}</span>
+                    {opt.company && (
+                      <span className="text-xs text-muted-foreground">
+                        ({opt.company})
+                      </span>
+                    )}
+                    <span className="text-sm text-muted-foreground">
+                      {opt.days} dias úteis
                     </span>
-                  )}
-                  <span className="text-sm text-muted-foreground ml-2">
-                    {opt.days} dias úteis
+                  </div>
+                  <span className={`text-xs mt-0.5 ${isPickup ? "text-amber-700 font-medium" : "text-muted-foreground"}`}>
+                    {isPickup
+                      ? "Retirada em agência da transportadora"
+                      : "Entrega no endereço informado"}
                   </span>
                 </div>
               </div>
@@ -143,7 +157,8 @@ const ShippingCalculator = ({
                 R$ {opt.price.toFixed(2).replace(".", ",")}
               </span>
             </label>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
