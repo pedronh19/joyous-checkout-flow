@@ -213,8 +213,8 @@ const CartPage = () => {
 
       if (paymentMethod === "pix") {
         if (!data?.qr_code_base64) throw new Error("QR Code Pix não recebido");
-        setPixData({ qr_code: data.qr_code, qr_code_base64: data.qr_code_base64 });
-        toast({ title: "Pix gerado!", description: "Escaneie o QR Code ou copie o código." });
+        setPixData({ qr_code: data.qr_code, qr_code_base64: data.qr_code_base64, payment_id: data.id });
+        toast({ title: "Pix gerado!", description: "Escaneie o QR Code ou copie o código. Aguardando confirmação..." });
       } else {
         if (data.status === "approved") {
           setOrderNumber(Number(String(data.id).slice(-6)));
