@@ -68,6 +68,48 @@ const CartPage = () => {
     return () => { cancelled = true; };
   }, []);
 
+  // Cria o envio no Melhor Envio após pagamento aprovado
+  const createShipment = async (paymentId: string | number) => {
+    try {
+      if (!selectedShipping?.service_id) {
+        console.warn("Sem service_id de frete (provavelmente 'Retirar no local') — não criando envio");
+        return;
+      }
+      const { data, error } = await supabase.functions.invoke("create-shipment", {
+        body: {
+          service_id: selectedShipping.service_id,
+          buyer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            cpf: form.cpf,
+            address: form.address,
+            number: form.number,
+            complement: form.complement,
+            district: form.neighborhood,
+            city: form.city,
+            state: form.state,
+            cep: form.cep,
+          },
+          items: items.map((i) => ({
+            name: i.name,
+            quantity: i.quantity,
+            unitary_value: i.price,
+          })),
+          insurance_value: subtotal,
+          payment_id: paymentId,
+        },
+      });
+      if (error || data?.error) {
+        console.error("Erro ao criar envio no Melhor Envio:", error || data?.error, data?.detail);
+      } else {
+        console.log("Envio criado no Melhor Envio:", data?.shipment);
+      }
+    } catch (e) {
+      console.error("Falha ao chamar create-shipment:", e);
+    }
+  };
+
   // Polling do status do pagamento Pix
   useEffect(() => {
     if (!pixData?.payment_id) return;
@@ -81,6 +123,7 @@ const CartPage = () => {
         if (data?.status === "approved") {
           stopped = true;
           clearInterval(interval);
+          await createShipment(pixData.payment_id);
           setOrderNumber(Number(String(pixData.payment_id).slice(-6)));
           setPixData(null);
           clearCart();
@@ -103,7 +146,8 @@ const CartPage = () => {
       stopped = true;
       clearInterval(interval);
     };
-  }, [pixData?.payment_id, clearCart]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pixData?.payment_id]);
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
