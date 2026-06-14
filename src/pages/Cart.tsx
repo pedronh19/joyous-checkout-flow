@@ -37,7 +37,7 @@ const CartPage = () => {
   });
 
   const [selectedShipping, setSelectedShipping] = useState<{
-    name: string; price: number; days: number;
+    service_id?: number; name: string; price: number; days: number;
   } | null>(null);
 
   const shippingCost = selectedShipping?.price ?? 0;
