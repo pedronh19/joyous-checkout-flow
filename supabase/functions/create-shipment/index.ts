@@ -25,7 +25,7 @@ const FROM = {
 };
 
 // Dimensões do Shampoo Piocepse 200ml
-const VOLUME = { height: 18, width: 6, length: 6, weight: 0.25 };
+const VOLUME = { height: 7, width: 12, length: 18, weight: 0.3 };
 
 interface Body {
   service_id: number;
