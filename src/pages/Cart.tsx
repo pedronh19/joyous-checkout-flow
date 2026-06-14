@@ -773,13 +773,18 @@ const CartPage = () => {
                   {step === "payment" && (
                     <button 
                       onClick={handleFinalize}
-                      disabled={isProcessing}
-                      className="w-full py-6 bg-primary text-white font-extrabold rounded-2xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 uppercase text-sm tracking-wider"
+                      disabled={isProcessing || !!pixData}
+                      className="w-full py-6 bg-primary text-white font-extrabold rounded-2xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:hover:scale-100 uppercase text-sm tracking-wider"
                     >
                       {isProcessing ? (
                         <>
                           <Loader2 className="w-5 h-5 animate-spin" />
                           Processando...
+                        </>
+                      ) : pixData ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          Aguardando pagamento Pix...
                         </>
                       ) : (
                         <>
