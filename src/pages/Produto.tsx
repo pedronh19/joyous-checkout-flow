@@ -65,7 +65,7 @@ const Produto = () => {
       {/* 3. Fotos do shampoo */}
       <ProductGallery />
 
-      {/* Seção: O que é Extrato de Neem? */}
+      {/* Seção: O poder do Extrato de Neem */}
       <section className="py-20 md:py-28 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
         {/* Background neem leaf image - faded */}
         <div
@@ -73,48 +73,57 @@ const Produto = () => {
           style={{ backgroundImage: `url(${neemLeafBg})` }}
           aria-hidden="true"
         />
-        {/* Decorative elements */}
+        {/* Decorative gradient orbs */}
+        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
         <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
-
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-5xl mx-auto">
-            {/* Text content */}
-            <div className="w-full text-center mb-12">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-16 md:mb-24 max-w-4xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="mx-auto"
               >
-                <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-tight mb-4">
-                  O poder do <span className="italic text-accent font-normal">Extrato de Neem</span>
+                <span className="text-accent text-xs font-semibold tracking-[0.4em] uppercase mb-4 block">
+                  Herança Ancestral
+                </span>
+                <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif text-primary leading-[1.1] mb-6 md:mb-8">
+                  O poder do <span className="italic font-normal text-accent border-b-2 border-accent/30">Extrato de Neem</span>
                 </h2>
-                <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-6" />
-                <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
+                <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
               </motion.div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {/* Staggered Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10 items-stretch">
               {[
-                { 
-                  title: "Proteção Biológica", 
-                  desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas.",
-                  icon: <Shield className="w-7 h-7 text-accent" />
+                {
+                  title: "Proteção Biológica",
+                  desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas, mantendo a integridade capilar de forma 100% natural.",
+                  icon: <Shield className="w-7 h-7 text-accent" strokeWidth={1} />,
+                  label: "Saiba Mais",
+                  variant: "white" as const,
                 },
-                { 
-                  title: "Equilíbrio Capilar", 
-                  desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural dos fios.",
-                  icon: <Leaf className="w-7 h-7 text-accent" />
+                {
+                  title: "Equilíbrio Capilar",
+                  desc: "Regula a oleosidade excessiva e combate a caspa sem remover a hidratação essencial, agindo especificamente onde o fio mais precisa.",
+                  icon: <Leaf className="w-7 h-7 text-accent" strokeWidth={1} />,
+                  label: "Fórmula Exclusiva",
+                  variant: "dark" as const,
                 },
-                { 
-                  title: "Zero Toxicidade", 
-                  desc: "Livre de inseticidas químicos, sendo totalmente seguro para todas as idades.",
-                  icon: <Sparkles className="w-7 h-7 text-accent" />
+                {
+                  title: "Zero Toxicidade",
+                  desc: "Totalmente livre de inseticidas sintéticos e parabenos. Uma escolha consciente e segura para o uso diário em toda a família.",
+                  icon: <Sparkles className="w-7 h-7 text-accent" strokeWidth={1} />,
+                  label: "Segurança Total",
+                  variant: "white" as const,
                 },
               ].map((item, i) => (
                 <motion.div
@@ -123,15 +132,65 @@ const Produto = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="bg-card p-8 rounded-xl shadow-sm border-t-4 border-accent transition-transform duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center"
+                  className={`group flex ${i === 1 ? "md:-mt-4" : "md:mt-12"}`}
                 >
-                  <div className="mb-5 p-3 rounded-full bg-accent/10">
-                    {item.icon}
+                  <div
+                    className={`flex flex-col w-full p-8 md:p-10 lg:p-12 rounded-2xl transition-all duration-500 hover:-translate-y-2 ${
+                      item.variant === "dark"
+                        ? "bg-primary text-primary-foreground shadow-[0_50px_100px_-25px_hsl(var(--primary)/0.3)] relative overflow-hidden"
+                        : "bg-card border border-border shadow-[0_30px_60px_-15px_hsl(var(--primary)/0.05)] hover:shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.1)]"
+                    }`}
+                  >
+                    {item.variant === "dark" && (
+                      <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+                    )}
+                    <div
+                      className={`w-14 h-14 rounded-xl flex items-center justify-center mb-8 md:mb-10 border ${
+                        item.variant === "dark" ? "bg-white/5 border-white/10" : "bg-background border-border shadow-sm"
+                      }`}
+                    >
+                      {item.icon}
+                    </div>
+                    <h3
+                      className={`font-serif text-2xl md:text-3xl mb-5 ${
+                        item.variant === "dark" ? "text-primary-foreground" : "text-foreground"
+                      }`}
+                    >
+                      {item.title}
+                    </h3>
+                    <p
+                      className={`leading-relaxed text-sm md:text-base font-light ${
+                        item.variant === "dark" ? "text-primary-foreground/80" : "text-muted-foreground"
+                      }`}
+                    >
+                      {item.desc}
+                    </p>
+                    <div
+                      className={`mt-auto pt-8 flex items-center gap-2 ${
+                        item.variant === "dark" ? "text-accent" : "group-hover:text-accent transition-colors"
+                      }`}
+                    >
+                      <span
+                        className={`h-px transition-all ${
+                          item.variant === "dark" ? "w-12 bg-accent" : "w-8 bg-accent/30 group-hover:w-12"
+                        }`}
+                      />
+                      <span className="text-[10px] tracking-widest uppercase font-semibold">{item.label}</span>
+                    </div>
                   </div>
-                  <h3 className="font-serif text-xl text-foreground mb-3">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                 </motion.div>
               ))}
+            </div>
+
+            {/* Bottom accent */}
+            <div className="mt-20 md:mt-32 flex flex-col items-center">
+              <div className="w-px h-24 bg-gradient-to-b from-accent via-accent/50 to-transparent" />
+              <div className="mt-6 p-2 rounded-full border border-accent/20 flex items-center justify-center">
+                <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+              </div>
+              <span className="mt-4 text-[10px] tracking-[0.5em] uppercase text-primary/40 font-bold italic">
+                Essência da Natureza
+              </span>
             </div>
           </div>
         </div>
