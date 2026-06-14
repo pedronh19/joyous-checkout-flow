@@ -152,42 +152,47 @@ const CartPage = () => {
 
   const BLOCKED_CEP = "25610081";
 
+  const handleCepValue = (rawValue: string) => {
+    const masked = maskCEP(rawValue);
+    setForm((prev) => ({ ...prev, cep: masked }));
+    const cleanCep = rawValue.replace(/\D/g, "");
+    if (cleanCep === BLOCKED_CEP) {
+      toast({
+        title: "CEP indisponível para entrega online",
+        description:
+          "Para o CEP 25610-081, entre em contato pelo WhatsApp para combinar a entrega direta com a Piocepse.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (cleanCep.length === 8) {
+      fetch(`https://viacep.com.br/ws/${cleanCep}/json/`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data.erro) {
+            setForm((prev) => ({
+              ...prev,
+              address: data.logradouro || prev.address,
+              neighborhood: data.bairro || prev.neighborhood,
+              city: data.localidade || prev.city,
+              state: data.uf || prev.state,
+            }));
+          }
+        })
+        .catch(() => {});
+    }
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    if (name === "cep") {
+      handleCepValue(value);
+      return;
+    }
     let masked = value;
-    if (name === "cep") masked = maskCEP(value);
-    else if (name === "cpf") masked = maskCPF(value);
+    if (name === "cpf") masked = maskCPF(value);
     else if (name === "phone") masked = maskPhone(value);
     setForm((prev) => ({ ...prev, [name]: masked }));
-
-    if (name === "cep") {
-      const cleanCep = value.replace(/\D/g, "");
-      if (cleanCep === BLOCKED_CEP) {
-        toast({
-          title: "CEP indisponível para entrega online",
-          description:
-            "Para o CEP 25610-081, entre em contato pelo WhatsApp para combinar a entrega direta com a Piocepse.",
-          variant: "destructive",
-        });
-        return;
-      }
-      if (cleanCep.length === 8) {
-        fetch(`https://viacep.com.br/ws/${cleanCep}/json/`)
-          .then((res) => res.json())
-          .then((data) => {
-            if (!data.erro) {
-              setForm((prev) => ({
-                ...prev,
-                address: data.logradouro || prev.address,
-                neighborhood: data.bairro || prev.neighborhood,
-                city: data.localidade || prev.city,
-                state: data.uf || prev.state,
-              }));
-            }
-          })
-          .catch(() => {});
-      }
-    }
   };
 
   const handleCardChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
