@@ -127,7 +127,8 @@ const Produto = () => {
                       className="flex flex-col w-full p-6 md:p-7 rounded-2xl border border-border bg-card shadow-[0_20px_40px_-15px_hsl(82_45%_38%/0.08)] transition-all duration-300 ease-out hover:scale-105 hover:bg-[hsl(82_45%_38%)] hover:border-[hsl(82_45%_38%)] hover:shadow-[0_30px_60px_-15px_hsl(82_45%_38%/0.35)]"
                     >
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border bg-background border-border shadow-sm transition-colors duration-300 group-hover:bg-white/10 group-hover:border-white/20">
-                        <Icon className="w-5 h-5 transition-colors duration-300" strokeWidth={1.2} style={{ color: "hsl(82 45% 38%)" }} />
+                        <Icon className="w-5 h-5 text-[hsl(82_45%_38%)] group-hover:text-white transition-colors duration-300" strokeWidth={1.2} />
+
                       </div>
                       <h3 className="font-serif text-lg md:text-xl mb-2 text-foreground transition-colors duration-300 group-hover:text-white">
                         {item.title}
