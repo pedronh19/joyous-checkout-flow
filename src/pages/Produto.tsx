@@ -65,7 +65,7 @@ const Produto = () => {
       {/* 3. Fotos do shampoo */}
       <ProductGallery />
 
-      <section className="py-14 md:py-20 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
+      <section className="pt-14 md:pt-20 pb-24 md:pb-32 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
         {/* Background neem leaf image - faded */}
         <div
           className="absolute inset-0 pointer-events-none bg-center bg-no-repeat bg-cover opacity-[0.12]"
