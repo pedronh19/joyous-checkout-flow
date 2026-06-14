@@ -150,6 +150,8 @@ const CartPage = () => {
   }, [pixData?.payment_id]);
 
 
+  const BLOCKED_CEP = "25610081";
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     let masked = value;
@@ -160,6 +162,15 @@ const CartPage = () => {
 
     if (name === "cep") {
       const cleanCep = value.replace(/\D/g, "");
+      if (cleanCep === BLOCKED_CEP) {
+        toast({
+          title: "CEP indisponível para entrega online",
+          description:
+            "Para o CEP 25610-081, entre em contato pelo WhatsApp para combinar a entrega direta com a Piocepse.",
+          variant: "destructive",
+        });
+        return;
+      }
       if (cleanCep.length === 8) {
         fetch(`https://viacep.com.br/ws/${cleanCep}/json/`)
           .then((res) => res.json())
