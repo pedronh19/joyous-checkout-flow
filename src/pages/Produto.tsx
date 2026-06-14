@@ -126,10 +126,10 @@ const Produto = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`group flex ${i === 1 ? "md:-mt-3" : "md:mt-8"}`}
+                  className={`group flex ${i === 1 ? "md:-mt-2" : "md:mt-6"}`}
                 >
                   <div
-                    className={`flex flex-col w-full p-6 md:p-8 rounded-2xl transition-all duration-500 hover:-translate-y-2 ${
+                    className={`flex flex-col w-full p-5 md:p-6 rounded-2xl transition-all duration-500 hover:-translate-y-2 ${
                       item.variant === "dark"
                         ? "bg-primary text-primary-foreground shadow-[0_50px_100px_-25px_hsl(var(--primary)/0.3)] relative overflow-hidden"
                         : "bg-card border border-border shadow-[0_30px_60px_-15px_hsl(var(--primary)/0.05)] hover:shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.1)]"
@@ -139,21 +139,21 @@ const Produto = () => {
                       <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
                     )}
                     <div
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 border ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 border ${
                         item.variant === "dark" ? "bg-white/5 border-white/10" : "bg-background border-border shadow-sm"
                       }`}
                     >
                       {item.icon}
                     </div>
                     <h3
-                      className={`font-serif text-xl md:text-2xl mb-3 ${
+                      className={`font-serif text-lg md:text-xl mb-2 ${
                         item.variant === "dark" ? "text-primary-foreground" : "text-foreground"
                       }`}
                     >
                       {item.title}
                     </h3>
                     <p
-                      className={`leading-relaxed text-sm font-light ${
+                      className={`leading-relaxed text-[13px] font-light ${
                         item.variant === "dark" ? "text-primary-foreground/80" : "text-muted-foreground"
                       }`}
                     >
