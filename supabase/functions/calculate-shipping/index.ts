@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
         days: s.delivery_time || 0,
       }))
 
-    return new Response(JSON.stringify({ options, _debug: Array.isArray(data) ? data[0] : data }), {
+    return new Response(JSON.stringify({ options }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
