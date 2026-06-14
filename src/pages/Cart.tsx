@@ -496,6 +496,30 @@ const CartPage = () => {
                           selectedShipping={selectedShipping}
                           onCepChange={(cep) => setForm(f => ({ ...f, cep }))}
                         />
+
+                        <label
+                          className={`mt-3 flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-colors bg-card ${
+                            selectedShipping?.name === "Retirar no local"
+                              ? "border-primary bg-primary/5"
+                              : "border-border hover:border-muted-foreground/30"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="radio"
+                              name="shipping-pickup"
+                              checked={selectedShipping?.name === "Retirar no local"}
+                              onChange={() => setSelectedShipping({ name: "Retirar no local", price: 0, days: 0 })}
+                              className="accent-primary"
+                            />
+                            <div>
+                              <span className="font-medium text-foreground">Retirar no local</span>
+                              <span className="text-xs text-muted-foreground ml-2">Sem custo de frete</span>
+                            </div>
+                          </div>
+                          <span className="font-semibold text-foreground">Grátis</span>
+                        </label>
+
                         {!selectedShipping && (
                           <p className="text-sm text-destructive mt-4">É necessário escolher uma opção de envio antes de prosseguir.</p>
                         )}
