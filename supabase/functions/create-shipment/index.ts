@@ -126,7 +126,6 @@ Deno.serve(async (req) => {
         own_hand: false,
         reverse: false,
         non_commercial: true,
-        invoice: body.payment_id ? { key: String(body.payment_id) } : undefined,
       },
     };
 
