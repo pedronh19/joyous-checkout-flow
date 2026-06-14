@@ -9,6 +9,7 @@ import step1Img from "@/assets/step-1-hand.png";
 import step2Img from "@/assets/step-2-child.png";
 import step3Img from "@/assets/step-3-woman.png";
 import blogPreviewShampoo from "@/assets/blog-preview-shampoo.jpg";
+import neemLeafBg from "@/assets/neem-leaf-bg.png";
 
 const howItWorks = [
   { num: "01", title: "Aplique nos cabelos molhados", desc: "Distribua o shampoo uniformemente massageando suavemente o couro cabeludo para que a fórmula natural de Neem atue desde a raiz.", img: step1Img },
