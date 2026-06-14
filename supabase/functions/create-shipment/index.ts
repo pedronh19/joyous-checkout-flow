@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
     const result = await callME(token, payload);
 
     if (!result.ok) {
-      return new Response(JSON.stringify({ error: 'Falha ao criar envio', detail: result.error }), {
+      return new Response(JSON.stringify({ error: 'Falha ao criar envio', detail: result.error, attempts: result.attempts }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
