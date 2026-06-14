@@ -589,7 +589,7 @@ const CartPage = () => {
                             <div>
                               <label className={labelClass}>Número do Cartão</label>
                               <div className="relative">
-                                <input name="number" value={cardForm.number} onChange={handleCardChange} placeholder="0000 0000 0000 0000" className={inputClass} />
+                                <input name="number" value={cardForm.number} onChange={handleCardChange} placeholder="0000 0000 0000 0000" inputMode="numeric" autoComplete="cc-number" maxLength={23} className={inputClass} />
                                 <div className="absolute right-4 top-1/2 -translate-y-1/2 flex gap-1 opacity-40">
                                   <div className="w-8 h-5 bg-gray-200 rounded" />
                                   <div className="w-8 h-5 bg-gray-200 rounded" />
@@ -598,18 +598,19 @@ const CartPage = () => {
                             </div>
                             <div>
                               <label className={labelClass}>Nome Impresso no Cartão</label>
-                              <input name="name" value={cardForm.name} onChange={handleCardChange} placeholder="NOME COMO NO CARTÃO" className={inputClass} />
+                              <input name="name" value={cardForm.name} onChange={handleCardChange} placeholder="NOME COMO NO CARTÃO" autoComplete="cc-name" className={inputClass} />
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                               <div>
                                 <label className={labelClass}>Validade</label>
-                                <input name="expiry" value={cardForm.expiry} onChange={handleCardChange} placeholder="MM/AA" className={inputClass} />
+                                <input name="expiry" value={cardForm.expiry} onChange={handleCardChange} placeholder="MM/AA" inputMode="numeric" autoComplete="cc-exp" maxLength={5} className={inputClass} />
                               </div>
                               <div>
                                 <label className={labelClass}>CVC</label>
-                                <input name="cvc" value={cardForm.cvc} onChange={handleCardChange} placeholder="123" className={inputClass} />
+                                <input name="cvc" value={cardForm.cvc} onChange={handleCardChange} placeholder="123" inputMode="numeric" autoComplete="cc-csc" maxLength={4} className={inputClass} />
                               </div>
                             </div>
+
                             <div>
                               <label className={labelClass}>Parcelamento</label>
                               <select 
