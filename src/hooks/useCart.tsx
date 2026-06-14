@@ -26,7 +26,14 @@ const CART_STORAGE_KEY = "piocepse-cart";
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem(CART_STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
+    if (!saved) return [];
+    try {
+      const parsed: CartItem[] = JSON.parse(saved);
+      // Force test price R$ 0,01 on existing saved cart items
+      return parsed.map((i) => ({ ...i, price: 0.01, originalPrice: 0.01 }));
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
