@@ -6,7 +6,7 @@ import {
   Calendar, User, CreditCard as CardIcon, QrCode
 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
-import { maskCEP, maskCPF, maskPhone } from "@/lib/masks";
+import { maskCEP, maskCPF, maskPhone, maskCardNumber, maskCardExpiry, maskCVC } from "@/lib/masks";
 import ShippingCalculator from "@/components/ShippingCalculator";
 import productImage from "@/assets/product-hero.png";
 import InstitutionalLayout from "@/components/InstitutionalLayout";
@@ -100,8 +100,14 @@ const CartPage = () => {
 
   const handleCardChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setCardForm(prev => ({ ...prev, [name]: value }));
+    let masked = value;
+    if (name === "number") masked = maskCardNumber(value);
+    else if (name === "expiry") masked = maskCardExpiry(value);
+    else if (name === "cvc") masked = maskCVC(value);
+    else if (name === "name") masked = value.toUpperCase().replace(/[^A-Za-zÀ-ÿ\s]/g, "");
+    setCardForm(prev => ({ ...prev, [name]: masked }));
   };
+
 
   const goToIdentification = () => {
     if (items.length === 0) return;
@@ -583,7 +589,7 @@ const CartPage = () => {
                             <div>
                               <label className={labelClass}>Número do Cartão</label>
                               <div className="relative">
-                                <input name="number" value={cardForm.number} onChange={handleCardChange} placeholder="0000 0000 0000 0000" className={inputClass} />
+                                <input name="number" value={cardForm.number} onChange={handleCardChange} placeholder="0000 0000 0000 0000" inputMode="numeric" autoComplete="cc-number" maxLength={23} className={inputClass} />
                                 <div className="absolute right-4 top-1/2 -translate-y-1/2 flex gap-1 opacity-40">
                                   <div className="w-8 h-5 bg-gray-200 rounded" />
                                   <div className="w-8 h-5 bg-gray-200 rounded" />
@@ -592,18 +598,19 @@ const CartPage = () => {
                             </div>
                             <div>
                               <label className={labelClass}>Nome Impresso no Cartão</label>
-                              <input name="name" value={cardForm.name} onChange={handleCardChange} placeholder="NOME COMO NO CARTÃO" className={inputClass} />
+                              <input name="name" value={cardForm.name} onChange={handleCardChange} placeholder="NOME COMO NO CARTÃO" autoComplete="cc-name" className={inputClass} />
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                               <div>
                                 <label className={labelClass}>Validade</label>
-                                <input name="expiry" value={cardForm.expiry} onChange={handleCardChange} placeholder="MM/AA" className={inputClass} />
+                                <input name="expiry" value={cardForm.expiry} onChange={handleCardChange} placeholder="MM/AA" inputMode="numeric" autoComplete="cc-exp" maxLength={5} className={inputClass} />
                               </div>
                               <div>
                                 <label className={labelClass}>CVC</label>
-                                <input name="cvc" value={cardForm.cvc} onChange={handleCardChange} placeholder="123" className={inputClass} />
+                                <input name="cvc" value={cardForm.cvc} onChange={handleCardChange} placeholder="123" inputMode="numeric" autoComplete="cc-csc" maxLength={4} className={inputClass} />
                               </div>
                             </div>
+
                             <div>
                               <label className={labelClass}>Parcelamento</label>
                               <select 
