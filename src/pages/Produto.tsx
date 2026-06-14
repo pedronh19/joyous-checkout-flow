@@ -81,9 +81,10 @@ const Produto = () => {
                 transition={{ duration: 0.6 }}
                 className="mx-auto"
               >
-                <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-tight mb-6">
-                  O poder do <span className="text-gradient-gold italic font-normal">Extrato de Neem</span>
+                <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-tight mb-4">
+                  O poder do <span className="italic text-accent font-normal">Extrato de Neem</span>
                 </h2>
+                <div className="h-1 w-20 bg-accent/30 mx-auto rounded-full mb-6" />
                 <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
@@ -95,17 +96,17 @@ const Produto = () => {
                 { 
                   title: "Proteção Biológica", 
                   desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas.",
-                  icon: <Shield className="w-8 h-8 text-accent" />
+                  icon: <Shield className="w-7 h-7 text-accent" />
                 },
                 { 
                   title: "Equilíbrio Capilar", 
                   desc: "Regula a oleosidade e combate a caspa sem remover a hidratação natural dos fios.",
-                  icon: <Leaf className="w-8 h-8 text-accent" />
+                  icon: <Leaf className="w-7 h-7 text-accent" />
                 },
                 { 
                   title: "Zero Toxicidade", 
                   desc: "Livre de inseticidas químicos, sendo totalmente seguro para todas as idades.",
-                  icon: <Sparkles className="w-8 h-8 text-accent" />
+                  icon: <Sparkles className="w-7 h-7 text-accent" />
                 },
               ].map((item, i) => (
                 <motion.div
@@ -114,14 +115,13 @@ const Produto = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="relative group p-8 rounded-2xl bg-white/40 backdrop-blur-sm border border-accent/10 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300 flex flex-col items-center text-center"
+                  className="bg-card p-8 rounded-xl shadow-sm border-t-4 border-accent transition-transform duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center"
                 >
-                  <div className="mb-6 p-4 rounded-full bg-accent/5 group-hover:bg-accent/10 transition-colors duration-300">
+                  <div className="mb-5 p-3 rounded-full bg-accent/10">
                     {item.icon}
                   </div>
-                  <h3 className="font-serif text-xl text-foreground mb-3 font-bold">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">{item.desc}</p>
+                  <h3 className="font-serif text-xl text-foreground mb-3">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
