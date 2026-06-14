@@ -615,7 +615,7 @@ const CartPage = () => {
                           cep={form.cep}
                           onSelect={setSelectedShipping}
                           selectedShipping={selectedShipping}
-                          onCepChange={(cep) => setForm(f => ({ ...f, cep }))}
+                          onCepChange={(cep) => handleCepValue(cep)}
                         />
 
                         <label
