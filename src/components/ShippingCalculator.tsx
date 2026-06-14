@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { maskCEP } from "@/lib/masks";
 
 interface ShippingOption {
+  service_id?: number;
   name: string;
   company?: string;
   price: number;
