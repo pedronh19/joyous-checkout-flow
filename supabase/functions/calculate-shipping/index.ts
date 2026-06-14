@@ -13,10 +13,10 @@ const ORIGIN_CEP = '25610081'
 // Dimensões do Shampoo Piocepse 200ml
 const PRODUCT = {
   id: 'shampoo-piocepse-200ml',
-  width: 6,
-  height: 18,
-  length: 6,
-  weight: 0.25,
+  width: 12,
+  height: 7,
+  length: 18,
+  weight: 0.3,
   insurance_value: 26.90,
   quantity: 1,
 }
