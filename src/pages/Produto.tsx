@@ -69,7 +69,7 @@ const Produto = () => {
       <section className="py-20 md:py-28 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
         {/* Background neem leaf image - faded */}
         <div
-          className="absolute inset-0 pointer-events-none bg-center bg-no-repeat bg-cover opacity-[0.07]"
+          className="absolute inset-0 pointer-events-none bg-center bg-no-repeat bg-cover opacity-[0.12]"
           style={{ backgroundImage: `url(${neemLeafBg})` }}
           aria-hidden="true"
         />
