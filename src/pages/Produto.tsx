@@ -65,32 +65,29 @@ const Produto = () => {
       {/* 3. Fotos do shampoo */}
       <ProductGallery />
 
-      {/* Seção: O poder do Extrato de Neem */}
-      <section className="py-12 md:py-16 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
+      <section className="py-14 md:py-20 relative overflow-hidden bg-background" aria-label="O que é Extrato de Neem">
         {/* Background neem leaf image - faded */}
         <div
           className="absolute inset-0 pointer-events-none bg-center bg-no-repeat bg-cover opacity-[0.12]"
           style={{ backgroundImage: `url(${neemLeafBg})` }}
           aria-hidden="true"
         />
-        {/* Decorative gradient orbs */}
-        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+        {/* Decorative gradient orbs (verde meio dourado) */}
+        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none" style={{ background: "hsl(80 40% 50% / 0.08)" }} />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none" style={{ background: "hsl(80 40% 50% / 0.06)" }} />
 
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto">
+        <div className="container mx-auto px-6 md:px-10 relative z-10">
+          <div className="max-w-5xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-8 md:mb-10 max-w-3xl mx-auto">
+            <div className="text-center mb-10 md:mb-14 max-w-3xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-2xl md:text-4xl font-serif text-primary leading-[1.15] mb-3 md:mb-4">
-                  O poder do <span className="italic font-normal text-accent border-b-2 border-accent/30">Extrato de Neem</span>
+                <h2 className="text-2xl md:text-4xl font-serif text-foreground leading-[1.15] mb-3 md:mb-4">
+                  O poder do <span className="italic font-normal border-b-2" style={{ color: "hsl(82 45% 38%)", borderColor: "hsl(82 45% 38% / 0.35)" }}>Extrato de Neem</span>
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
@@ -99,24 +96,24 @@ const Produto = () => {
             </div>
 
             {/* Staggered Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7 items-stretch">
               {[
                 {
                   title: "Proteção Biológica",
                   desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas, mantendo a integridade capilar de forma 100% natural.",
-                  icon: <Shield className="w-5 h-5 text-accent" strokeWidth={1} />,
+                  icon: <Shield className="w-5 h-5" strokeWidth={1.2} style={{ color: "hsl(82 45% 38%)" }} />,
                   variant: "white" as const,
                 },
                 {
                   title: "Equilíbrio Capilar",
                   desc: "Regula a oleosidade excessiva e combate a caspa sem remover a hidratação essencial, agindo especificamente onde o fio mais precisa.",
-                  icon: <Leaf className="w-5 h-5 text-accent" strokeWidth={1} />,
-                  variant: "dark" as const,
+                  icon: <Leaf className="w-5 h-5 text-white" strokeWidth={1.2} />,
+                  variant: "highlight" as const,
                 },
                 {
                   title: "Zero Toxicidade",
                   desc: "Totalmente livre de inseticidas sintéticos e parabenos. Uma escolha consciente e segura para o uso diário em toda a família.",
-                  icon: <Sparkles className="w-5 h-5 text-accent" strokeWidth={1} />,
+                  icon: <Sparkles className="w-5 h-5" strokeWidth={1.2} style={{ color: "hsl(82 45% 38%)" }} />,
                   variant: "white" as const,
                 },
               ].map((item, i) => (
@@ -126,35 +123,40 @@ const Produto = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`group flex ${i === 1 ? "md:-mt-2" : "md:mt-6"}`}
+                  className={`group flex ${i === 1 ? "md:-mt-3" : "md:mt-6"}`}
                 >
                   <div
-                    className={`flex flex-col w-full p-5 md:p-6 rounded-2xl transition-all duration-500 hover:-translate-y-2 ${
-                      item.variant === "dark"
-                        ? "bg-primary text-primary-foreground shadow-[0_50px_100px_-25px_hsl(var(--primary)/0.3)] relative overflow-hidden"
-                        : "bg-card border border-border shadow-[0_30px_60px_-15px_hsl(var(--primary)/0.05)] hover:shadow-[0_40px_80px_-20px_hsl(var(--primary)/0.1)]"
+                    className={`flex flex-col w-full p-6 md:p-7 rounded-2xl transition-all duration-500 hover:-translate-y-2 relative overflow-hidden ${
+                      item.variant === "highlight"
+                        ? "text-white"
+                        : "bg-card border border-border shadow-[0_30px_60px_-15px_hsl(82_45%_38%/0.08)] hover:shadow-[0_40px_80px_-20px_hsl(82_45%_38%/0.15)]"
                     }`}
+                    style={
+                      item.variant === "highlight"
+                        ? { background: "linear-gradient(135deg, hsl(82 45% 38%), hsl(75 50% 32%))", boxShadow: "0 50px 100px -25px hsl(82 45% 38% / 0.35)" }
+                        : undefined
+                    }
                   >
-                    {item.variant === "dark" && (
-                      <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+                    {item.variant === "highlight" && (
+                      <div className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" style={{ background: "hsl(80 60% 70% / 0.18)" }} />
                     )}
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 border ${
-                        item.variant === "dark" ? "bg-white/5 border-white/10" : "bg-background border-border shadow-sm"
+                        item.variant === "highlight" ? "bg-white/10 border-white/15" : "bg-background border-border shadow-sm"
                       }`}
                     >
                       {item.icon}
                     </div>
                     <h3
                       className={`font-serif text-lg md:text-xl mb-2 ${
-                        item.variant === "dark" ? "text-primary-foreground" : "text-foreground"
+                        item.variant === "highlight" ? "text-white" : "text-foreground"
                       }`}
                     >
                       {item.title}
                     </h3>
                     <p
                       className={`leading-relaxed text-[13px] font-light ${
-                        item.variant === "dark" ? "text-primary-foreground/80" : "text-muted-foreground"
+                        item.variant === "highlight" ? "text-white/85" : "text-muted-foreground"
                       }`}
                     >
                       {item.desc}
