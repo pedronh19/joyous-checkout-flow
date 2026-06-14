@@ -104,19 +104,19 @@ const Produto = () => {
                 {
                   title: "Proteção Biológica",
                   desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas, mantendo a integridade capilar de forma 100% natural.",
-                  icon: <Shield className="w-6 h-6 text-accent" strokeWidth={1} />,
+                  icon: <Shield className="w-5 h-5 text-accent" strokeWidth={1} />,
                   variant: "white" as const,
                 },
                 {
                   title: "Equilíbrio Capilar",
                   desc: "Regula a oleosidade excessiva e combate a caspa sem remover a hidratação essencial, agindo especificamente onde o fio mais precisa.",
-                  icon: <Leaf className="w-6 h-6 text-accent" strokeWidth={1} />,
+                  icon: <Leaf className="w-5 h-5 text-accent" strokeWidth={1} />,
                   variant: "dark" as const,
                 },
                 {
                   title: "Zero Toxicidade",
                   desc: "Totalmente livre de inseticidas sintéticos e parabenos. Uma escolha consciente e segura para o uso diário em toda a família.",
-                  icon: <Sparkles className="w-6 h-6 text-accent" strokeWidth={1} />,
+                  icon: <Sparkles className="w-5 h-5 text-accent" strokeWidth={1} />,
                   variant: "white" as const,
                 },
               ].map((item, i) => (
