@@ -82,17 +82,17 @@ const Produto = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-6xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-10 md:mb-14 max-w-4xl mx-auto">
+            <div className="text-center mb-8 md:mb-10 max-w-3xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-3xl md:text-5xl font-serif text-primary leading-[1.1] mb-4 md:mb-6">
+                <h2 className="text-2xl md:text-4xl font-serif text-primary leading-[1.15] mb-3 md:mb-4">
                   O poder do <span className="italic font-normal text-accent border-b-2 border-accent/30">Extrato de Neem</span>
                 </h2>
-                <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
+                <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
                   O Neem (<em>Azadirachta indica</em>) é uma árvore sagrada na Índia, utilizada há mais de 4 mil anos na medicina ayurvédica. Importamos o extrato mais puro para garantir uma ação biológica eficaz e gentil.
                 </p>
               </motion.div>
