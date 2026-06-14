@@ -68,6 +68,43 @@ const CartPage = () => {
     return () => { cancelled = true; };
   }, []);
 
+  // Polling do status do pagamento Pix
+  useEffect(() => {
+    if (!pixData?.payment_id) return;
+    let stopped = false;
+    const interval = setInterval(async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("check-payment-status", {
+          body: { payment_id: pixData.payment_id },
+        });
+        if (error || stopped) return;
+        if (data?.status === "approved") {
+          stopped = true;
+          clearInterval(interval);
+          setOrderNumber(Number(String(pixData.payment_id).slice(-6)));
+          setPixData(null);
+          clearCart();
+          setStep("success");
+        } else if (data?.status === "rejected" || data?.status === "cancelled") {
+          stopped = true;
+          clearInterval(interval);
+          toast({
+            title: "Pagamento não aprovado",
+            description: data?.status_detail || "Tente novamente.",
+            variant: "destructive",
+          });
+        }
+      } catch (e) {
+        console.error("Erro no polling do Pix:", e);
+      }
+    }, 3000);
+
+    return () => {
+      stopped = true;
+      clearInterval(interval);
+    };
+  }, [pixData?.payment_id, clearCart]);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
