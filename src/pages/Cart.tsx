@@ -208,6 +208,14 @@ const CartPage = () => {
 
   const goToPayment = (e: React.FormEvent) => {
     e.preventDefault();
+    if (form.cep.replace(/\D/g, "") === BLOCKED_CEP) {
+      toast({
+        title: "CEP indisponível para entrega online",
+        description: "Entre em contato pelo WhatsApp para combinar a entrega.",
+        variant: "destructive",
+      });
+      return;
+    }
     if (!selectedShipping) {
       const el = document.getElementById("shipping-section");
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -218,6 +226,15 @@ const CartPage = () => {
 
   const handleFinalize = async () => {
     if (items.length === 0) return;
+    if (form.cep.replace(/\D/g, "") === BLOCKED_CEP) {
+      toast({
+        title: "CEP indisponível para entrega online",
+        description: "Entre em contato pelo WhatsApp para combinar a entrega.",
+        variant: "destructive",
+      });
+      setStep("identification");
+      return;
+    }
     if (!selectedShipping) {
       toast({ title: "Escolha um método de envio", variant: "destructive" });
       setStep("identification");
