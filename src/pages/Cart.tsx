@@ -23,7 +23,7 @@ const CartPage = () => {
   const [orderNumber, setOrderNumber] = useState<number | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"credit_card" | "pix">("credit_card");
-  const [pixData, setPixData] = useState<{ qr_code: string; qr_code_base64: string } | null>(null);
+  const [pixData, setPixData] = useState<{ qr_code: string; qr_code_base64: string; payment_id: number | string } | null>(null);
   const [mpInstance, setMpInstance] = useState<any>(null);
   
   const [form, setForm] = useState({
