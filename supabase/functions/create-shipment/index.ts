@@ -54,21 +54,23 @@ async function callME(token: string, payload: Record<string, unknown>) {
     Accept: 'application/json',
     'User-Agent': 'Piocepse vendas@piocepse.com.br',
   };
+  const attempts: Array<{ url: string; status: number; body: string }> = [];
   for (const url of ME_URLS) {
     const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
     const text = await r.text();
+    console.log(`[create-shipment] ${url} -> ${r.status}: ${text.slice(0, 500)}`);
     if (r.ok) {
       try {
-        return { ok: true, data: JSON.parse(text) };
+        return { ok: true, data: JSON.parse(text), attempts };
       } catch {
-        return { ok: true, data: text };
+        return { ok: true, data: text, attempts };
       }
     }
-    console.error(`[create-shipment] ${url} ${r.status}:`, text);
+    attempts.push({ url, status: r.status, body: text });
     if (r.status === 401 || r.status === 403 || r.status === 422) continue;
-    return { ok: false, error: text, status: r.status };
+    return { ok: false, error: text, status: r.status, attempts };
   }
-  return { ok: false, error: 'Falha em todas as URLs do Melhor Envio' };
+  return { ok: false, error: 'Falha em todas as URLs do Melhor Envio', attempts };
 }
 
 Deno.serve(async (req) => {
