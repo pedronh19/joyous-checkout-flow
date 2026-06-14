@@ -100,8 +100,14 @@ const CartPage = () => {
 
   const handleCardChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setCardForm(prev => ({ ...prev, [name]: value }));
+    let masked = value;
+    if (name === "number") masked = maskCardNumber(value);
+    else if (name === "expiry") masked = maskCardExpiry(value);
+    else if (name === "cvc") masked = maskCVC(value);
+    else if (name === "name") masked = value.toUpperCase().replace(/[^A-Za-zÀ-ÿ\s]/g, "");
+    setCardForm(prev => ({ ...prev, [name]: masked }));
   };
+
 
   const goToIdentification = () => {
     if (items.length === 0) return;
