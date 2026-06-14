@@ -95,76 +95,53 @@ const Produto = () => {
               </motion.div>
             </div>
 
-            {/* Staggered Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7 items-stretch">
               {[
                 {
                   title: "Proteção Biológica",
                   desc: "Cria uma barreira natural no couro cabeludo contra agentes externos e parasitas, mantendo a integridade capilar de forma 100% natural.",
-                  icon: <Shield className="w-5 h-5" strokeWidth={1.2} style={{ color: "hsl(82 45% 38%)" }} />,
-                  variant: "white" as const,
+                  icon: Shield,
                 },
                 {
                   title: "Equilíbrio Capilar",
                   desc: "Regula a oleosidade excessiva e combate a caspa sem remover a hidratação essencial, agindo especificamente onde o fio mais precisa.",
-                  icon: <Leaf className="w-5 h-5 text-white" strokeWidth={1.2} />,
-                  variant: "highlight" as const,
+                  icon: Leaf,
                 },
                 {
                   title: "Zero Toxicidade",
                   desc: "Totalmente livre de inseticidas sintéticos e parabenos. Uma escolha consciente e segura para o uso diário em toda a família.",
-                  icon: <Sparkles className="w-5 h-5" strokeWidth={1.2} style={{ color: "hsl(82 45% 38%)" }} />,
-                  variant: "white" as const,
+                  icon: Sparkles,
                 },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`group flex ${i === 1 ? "md:-mt-3" : "md:mt-6"}`}
-                >
-                  <div
-                    className={`flex flex-col w-full p-6 md:p-7 rounded-2xl transition-all duration-500 hover:-translate-y-2 relative overflow-hidden ${
-                      item.variant === "highlight"
-                        ? "text-white"
-                        : "bg-card border border-border shadow-[0_30px_60px_-15px_hsl(82_45%_38%/0.08)] hover:shadow-[0_40px_80px_-20px_hsl(82_45%_38%/0.15)]"
-                    }`}
-                    style={
-                      item.variant === "highlight"
-                        ? { background: "linear-gradient(135deg, hsl(82 45% 38%), hsl(75 50% 32%))", boxShadow: "0 50px 100px -25px hsl(82 45% 38% / 0.35)" }
-                        : undefined
-                    }
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    className="group flex"
                   >
-                    {item.variant === "highlight" && (
-                      <div className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" style={{ background: "hsl(80 60% 70% / 0.18)" }} />
-                    )}
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 border ${
-                        item.variant === "highlight" ? "bg-white/10 border-white/15" : "bg-background border-border shadow-sm"
-                      }`}
+                      className="flex flex-col w-full p-6 md:p-7 rounded-2xl border border-border bg-card shadow-[0_20px_40px_-15px_hsl(82_45%_38%/0.08)] transition-all duration-300 ease-out hover:scale-105 hover:bg-[hsl(82_45%_38%)] hover:border-[hsl(82_45%_38%)] hover:shadow-[0_30px_60px_-15px_hsl(82_45%_38%/0.35)]"
                     >
-                      {item.icon}
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border bg-background border-border shadow-sm transition-colors duration-300 group-hover:bg-white/10 group-hover:border-white/20">
+                        <Icon className="w-5 h-5 text-[hsl(82_45%_38%)] group-hover:text-white transition-colors duration-300" strokeWidth={1.2} />
+
+                      </div>
+                      <h3 className="font-serif text-lg md:text-xl mb-2 text-foreground transition-colors duration-300 group-hover:text-white">
+                        {item.title}
+                      </h3>
+                      <p className="leading-relaxed text-[13px] font-light text-muted-foreground transition-colors duration-300 group-hover:text-white/90">
+                        {item.desc}
+                      </p>
                     </div>
-                    <h3
-                      className={`font-serif text-lg md:text-xl mb-2 ${
-                        item.variant === "highlight" ? "text-white" : "text-foreground"
-                      }`}
-                    >
-                      {item.title}
-                    </h3>
-                    <p
-                      className={`leading-relaxed text-[13px] font-light ${
-                        item.variant === "highlight" ? "text-white/85" : "text-muted-foreground"
-                      }`}
-                    >
-                      {item.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </div>
+
           </div>
         </div>
       </section>
