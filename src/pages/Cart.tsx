@@ -6,7 +6,7 @@ import {
   Calendar, User, CreditCard as CardIcon, QrCode
 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
-import { maskCEP, maskCPF, maskPhone } from "@/lib/masks";
+import { maskCEP, maskCPF, maskPhone, maskCardNumber, maskCardExpiry, maskCVC } from "@/lib/masks";
 import ShippingCalculator from "@/components/ShippingCalculator";
 import productImage from "@/assets/product-hero.png";
 import InstitutionalLayout from "@/components/InstitutionalLayout";
