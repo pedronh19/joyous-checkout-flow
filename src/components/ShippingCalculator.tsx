@@ -60,7 +60,10 @@ const ShippingCalculator = ({
         setError(data.error);
         setOptions([]);
       } else if (data?.options?.length > 0) {
-        setOptions(data.options);
+        const sorted = [...data.options].sort(
+          (a: ShippingOption, b: ShippingOption) => a.price - b.price
+        );
+        setOptions(sorted);
       } else {
         setError("Nenhuma opção de frete disponível para este CEP.");
         setOptions([]);
