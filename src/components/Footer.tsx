@@ -23,9 +23,9 @@ const Footer = ({ onBuyClick }: FooterProps) => {
               <Link
                 to="/"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="block ml-2 md:ml-4 mt-2 md:mt-3 -mb-6 md:-mb-10"
+                className="relative block w-64 md:w-80 h-24 md:h-[120px] overflow-hidden"
               >
-                <img src={logo} alt="Piocepse" className="h-40 md:h-52 w-auto" />
+                <img src={logo} alt="Piocepse" className="absolute left-0 -top-[74px] md:-top-[93px] w-64 md:w-80 h-auto max-w-none" />
               </Link>
 
               <p className="text-sm leading-relaxed max-w-md font-light text-black">
@@ -67,7 +67,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </div>
 
           {/* Navigation Links Panel */}
-          <div className="lg:w-3/5 px-8 md:px-12 lg:px-16 pb-6 md:pb-10 lg:pb-12 pt-2 lg:pt-24 flex flex-col sm:flex-row sm:justify-start gap-8 sm:gap-16">
+          <div className="lg:w-3/5 px-8 md:px-12 lg:px-16 pb-6 md:pb-10 lg:pb-12 pt-8 lg:pt-0 flex flex-col sm:flex-row sm:justify-start gap-8 sm:gap-16">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Produto</h4>
               <ul className="space-y-2">
