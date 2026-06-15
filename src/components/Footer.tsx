@@ -67,7 +67,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </div>
 
           {/* Navigation Links Panel */}
-          <div className="lg:w-3/5 px-8 md:px-12 lg:px-16 pb-6 md:pb-10 lg:pb-12 lg:pt-2 flex flex-col sm:flex-row sm:justify-start gap-8 sm:gap-16">
+          <div className="lg:w-3/5 px-8 md:px-12 lg:px-16 pb-6 md:pb-10 lg:pb-12 pt-2 lg:pt-24 flex flex-col sm:flex-row sm:justify-start gap-8 sm:gap-16">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Produto</h4>
               <ul className="space-y-2">
