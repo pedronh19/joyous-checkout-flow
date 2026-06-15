@@ -15,7 +15,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
     <footer className="w-full bg-slate-50 overflow-hidden relative" style={{ color: NAVY_DEEP }}>
       {/* Top divider — visually separates footer from page content */}
       <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent 0%, ${BLUE_BRIGHT}33 20%, ${BLUE_BRIGHT}33 80%, transparent 100%)` }} />
-      <div className="max-w-[1400px] mx-auto pt-12 md:pt-20">
+      <div className="max-w-[1400px] mx-auto pt-24 md:pt-32">
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr_1fr] items-start gap-8 lg:gap-16 px-8 md:px-16 lg:px-20 pb-6 md:pb-10 lg:pb-12">
           {/* CTA / Brand Panel */}
           <div>
