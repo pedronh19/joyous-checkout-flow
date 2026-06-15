@@ -12,11 +12,13 @@ const BLUE_BRIGHT = "#0F3A8A";
 const BLUE_LIGHT = "#2EA7E0";
 const Footer = ({ onBuyClick }: FooterProps) => {
   return (
-    <footer className="w-full bg-white border-t border-slate-200 overflow-hidden" style={{ color: NAVY_DEEP }}>
-      <div className="max-w-[1400px] mx-auto">
+    <footer className="w-full bg-slate-50 overflow-hidden relative" style={{ color: NAVY_DEEP }}>
+      {/* Top divider — visually separates footer from page content */}
+      <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent 0%, ${BLUE_BRIGHT}33 20%, ${BLUE_BRIGHT}33 80%, transparent 100%)` }} />
+      <div className="max-w-[1400px] mx-auto pt-6 md:pt-10">
         <div className="flex flex-col lg:flex-row">
           {/* CTA / Brand Panel */}
-          <div className="lg:w-2/5 px-8 md:px-16 lg:px-20 pt-0 pb-8 md:pb-12 lg:pb-16">
+          <div className="lg:w-2/5 px-8 md:px-16 lg:px-20 pt-0 pb-6 md:pb-10 lg:pb-12">
             <div className="space-y-4">
               <Link
                 to="/"
