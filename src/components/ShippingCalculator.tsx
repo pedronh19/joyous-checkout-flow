@@ -49,12 +49,20 @@ const ShippingCalculator = ({
     setError(null);
 
     try {
-      const { data, error: fnError } = await supabase.functions.invoke(
-        "calculate-shipping",
-        { body: { cep: cleanCep } }
-      );
+      const invokeWithRetry = async () => {
+        let lastErr: any = null;
+        for (let i = 0; i < 2; i++) {
+          const res = await supabase.functions.invoke("calculate-shipping", { body: { cep: cleanCep } });
+          if (!res.error && !res.data?.error) return res;
+          lastErr = res.error || new Error(res.data?.error);
+          if (i === 0) await new Promise((r) => setTimeout(r, 800));
+        }
+        throw lastErr;
+      };
+      const { data, error: fnError } = await invokeWithRetry();
 
       if (fnError) throw fnError;
+
 
       if (data?.error) {
         setError(data.error);

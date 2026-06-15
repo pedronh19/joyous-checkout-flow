@@ -321,9 +321,17 @@ const CartPage = () => {
         body = { ...body, payment_method: "pix" };
       }
 
-      const { data, error } = await supabase.functions.invoke("process-payment", { body });
+      let data: any = null;
+      let error: any = null;
+      for (let i = 0; i < 2; i++) {
+        const res = await supabase.functions.invoke("process-payment", { body });
+        data = res.data; error = res.error;
+        if (!error && !data?.error) break;
+        if (i === 0) await new Promise((r) => setTimeout(r, 800));
+      }
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
+
 
       if (paymentMethod === "pix") {
         if (!data?.qr_code_base64) throw new Error("QR Code Pix não recebido");
