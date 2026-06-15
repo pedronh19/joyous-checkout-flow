@@ -16,9 +16,9 @@ const Footer = ({ onBuyClick }: FooterProps) => {
       {/* Top divider — visually separates footer from page content */}
       <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent 0%, ${BLUE_BRIGHT}33 20%, ${BLUE_BRIGHT}33 80%, transparent 100%)` }} />
       <div className="max-w-[1400px] mx-auto pt-12 md:pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr_1fr] items-start gap-8 lg:gap-16 px-8 md:px-16 lg:px-20 pb-6 md:pb-10 lg:pb-12">
           {/* CTA / Brand Panel */}
-          <div className="px-8 md:px-16 lg:px-20 pt-0 pb-6 md:pb-10 lg:pb-12">
+          <div>
             <div className="space-y-4">
               <Link
                 to="/"
@@ -67,8 +67,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </div>
 
           {/* Navigation Links Panel */}
-          <div className="px-8 md:px-12 lg:px-16 pb-6 md:pb-10 lg:pb-12 pt-8 lg:pt-8 flex flex-col sm:flex-row sm:justify-start gap-8 sm:gap-16">
-            <div>
+          <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Produto</h4>
               <ul className="space-y-2">
                 <li><Link to="/produto" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Sobre o produto</Link></li>
@@ -81,23 +80,22 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 </li>
                 <li><Link to="/farmacias" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Farmácias</Link></li>
               </ul>
-            </div>
-            <div>
+          </div>
+          <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Saiba mais</h4>
               <ul className="space-y-2">
                 <li><Link to="/blog" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Blog</Link></li>
                 <li><Link to="/depoimentos" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Depoimentos</Link></li>
                 <li><Link to="/" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Início</Link></li>
               </ul>
-            </div>
-            <div>
+          </div>
+          <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Suporte</h4>
               <ul className="space-y-2">
                 <li><Link to="/contato" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Contato</Link></li>
                 <li><Link to="/politica-de-privacidade" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Privacidade</Link></li>
                 <li><Link to="/termos-de-uso" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Termos de uso</Link></li>
               </ul>
-            </div>
           </div>
         </div>
 
