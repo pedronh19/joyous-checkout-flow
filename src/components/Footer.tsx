@@ -67,7 +67,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </div>
 
           {/* Navigation Links Panel */}
-          <div className="lg:pt-10">
+          <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Produto</h4>
               <ul className="space-y-2">
                 <li><Link to="/produto" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Sobre o produto</Link></li>
@@ -81,7 +81,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 <li><Link to="/farmacias" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Farmácias</Link></li>
               </ul>
           </div>
-          <div className="lg:pt-10">
+          <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Saiba mais</h4>
               <ul className="space-y-2">
                 <li><Link to="/blog" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Blog</Link></li>
@@ -89,7 +89,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 <li><Link to="/" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Início</Link></li>
               </ul>
           </div>
-          <div className="lg:pt-10">
+          <div>
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Suporte</h4>
               <ul className="space-y-2">
                 <li><Link to="/contato" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Contato</Link></li>
