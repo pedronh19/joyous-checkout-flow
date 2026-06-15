@@ -18,7 +18,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
       <div className="max-w-[1400px] mx-auto pt-12 md:pt-20">
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr_1fr] items-start gap-8 lg:gap-16 px-8 md:px-16 lg:px-20 pb-6 md:pb-10 lg:pb-12">
           {/* CTA / Brand Panel */}
-          <div>
+          <div className="lg:pt-10">
             <div className="space-y-4">
               <Link
                 to="/"
@@ -67,7 +67,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
           </div>
 
           {/* Navigation Links Panel */}
-          <div>
+          <div className="lg:pt-10">
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Produto</h4>
               <ul className="space-y-2">
                 <li><Link to="/produto" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Sobre o produto</Link></li>
@@ -81,7 +81,7 @@ const Footer = ({ onBuyClick }: FooterProps) => {
                 <li><Link to="/farmacias" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Farmácias</Link></li>
               </ul>
           </div>
-          <div>
+          <div className="lg:pt-10">
               <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: NAVY_DEEP }}>Saiba mais</h4>
               <ul className="space-y-2">
                 <li><Link to="/blog" className="text-[15px] transition-colors hover:opacity-70" style={{ color: BLUE_BRIGHT }}>Blog</Link></li>
