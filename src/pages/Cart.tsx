@@ -626,6 +626,29 @@ const CartPage = () => {
                           onCepChange={(cep) => handleCepValue(cep)}
                         />
 
+                        <label
+                          className={`mt-3 flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors ${
+                            selectedShipping?.name === "Frete grátis (teste)"
+                              ? "border-primary bg-primary/5"
+                              : "border-dashed border-amber-400 hover:border-amber-500 bg-amber-50/40"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="radio"
+                              name="shipping"
+                              checked={selectedShipping?.name === "Frete grátis (teste)"}
+                              onChange={() => setSelectedShipping({ name: "Frete grátis (teste)", price: 0, days: 0 })}
+                              className="accent-primary"
+                            />
+                            <div className="flex flex-col">
+                              <span className="font-medium text-foreground">Frete grátis (teste)</span>
+                              <span className="text-xs text-amber-700">Opção temporária para validar o pagamento</span>
+                            </div>
+                          </div>
+                          <span className="font-semibold text-foreground">R$ 0,00</span>
+                        </label>
+
                         {!selectedShipping && (
                           <p className="text-sm text-destructive mt-4">É necessário escolher uma opção de envio antes de prosseguir.</p>
                         )}
